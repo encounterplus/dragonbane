@@ -1,0 +1,1 @@
+{{name}} {% if level or damage -%}({% if level -%}{{'Weapon.SkillLevel'|l|lowercase}} [{{level}}](/roll/d20), {% endif %}{{'Common.Damage'|l|lowercase}} {{damage}}){% endif %}{{other}}

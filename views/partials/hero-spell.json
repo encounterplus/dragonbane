@@ -1,0 +1,54 @@
+{
+  "views": [
+    {
+      "type": "hStack",
+      "alignment": "center",
+      "spacing": 6,
+      "views": [
+        {
+          "type": "vStack",
+          "link": "{{reference}}",
+          "views": [
+            {
+              "value": "{{name}}",
+              "style": "cards"
+            },
+            {
+              "value": "{{school|map: 'SpellSchool'}}{% if magicTrick == true %} • Magic Trick{% endif %}{{castingTime|map: 'SpellCastingTime'|prefix: ' • '}}{{duration|map: 'SpellDuration'|prefix: ' • '}}{{range|format|units: 'm'|prefix: ' • '}}{{rangeType|brackets}}",
+              "style": "textitalic"
+            }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "attribute": "prepared",
+          "hiddenIf": "magicTrick == true",
+          "width": 45,
+          "alignment": "center",
+          "custom": {
+            "checkboxStyle": {
+              "default": {
+                "icon": "text.book.closed"
+              },
+              "checked": {
+                "icon": "text.book.closed.fill"
+              }
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "CAST",
+          "width": 45,
+          "alignment": "center",
+          "action": {
+            "event": {
+              "type": "castSpell",
+              "spell": "{{name}}"
+            }
+          }
+        }
+      ]
+    },
+  ]
+}

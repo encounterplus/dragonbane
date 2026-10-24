@@ -1,0 +1,253 @@
+{
+  "views": [ {
+      "style": "title",
+      "value": "Weapons at Hand",
+      "alignment": "center"
+    },
+    {
+      "type": "hStack",
+      "alignment": "leading",
+      "spacing": 6,
+      "views": [ {
+          "value": "WEAPON",
+          "style": "textitalic",
+        },
+        {
+          "value": "ATTACK TYPE",
+          "style": "textitalic",
+          "alignment": "center",
+          "width": 115,
+        },
+        {
+          "value": "DAMAGE",
+          "style": "textitalic",
+          "alignment": "center",
+          "width": 85,
+        },
+      ]
+    },
+    {
+      "type": "divider",
+      "padding": [ 0 ]
+    },
+    {
+      "type": "list",
+      "attribute": "data.weapons",
+      "divider": true,
+      "views": [ {
+          "type": "partial",
+          "value": "hero-activeweapon",
+        } ]
+    },
+    {
+      "type": "grid",
+      "views": [ {
+          "type": "gridRow",
+          "views": [ {
+              "value": "{{data.damageBonusStr|default: 'N/A'}}",
+              "type": "field",
+              "link": "/roll/{{data.damageBonusStr}}/Damage Bonus (STR)/damage",
+              "style": "dmgstr",
+              "title": "Damage Bonus (STR)",
+              "alignment": "center",
+            },
+            {
+              "value": "{{data.damageBonusAgl|default: 'N/A'}}",
+              "type": "field",
+              "link": "/roll/{{data.damageBonusAgl}}/Damage Bonus (AGL)/damage",
+              "style": "dmgagl",
+              "title": "Damage Bonus (AGL)",
+              "alignment": "center",
+            },
+          ]
+        },
+      ]
+    },
+    {
+      "type": "hStack",
+      "alignment": "leading",
+      "spacing": 6,
+      "views": [ {
+          "type": "vStack",
+          "alignment": "leading",
+          "spacing": 6,
+          "views": [ {
+              "type": "divider",
+              "padding": [ 0 ]
+            },
+            {
+              "type": "partial",
+              "value": "hero-activearmorbody",
+              "attribute": "data.armor",
+            }
+          ]
+        },
+        {
+          "type": "vStack",
+          "alignment": "trailing",
+          "spacing": 6,
+          "views": [ {
+              "type": "divider",
+              "padding": [ 0 ]
+            },
+            {
+              "type": "partial",
+              "value": "hero-activearmorhelmet",
+              "attribute": "data.helmet",
+            },
+          ]
+        },
+      ]
+    },
+    {
+      "style": "title",
+      "value": "Combat Skills",
+      "alignment": "center"
+    },
+    {
+      "type": "hStack",
+      "alignment": "leading",
+      "spacing": 6,
+      "views": [ {
+          "value": "SKILL",
+          "style": "textitalic",
+        },
+        {
+          "value": "VALUE",
+          "style": "textitalic",
+          "alignment": "center",
+          "width": 50,
+        },
+        {
+          "value": "ADVANCE",
+          "style": "textitalic",
+          "alignment": "trailing",
+          "width": 70,
+        },
+      ]
+    },
+    {
+      "type": "divider",
+      "padding": [ 0 ]
+    },
+    {
+      "type": "list",
+      "attribute": "data.weaponSkills",
+      "attributeType": "WeaponSkill",
+      "custom": {
+        "divider": true
+      },
+      "views": [
+        {
+          "type": "hStack",
+          "padding": [ 4 ],
+          "views": [
+            {
+              "value": "**{{key|map: 'WeaponSkill'}}** {{value.attribute|uppercase|brackets}}",
+              "width": 0
+            },
+            {
+              "value": "{{value.level|default: '-'}}",
+              "link": "/roll/1d20/{{key|map: 'WeaponSkill'}}",
+              "style": "body-bold",
+              "alignment": "center",
+              "width": 50,
+            },
+            {
+              "attribute": "value.advancement",
+              "action": {
+                "set": {
+                  "advancement": {
+                    "transform": "toggle"
+                  }
+                }
+              },
+              "type": "checkbox",
+              "alignment": "center",
+              "width": 62,
+              "height": 15,
+            },
+          ]
+        },
+      ]
+    },
+    {
+      "type": "divider",
+      "padding": [ 0 ],
+    },
+    {
+      "style": "title",
+      "value": "Death Rolls",
+      "alignment": "center"
+    },
+    {
+      "type": "hStack",
+      "alignment": "center",
+      "spacing": 6,
+      "views": [
+        {
+          "type": "vStack",
+          "alignment": "center",
+          "views": [
+            {
+              "style": "subtitle",
+              "value": "Successes",
+              "alignment": "center",
+              "padding": [ 5 ],
+            },
+            {
+              "type": "hStack",
+              "alignment": "center",
+              "spacing": 12,
+              "views": [
+                {
+                  "type": "checkboxGroup",
+                  "attribute": "data.deathRolls.sucesses",
+                  "custom": {
+                    "range": {
+                      "max": 3
+                    },
+                  },
+                }
+              ]
+            },
+          ]
+        },
+        {
+          "type": "divider",
+          "padding": [ 0 ],
+          "alignment": "center",
+          "width": 40,
+        },
+        {
+          "type": "vStack",
+          "alignment": "center",
+          "views": [
+            {
+              "style": "subtitle",
+              "value": "Failures",
+              "alignment": "center",
+              "padding": [ 5 ],
+            },
+            {
+              "type": "hStack",
+              "alignment": "center",
+              "spacing": 12,
+              "views": [
+                {
+                  "type": "checkboxGroup",
+                  "attribute": "data.deathRolls.failures",
+                  "custom": {
+                    "range": {
+                      "max": 3
+                    },
+                  },
+                }
+              ]
+            }
+          ]
+        },
+      ]
+    },
+  ]
+}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="profession" class="container-fluid">
+
+  <header>
+    <h1 class="title">{{name}}</h1>
+  </header>
+
+  <div class="shortDescription">
+    {{data.descr|md}}
+  </div>
+  
+  {% if image %}
+  <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+    <a href="{{image|resolvePath}}" target="_blank"><img style="height: 100%; max-height: 512px;" src="{{image|resolvePath}}" /></a>
+  </div>
+  {% endif %}
+
+  {% if descr %}
+  {{descr|md}}
+  {% endif %}
+  
+  <div class="section-stats">
+    {% markdown -%}
+- **{{'Profession.KeyAttribute'|l}}:** {{data.attribute|map: 'Attribute'|default: '-'}}
+{% if data.abilities %}- **{{'Common.Abilities'|l}}:** {{data.abilities|link: 'ability'|join: ', '}}{% endif %}
+{% if data.skills %}- **{{'Common.Skills'|l}}:** {{data.skills|link: 'skill'|join: ', '}}{% endif %}
+    {% endmarkdown %}
+  </div>
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% include "footer.html" %}
+
+</main>
+{% endblock %}

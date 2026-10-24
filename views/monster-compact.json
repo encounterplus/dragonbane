@@ -1,0 +1,101 @@
+{
+  "debug": false,
+  "padding": [0],
+  "type": "compactTabs",
+  "views": [
+    {
+      "type": "vStack",
+      "spacing": 8,
+      "padding": [10, 20, 20, 20],
+      "views": [
+        {
+          "value": "{{name}}",
+          "alignment": "center",
+          "style": "title2",
+          "padding": [50, 24, 30, 24],
+          "custom": {
+            "lineLimit": 1,
+          },
+          "frame": {
+            "minWidth": 280,
+            "maxWidth": 414,
+          },
+          "bgViews": [
+            {
+              "type": "partial",
+              "value": "bg-title"
+            }
+          ]
+        },
+        {
+          "type": "spacer",
+          "height": 1,
+        },
+        {
+          "type": "partial",
+          "value": "monster-stats",
+        },
+      ],
+      "bgViews": [
+        {
+          "type": "partial",
+          "value": "bg-box-compact"
+        }
+      ]
+    },
+    {
+      "type": "vStack",
+      "padding": [22],
+      "views": [
+        {
+          "value": "Monster Attacks",
+          "style": "heading4",
+        },
+        {
+          "type": "table",
+          "attribute": "data.attacks",
+          "views": [
+            {
+              "type": "tableRow",
+              "padding": [
+                8,
+                12
+              ],
+              "views": [
+                {
+                  "value": "**D{{data.attacks.count}}**",
+                  "type": "text",
+                },
+                {
+                  "value": "**ATTACKS**",
+                }
+              ]
+            },
+            {
+              "type": "tableRow",
+              "padding": [
+                8,
+                4
+              ],
+              "views": [
+                {
+                  "value": "{{loop.counter}}",
+                  "alignment": "top",
+                },
+                {
+                  "type": "text",
+                  "value": "**{{name}}!** {{text}}",
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "value": "{{image}}",
+          "link": "{{image}}"
+        }
+      ]
+    }
+  ]
+}

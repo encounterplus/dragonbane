@@ -1,0 +1,24 @@
+{
+  "views": [
+    {
+      "type": "vStack",
+      "alignment": "leading",
+      "spacing": 6,
+      "views": [
+        {
+          "type": "field",
+          "title": "{{name}}",
+          "value": "AR: {{armor}}",
+          "style": "dmgstr",
+          "alignment": "center",
+          "height": 55,
+          "link": "{{reference}}",
+        },
+        {
+          "value": "Banes: **{{banes|join: ', '}}**",
+          "style": "textitalic"
+        }
+      ]
+    }
+  ]
+}

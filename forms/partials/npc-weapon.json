@@ -1,0 +1,36 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Common.Name",
+          "attribute": "name"
+        },
+        {
+          "title": "Weapon.SkillLevel",
+          "attribute": "level",
+          "type": "number"
+        },
+        {
+          "title": "Common.Damage",
+          "attribute": "damage"
+        },
+      ]
+    },
+    {
+      "title": "Common.Other",
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Common.Other",
+          "type": "textArea",
+          "attribute": "other",
+          "custom": {
+            "lines": 10
+          }
+        }
+      ]
+    }
+  ]
+}

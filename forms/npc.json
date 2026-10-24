@@ -1,0 +1,150 @@
+{
+  "title": "NPCs",
+  "sections": [
+    {
+      "title": "Common.ShortDescription",
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.descr"
+        }
+      ]
+    },
+    {
+      "fields": [
+        {
+          "title": "Common.Movement",
+          "placeholder": "-",
+          "attribute": "data.movement",
+          "type": "number"
+        },
+        {
+          "title": "Common.HP",
+          "placeholder": "-",
+          "attribute": "data.hp",
+          "type": "number"
+        },
+        {
+          "title": "Common.WP",
+          "placeholder": "-",
+          "attribute": "data.wp",
+          "type": "number"
+        },
+      ]
+    },
+    {
+      "title": "Common.DamageBonus",
+      "fields": [
+        {
+          "title": "Attribute.Strength",
+          "placeholder": "-",
+          "attribute": "data.damageBonus.str",
+        },
+        {
+          "title": "Attribute.Agility",
+          "placeholder": "-",
+          "attribute": "data.damageBonus.agl",
+        }
+      ]
+    },
+    {
+      "title": "Common.Armor",
+      "fields": [
+        {
+          "placeholder": "Common.Name",
+          "attribute": "data.armor.text",
+        },
+        {
+          "title": "Armor.Rating",
+          "placeholder": "-",
+          "attribute": "data.armor.rating",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "title": "Common.Details",
+      "fields": [
+        {
+          "title": "Common.Skills",
+          "type": "form",
+          "text": "{% for skill in  data.skills %}{{skill.name}} {{skill.level|default: '-'}}, {% endfor %}",
+          "form": {
+            "title": "Common.Skills",
+            "sections": [
+              {
+                "title": "Common.Skills",
+                "type": "list",
+                "attribute": "data.skills",
+                "attributeType": "Skill",
+                "fields": [
+                  {
+                    "placeholder": "Common.Name",
+                    "attribute": "name"
+                  },
+                  {
+                    "placeholder": "Common.Level",
+                    "type": "number",
+                    "attribute": "level"
+                  },
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "title": "NPC.MagicTricks",
+          "attribute": "data.magicTricks",
+          "attributeType": "Spell",
+          "type": "list"
+        },
+        {
+          "title": "Common.Spells",
+          "attribute": "data.spells",
+          "attributeType": "Spell",
+          "type": "list"
+        },
+        {
+          "title": "Common.Abilities",
+          "attribute": "data.abilities",
+          "attributeType": "Ability",
+          "type": "list"
+        },
+      ]
+    },
+    {
+      "title": "Common.Weapons",
+      "type": "list",
+      "attribute": "data.weapons",
+      "custom": {
+        "map": {
+          "name": "name"
+        }
+      },
+      "form": {
+        "title": "Common.Weapon",
+        "partial": "npc-weapon"
+      }
+    },
+    {
+      "title": "NPC.Inventory",
+      "fields": [
+        {
+          "placeholder": "Common.None",
+          "attribute": "data.inventory",
+          "type": "textArea"
+        }
+      ]
+    },
+    {
+      "title": "Common.Features",
+      "type": "list",
+      "attribute": "data.features",
+      "form": {
+        "title": "Common.Feature",
+        "partial": "generic-feature"
+      }
+    }
+  ]
+}

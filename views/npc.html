@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="npc" class="container-fluid">
+
+  <section class="stat-block">
+    
+    <div class="header">
+      <h1 class="title">{{name}}</h1>
+    </div>
+
+    <div class="content">
+
+      {{data.descr|md}}
+
+      <table class="striped">
+        <tbody>
+          <tr>
+            <td><strong>{{'Common.Movement'|l}}:</strong> {{data.movement|default: '-'}}</td>
+            <td>
+              {% if data.damageBonus.str and data.damageBonus.agl %}
+              <strong>{{'Common.DamageBonus'|l}} {{'Attribute.STR'|l}}/{{'Attribute.AGL'|l}}</strong>
+                {% if data.damageBonus.str == data.damageBonus.agl %}
+                +{{data.damageBonus.str|uppercase}}
+                {% else %}
+                +{{data.damageBonus.str|uppercase}}/+{{data.damageBonus.agl|uppercase}}
+                {% endif %}
+              {% elif data.damageBonus.str %}
+              <strong>{{'Common.DamageBonus'|l}} {{'Attribute.STR'|l}}:</strong> +{{data.damageBonus.str|uppercase}}
+              {% elif data.damageBonus.agl %}
+              <strong>{{'Common.DamageBonus'|l}} {{'Attribute.AGL'|l}}:</strong> +{{data.damageBonus.agl|uppercase}}
+              {% else %}
+               <strong>{{'Common.DamageBonus'|l}}:</strong> -
+              {% endif %}
+            </td>
+            <td><strong>{{'Common.HP'|l}}:</strong> {{data.hp|default: '-'}}</td>
+          </tr>
+          <tr>
+            <td colspan="2"><strong>{{'Common.Armor'|l}}:</strong> {{data.armor.text|default: '-'}} {{data.armor.rating|brackets}}</td>
+            <td>{% if data.wp %}<strong>{{'Common.WP'|l}}:</strong> {{data.wp|default: '-'}}{% endif %}</td>
+          </tr>
+          {% if data.skills %}
+          <tr>
+            <td colspan="3">
+              {% markdown -%}
+              **{{'Common.Skills'|l}}:** {% for skill in data.skills %}{{skill.name}} [{{skill.level}}](/roll/d20/{{skill.name}}), {% endfor %}
+              {% endmarkdown %}
+            </td>
+          </tr>
+          {% endif %}
+          {% if data.magicTricks %}
+          <tr>
+            <td colspan="3">
+              {% markdown -%}
+              **{{'Common.MagicTricks'|l}}:** {{data.magicTricks|link: 'spell'|join: ', '}}
+              {% endmarkdown %}
+            </td>
+          </tr>
+          {% endif %}
+          {% if data.spells %}
+          <tr>
+            <td colspan="3">
+              {% markdown -%}
+              **{{'Common.Spells'|l}}:** {{data.spells|link: 'spell'|join: ', '}}
+              {% endmarkdown %}
+            </td>
+          </tr>
+          {% endif %}
+          {% if data.abilities %}
+          <tr>
+            <td colspan="3">
+              {% markdown -%}
+              **{{'Common.Abilities'|l}}:** {{data.abilities|link: 'ability'|join: ', '}}
+              {% endmarkdown %}
+            </td>
+          </tr>
+          {% endif %}
+          {% if data.weapons %}
+          <tr>
+            <td colspan="3">
+              {% markdown -%}
+              **{{'Common.Weapons'|l}}:** {% for weapon in data.weapons %}{% include "npc-weapon.md" weapon -%}, {% endfor %}
+              {% endmarkdown %}
+            </td>
+          </tr>
+          {% endif %}
+          {% if data.inventory %}
+          <tr>
+            <td colspan="3">
+              {% markdown -%}
+              **{{'NPC.Inventory'|l}}:** {{data.inventory}}
+              {% endmarkdown %}
+            </td>
+          </tr>
+          {% endif %}
+        </tbody>
+      </table>
+
+      <div class="section">
+        {% for feature in data.features %}
+        {% markdown -%}
+        {% if feature.name %}**{{feature.name}}:**{% endif %} {{feature.text}}
+        {% endmarkdown %}
+        {% endfor %}
+      </div>
+
+    </div>
+
+    <div class="footer"></div>
+
+  </section>
+
+  <section class="other">
+
+    {% if descr %}
+    {{descr|md}}
+    {% endif %}
+    
+    {% if notes %}
+    <h3>{{'Common.Notes'|l}}</h3>
+    {{notes|md}}
+    {% endif %}
+
+    {% if image %}
+    <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+      <a href="{{image|resolvePath}}" target="_blank"><img style="height: 100%; max-height: 512px;" src="{{image|resolvePath}}" /></a>
+    </div>
+    {% endif %}
+    
+  </section>
+
+  {% include "footer.html" %}
+
+</main>
+{% endblock %}

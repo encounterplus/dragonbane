@@ -1,0 +1,49 @@
+{
+  "views": [
+    {
+      "type": "zStack",
+      "spacing": 0,
+      "views": [
+        {
+          "type": "zStack",
+          "padding": [10],
+          "views": [
+            {
+              "type": "image",
+              "value": "/images/title.png",
+              "imageResizeMode": "none",
+              "alignment": "center",
+              "frame": {
+                "minWidth": 100,
+                "maxWidth": 414,
+                "minHeight": 100,
+                "maxHeight": 100
+              }
+            },
+          ]
+        }, 
+        {
+          "type": "hStack",
+          "spacing": 0,
+          "padding": [14, 0, 0, 0],
+          "views": [
+            {
+              "type": "image",
+              "value": "/images/hand-left.png",
+              "width": 38,
+            },
+            {
+              "type": "spacer"
+            },
+            {
+              "type": "image",
+              "value": "/images/hand-right.png",
+              "width": 38,
+            },
+          ]
+        }
+        
+      ]
+    },
+  ]
+}

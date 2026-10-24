@@ -1,0 +1,27 @@
+{
+  "title": "Kin",
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Movement",
+          "attribute": "data.movement",
+          "type": "number",
+          "units": "m"
+        }
+      ]
+    },
+    {
+      "type": "group", 
+      "fields": [
+        {
+          "title": "Common.Abilities",
+          "attribute": "data.abilities",
+          "attributeType": "Ability",
+          "type": "multiPicker"
+        }
+      ]
+    }
+  ]
+}

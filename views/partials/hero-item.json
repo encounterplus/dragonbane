@@ -1,0 +1,44 @@
+{
+  "views": [ {
+      "type": "checkbox",
+      "attribute": "active",
+      "width": 36,
+      "alignment": "center"
+    },
+    {
+      "type": "hStack",
+      "alignment": "center",
+      "link": "{{reference}}",
+      "views": [ {
+          "type": "image",
+          "value": "{{definition.imagePath}}",
+          "imageResizeMode": "aspectFill",
+          "cornerRadius": 6,
+          "width": 34,
+          "height": 34,
+        },
+        {
+          "type": "vStack",
+          "spacing": 0,
+          "views": [ {
+              "value": "**{{name}}**",
+              "style": "cards"
+            },
+            {
+              "value": "{{descr}}",
+              "style": "body",
+              "type": "text"
+            } 
+          ]
+        },
+      ]
+    },
+    {
+      "value": "{{weight}}",
+      "style": "body-Bold",
+      "alignment": "center",
+      "padding": [ 0 ],
+      "width": 50
+    },
+  ],
+}

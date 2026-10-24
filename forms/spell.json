@@ -1,0 +1,90 @@
+{
+  "title": "Spell",
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Spell.School",
+          "type": "picker",
+          "attribute": "data.school",
+          "attributeType": "SpellSchool"
+        },
+        {
+          "type": "toggle",
+          "title": "Spell.MagicTrick",
+          "attribute": "data.magicTrick",
+        },
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Spell.Rank",
+          "type": "number",
+          "attribute": "data.rank",
+          "visibleIf": "data.magicTrick == nil or data.magicTrick == false"
+        }, 
+        {
+          "title": "Spell.Prerequisite",
+          "type": "text",
+          "attribute": "data.prerequisite"
+        },
+        {
+          "title": "Spell.Requirement",
+          "type": "multiPicker",
+          "attribute": "data.requirement",
+          "attributeType": "SpellRequirement"
+        },
+        {
+          "title": "Spell.CastingTime",
+          "type": "picker",
+          "attribute": "data.castingTime",
+          "attributeType": "SpellCastingTime"
+        },
+        {
+          "title": "Common.Range",
+          "type": "form",
+          "text": "{% include 'spell-range.md' data %}",
+          "form": {
+            "title":  "Common.Range",
+            "sections": [
+              {
+                "title": "Common.Type",
+                "type": "picker",
+                "attribute": "data.rangeType",
+                "attributeType": "SpellRange",
+              },
+              {
+                "type": "group",
+                "visibleIf": "data.rangeType == nil or data.rangeType == 'range'",
+                "title": "Common.Value",
+                "fields": [
+                  {
+                    "title": "Common.Range",
+                    "units": "m",
+                    "type": "number",
+                    "attribute": "data.range",
+                  }
+                ]
+              },
+            ]
+          }
+        },
+        {
+          "title": "Spell.AreaOfEffect",
+          "type": "picker",
+          "attribute": "data.areaEffect",
+          "attributeType": "AreaOfEffect"
+        },
+        {
+          "title": "Spell.Duration",
+          "type": "picker",
+          "attribute": "data.duration",
+          "attributeType": "SpellDuration"
+        }
+      ]
+    }
+  ]
+}

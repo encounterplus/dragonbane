@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="kin" class="container-fluid">
+
+  <h1 class="title2">{{name}}</h1>
+
+  <div class="section-stats">
+    {% markdown -%}
+- **{{'Common.Movement'|l}}:** {{data.movement|units: 'm'|default: '-'}}
+- **{{'Common.Abilities'|l}}:** {{data.abilities|link: 'ability'|join: ', '}}
+    {% endmarkdown %}
+  </div>
+
+  {% if descr %}
+  {{descr|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <a href="{{env.dataURL}}{{image}}" target="_blank"><img style="width: 100%" src="{{env.dataURL}}{{image}}" /></a>
+  {% endif %}
+
+  {% include "footer.html" %}
+
+</main>
+{% endblock %}

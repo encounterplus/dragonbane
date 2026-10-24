@@ -1,0 +1,98 @@
+{
+  "title": "Monster",
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Type",
+          "type": "picker",
+          "attribute": "data.type",
+          "attributeType": "MonsterType"
+        },
+      ]
+    },
+    {
+      "fields": [
+        {
+          "title": "Monster.Ferocity",
+          "placeholder": "-",
+          "attribute": "data.ferocity",
+          "type": "number"
+        },
+        {
+          "title": "Common.Size",
+          "type": "picker",
+          "attribute": "data.size",
+          "attributeType": "Size"
+        },
+        {
+          "title": "Common.Movement",
+          "placeholder": "-",
+          "attribute": "data.movement",
+          "type": "number"
+        },
+        {
+          "title": "Common.Armor",
+          "placeholder": "-",
+          "attribute": "data.ac",
+        },
+        {
+          "title": "Common.HitPoints",
+          "placeholder": "-",
+          "attribute": "data.hp",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "title": "Monster.Features",
+      "type": "list",
+      "attribute": "data.features",
+      "form": {
+        "title": "Monster.Feature",
+        "partial": "generic-feature"
+      }
+    },
+    {
+      "title": "Monster.Attacks",
+      "type": "list",
+      "attribute": "data.attacks",
+      "form": {
+        "title": "Monster.Attack",
+        "partial": "generic-feature"
+      }
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr",
+          "custom": {
+            "lines": 6
+          }
+        }
+      ]
+    },
+    {
+      "title": "Monster.RandomEncounter",
+      "fields": [
+        {
+          "attribute": "data.randomEncounter",
+          "type": "textArea"
+        },
+      ]
+    },
+    {
+      "title": "Monster.AdventureSeed",
+      "fields": [
+        {
+          "attribute": "data.adventureSeed",
+          "type": "textArea"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  //computed attributes
+  "attributes": [
+    // GENERAL
+    {
+      "data.damageBonusStr": "{% if data.attributes.str <= 12 %}N/A{% elif data.attributes.str >= 13 and data.attributes.str <= 16 %}d4{% elif data.attributes.str >= 17 %}d6{% endif %}"
+    },
+    {
+      "data.damageBonusAgl": "{% if data.attributes.agl <= 12 %}N/A{% elif data.attributes.agl >= 13 and data.attributes.agl <= 16 %}d4{% elif data.attributes.agl >= 17 %}d6{% endif %}"
+    },
+    {
+      "data.movementBase": "{% if data.attributes.agl <= 6 %}-4{% elif data.attributes.agl >= 7 and data.attributes.agl <= 9 %}-2{% elif data.attributes.agl >= 13 and data.attributes.agl <= 15 %}2{% elif data.attributes.agl >= 16 %}4{% else %}0{% endif %}"
+    },
+    {
+      "data.movement": "#{{data.kin.movement|default: 0}} + {{data.movementBase}}"
+    },
+    {
+      "data.carryweight": "#(1/2 * {{data.attributes.str}} + {% if data.backpack %}2{% else %}0{% endif %})",
+    },
+    // SKILLS
+    {
+      "data.coreSkills": {
+        "attribute": "data.coreSkills",
+        "attributeType": "CoreSkill",
+        // "transform": "array",
+        "map": {
+          "attribute": "{{self.key|map: 'SkillToAttribute'}}",
+          "name": "{{self.key|map: 'CoreSkill'}}"
+        }
+      }
+    },
+    // ITEMS
+    {
+      // total gold
+      "data.currency.total": "#({{data.currency.cp|default: 0}} / 100) + ({{data.currency.sp|default: 0}} / 10) + {{data.currency.gp|default: 0}}",
+    },
+    {
+      // items transform to sections
+      "data.items": {
+        "attribute": "data.items",
+        "transform": "items"
+      },
+      // final ar
+      "data.armorRating": "#{{data.armor.armor.|default: 0}} + {{data.helmet.armor|default: 0}}"
+    },
+    // CLEANUP
+    {
+      "activeWeapons": { },
+      "activeArmorBody": { },
+      "activeArmorHelmet": { },
+      "weaponActions": { },
+      // "data.spells": {},
+      // "data.items": {},
+      // "data.actions": {},
+      // "data.spellbook": {},
+    } ],
+}

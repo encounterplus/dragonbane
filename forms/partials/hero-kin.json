@@ -1,0 +1,52 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Common.Name",
+          "attribute": "name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Movement",
+          "attribute": "movement",
+          "type": "number",
+          "units": "m"
+        },
+        {
+          "title": "Common.Abilities",
+          "attribute": "abilities",
+          "attributeType": "Ability",
+          "type": "multiPicker"
+        }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Reference",
+      "fields": [
+        {
+          "title": "Reference",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "Kin"
+        },
+      ]
+    },
+  ]
+}

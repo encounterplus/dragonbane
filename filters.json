@@ -1,0 +1,77 @@
+{
+    "Monster": {
+        "group": [
+            {
+                "attribute": "data.type",
+                "attributeType": "MonsterType",
+                "title": "Common.Type"
+            }
+        ],
+        "sort": [
+            {
+                "attribute": "name",
+                "title": "Common.Name"
+            },
+        ],
+    },
+    "Spell": {
+        "group": [
+            {
+                "attribute": "data.school",
+                "attributeType": "SpellSchool",
+                "title": "Spell.MagicSchool"
+            }
+        ],
+        "sort": [
+            {
+                "attribute": "name",
+                "title": "Common.Name"
+            },
+        ],
+    },
+    "Item": {
+        "group": [
+            {
+                "attribute": "data.type",
+                "attributeType": "ItemType",
+                "title": "Common.Type"
+            }
+        ],
+        "sort": [
+            {
+                "attribute": "name",
+                "title": "Common.Name"
+            },
+        ],
+    },
+    "Ability": {
+        "group": [
+            {
+                "attribute": "data.type",
+                "attributeType": "AbilityType",
+                "title": "Common.Type"
+            }
+        ],
+        "sort": [
+            {
+                "attribute": "name",
+                "title": "Common.Name"
+            },
+        ],
+    },
+    "Skill": {
+        "group": [
+            {
+                "attribute": "data.type",
+                "attributeType": "SkillType",
+                "title": "Item Type"
+            }
+        ],
+        "sort": [
+            {
+                "attribute": "name",
+                "title": "Common.Name"
+            },
+        ],
+    },
+}

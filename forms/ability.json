@@ -1,0 +1,28 @@
+{
+  "title": "Ability",
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "data.type",
+          "attributeType": "AbilityType",
+          "title": "Common.Type",
+          "type": "picker"
+        },
+        {
+          "attribute": "data.requirement",
+          "placeholder": "-",
+          "title": "Ability.Requirement",
+          "type": "text"
+        },
+        {
+          "attribute": "data.wp",
+          "placeholder": "-",
+          "title": "Ability.WillpowerPoints",
+          "type": "number"
+        }
+      ],
+    },
+  ]
+}

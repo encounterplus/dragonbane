@@ -1,0 +1,121 @@
+{
+  "title": "Item",
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.Type",
+          "type": "picker",
+          "attribute": "data.type",
+          "attributeType": "ItemType"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Item.GeneralProperties",
+      "fields": [
+        {
+          "title": "Item.Cost",
+          "type": "text",
+          "attribute": "data.cost"
+        },
+        {
+          "title": "Item.Supply",
+          "type": "picker",
+          "attribute": "data.supply",
+          "attributeType": "Supply"
+        }, 
+        {
+          "title": "Item.Weight",
+          "type": "decimal",
+          "placeholder": "1",
+          "attribute": "data.weight"
+        },
+      ]
+    },
+    {
+      "title": "Item.ArmorProperties",
+      "type": "group",
+      "visibleIf": "data.type == 'armor' or data.type == 'helmet'",
+      "fields": [
+        {
+          "title": "Item.ArmorRating",
+          "type": "number",
+          "attribute": "data.armor"
+        },
+        {
+          "title": "Item.Boons",
+          "type": "multiPicker",
+          "attribute": "data.boones",
+          "attributeType": "Skill"
+        },
+        {
+          "title": "Item.Banes",
+          "type": "multiPicker",
+          "attribute": "data.banes",
+          "attributeType": "Skill"
+        },
+      ]
+    },
+    {
+      "title": "Item.WeaponProperties",
+      "visibleIf": "data.type == 'meleeWeapon' or data.type == 'rangedWeapon'",
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.WeaponSkill",
+          "type": "picker",
+          "attribute": "data.skill",
+          "attributeType": "WeaponSkill"
+        },
+        {
+          "title": "Item.Grip",
+          "type": "picker",
+          "attribute": "data.grip",
+          "attributeType": "ItemGrip"
+        },
+        {
+          "title": "Item.STR",
+          "type": "number",
+          "attribute": "data.str"
+        },
+        {
+          "title": "Common.Range",
+          "type": "text",
+          "attribute": "data.range"
+        },
+        {
+          "title": "Common.Damage",
+          "type": "text",
+          "attribute": "data.damage"
+        },
+        {
+          "title": "Item.Durability",
+          "type": "number",
+          "attribute": "data.durability"
+        },
+        {
+          "title": "Item.Features",
+          "type": "multiPicker",
+          "attribute": "data.features",
+          "attributeType": "WeaponFeature"
+        }
+      ]
+    },
+    {
+      "title": "Item.OtherProperties",
+      "type": "group",
+      "visibleIf": "data.type == 'container'",
+      "fields": [
+        {
+          "title": "Item.ContainerCapacity",
+          "placeholder": "Common.Unlimited",
+          "type": "number",
+          "attribute": "data.capacity"
+        }
+      ]
+    }
+  ]
+}

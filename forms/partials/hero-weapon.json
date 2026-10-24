@@ -1,0 +1,80 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Common.Name",
+          "attribute": "name"
+        }
+      ]
+    },
+    {
+      "title": "Item.WeaponProperties",
+      "type": "group",
+      "fields": [
+        {
+          "title": "Common.WeaponSkill",
+          "type": "picker",
+          "attribute": "skill",
+          "attributeType": "WeaponSkill"
+        },
+        {
+          "title": "Item.Grip",
+          "type": "picker",
+          "attribute": "grip",
+          "attributeType": "ItemGrip"
+        },
+        {
+          "title": "Common.Range",
+          "type": "text",
+          "attribute": "range"
+        },
+        {
+          "title": "Common.Damage",
+          "type": "text",
+          "attribute": "damage"
+        },
+        {
+          "title": "Item.Durability",
+          "type": "number",
+          "attribute": "durability"
+        },
+        {
+          "title": "Item.Broken",
+          "type": "toggle",
+          "attribute": "broken"
+        },
+        {
+          "title": "Item.Features",
+          "type": "multiPicker",
+          "attribute": "features",
+          "attributeType": "WeaponFeature"
+        }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Common.Description",
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Common.Reference",
+      "fields": [
+        {
+          "title": "Common.Reference",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "Item"
+        },
+      ]
+    },
+  ]
+}

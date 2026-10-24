@@ -1,0 +1,58 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Common.Name",
+          "attribute": "name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Profession.KeyAttribute",
+          "type": "picker",
+          "attribute": "attribute",
+          "attributeType": "Attribute"
+        },
+        {
+          "title": "Common.Skills",
+          "type": "multiPicker",
+          "attribute": "skills",
+          "attributeType": "Skill"
+        },
+        {
+          "title": "Common.Abilities",
+          "type": "multiPicker",
+          "attribute": "abilities",
+          "attributeType": "Ability"
+        }
+      ]
+    },
+    {
+      "title": "Common.Description",
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Reference",
+      "fields": [
+        {
+          "title": "Reference",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "Kin"
+        },
+      ]
+    },
+  ]
+}

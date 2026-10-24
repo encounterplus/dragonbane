@@ -1,0 +1,157 @@
+{
+  "views": [
+    {
+      "style": "title",
+      "value": "Heroic Abilities",
+      "alignment": "center",
+    },
+    {
+      "type": "hStack",
+      "alignment": "leading",
+      "spacing": 2,
+      "views": [
+        {
+          "value": "ABILITY",
+          "style": "textitalic",
+        },
+        {
+          "value": "ACTIVATE",
+          "style": "textitalic",
+          "alignment": "trailing",
+          "width": 70,
+        },
+      ]
+    },
+    {
+      "type": "divider",
+      "padding": [ 0 ]
+    },
+    {
+      "type": "list",
+      "attribute": "data.abilities",
+      "divider": true,
+      "views": [
+        {
+          "type": "partial",
+          "value": "hero-activeability",
+        }
+      ]
+    },
+    {
+      "style": "title",
+      "value": "Magic Skills",
+      "alignment": "center"
+    },
+    {
+      "type": "hStack",
+      "alignment": "leading",
+      "spacing": 6,
+      "views": [ {
+          "value": "SKILL",
+          "style": "textitalic",
+        },
+        {
+          "value": "VALUE",
+          "style": "textitalic",
+          "alignment": "center",
+          "width": 50,
+        },
+        {
+          "value": "ADVANCE",
+          "style": "textitalic",
+          "alignment": "trailing",
+          "width": 70,
+        },
+      ]
+    },
+    {
+      "type": "divider",
+      "padding": [ 0 ]
+    },
+    {
+      "type": "list",
+      "attribute": "data.magicSkills",
+      "attributeType": "MagicSkill",
+      "custom": {
+        "divider": true
+      },
+      "views": [
+        {
+          "type": "hStack",
+          "padding": [ 4 ],
+          "views": [
+            {
+              "value": "**{{key|map: 'MagicSkill'}}** {{value.attribute|uppercase|brackets}}",
+              "width": 0
+            },
+            {
+              "value": "{{value.level|default: '-'}}",
+              "link": "/roll/1d20/{{key|map: 'MagicSkill'}}",
+              "style": "body-bold",
+              "alignment": "center",
+              "width": 50,
+            },
+            {
+              "attribute": "value.advancement",
+              "action": {
+                "set": {
+                  "advancement": {
+                    "transform": "toggle"
+                  }
+                }
+              },
+              "type": "checkbox",
+              "alignment": "center",
+              "width": 62,
+              "height": 15,
+            },
+          ]
+        },
+      ]
+    },
+    {
+      "style": "title",
+      "visibleIf": "data.spells.count > 0",
+      "value": "Grimoire",
+      "alignment": "center",
+    },
+    {
+      "type": "hStack",
+      "alignment": "leading",
+      "spacing": 2,
+      "views": [ {
+          "value": "SPELL",
+          "style": "textitalic",
+        },
+        {
+          "value": "PREP",
+          "style": "textitalic",
+          "alignment": "center",
+          "width": 50,
+        },
+        {
+          "value": "ACTION",
+          "style": "textitalic",
+          "alignment": "center",
+          "width": 60,
+        },
+      ]
+    },
+    {
+      "type": "divider",
+      "visibleIf": "data.spells.count > 0",
+      "padding": [ 0 ],
+    },
+    {
+      "type": "list",
+      "attribute": "data.spells",
+      "divider": true,
+      "views": [
+        {
+          "type": "partial",
+          "value": "hero-spell",
+        }
+      ]
+    }
+  ]
+}

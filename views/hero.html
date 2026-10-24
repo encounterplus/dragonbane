@@ -1,0 +1,506 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="hero" class="container-fluid">
+
+  <!-- <header class="strip">
+    <h1 class="title">{{name}}</h1>
+  </header> -->
+
+  <div class="title-special">
+    <img alt="portrait" src="{{image|resolvePath}}">
+    <h2>{{name}}</h2>
+  </div>
+
+  <div>
+    <div class="field">
+      <div class="label">Kin</div>
+      <div class="value">{{data.kin.name}}</div>
+    </div>
+
+    <div class="field">
+      <div class="label">Profession</div>
+      <div class="value">{{data.profession.name}}</div>
+    </div>
+  </div>
+
+  <div id="attributes">
+    <div class="attribute">
+      <div class="name">{{'Attribute.STR'|l}}</div>
+      <div class="score">{{data.attributes.str}}</div>
+      <div class="condition">
+        <input id="exhausted" class="bindable diamond" data-bind="data.conditions.exhausted" type="checkbox" {% if data.conditions.exhausted %}checked{% endif %}>
+        <label for="exhausted">Exhausted</label>
+      </div>
+    </div>
+    <div class="attribute">
+      <div class="name">{{'Attribute.CON'|l}}</div>
+      <div class="score">{{data.attributes.con}}</div>
+      <div class="condition">
+        <input id="sickly" class="bindable" data-bind="data.conditions.sickly" type="checkbox" {% if data.conditions.sickly %}checked{% endif %}>
+        <label for="sickly">Sickly</label>
+      </div>
+    </div>
+    <div class="attribute">
+      <div class="name">{{'Attribute.AGL'|l}}</div>
+      <div class="score">{{data.attributes.agl}}</div>
+      <div class="condition">
+        <input id="dazed" class="bindable" data-bind="data.conditions.dazed" type="checkbox" {% if data.conditions.dazed %}checked{% endif %}>
+        <label for="dazed">Dazed</label>
+      </div>
+    </div>
+  </div>
+
+  <div id="attributes">
+    <div class="attribute">
+      <div class="name">{{'Attribute.INT'|l}}</div>
+      <div class="score">{{data.attributes.int}}</div>
+      <div class="condition">
+        <input id="angry" class="bindable diamond" data-bind="data.conditions.angry" type="checkbox" {% if data.conditions.angry %}checked{% endif %}>
+        <label for="angry">Angry</label>
+      </div>
+    </div>
+    <div class="attribute">
+      <div class="name">{{'Attribute.WIL'|l}}</div>
+      <div class="score">{{data.attributes.wil}}</div>
+      <div class="condition">
+        <input id="scared" class="bindable diamond" data-bind="data.conditions.scared" type="checkbox" {% if data.conditions.scared %}checked{% endif %}>
+        <label for="scared">Scared</label>
+      </div>
+    </div>
+    <div class="attribute">
+      <div class="name">{{'Attribute.CHA'|l}}</div>
+      <div class="score">{{data.attributes.cha}}</div>
+      <div class="condition">
+        <input id="disheartened" class="bindable diamond" data-bind="data.conditions.disheartened" type="checkbox" {% if data.conditions.disheartened %}checked{% endif %}>
+        <label for="disheartened">Disheartened</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom: 1rem;">
+
+    <div>
+       <div class="stone-box">
+        <div class="content">
+          
+          <div class="hp-compact">
+          <div class="label">Willpower Points</div>
+            <div class="value">
+              <input class="bindable" data-bind="data.wp.current" type="number" value="{{data.wp.current}}" />
+            </div>
+            <div class="checkbox-group" >
+              {% for i in 1...20 %}
+              <input type="checkbox" class="group-bindable" data-bind="data.wp.current" data-value="{{data.wp.current}}" data-index="{{i}}" {% if data.wp.current >= i %}checked {% endif %} {% if i > data.wp.maximum %} disabled{% endif %}>
+              {% endfor %}
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="rest">
+        <label>
+          <input type="checkbox" class="bindable" data-bind="data.rest.round" data-value="{{data.rest.round}}" {% if data.rest.round %}checked {% endif %}>
+          Round Rest
+        </label>
+        <label>
+          <input type="checkbox" class="bindable" data-bind="data.rest.stretch" data-value="{{data.rest.stretch}}" {% if data.rest.stretch %}checked {% endif %}>
+          Stretch Rest
+        </label>
+
+        <button class="primary outline" data-target="main">Shift Rest</button>
+      </div>
+    </div>
+
+   
+
+
+    <div>
+
+      <div class="stone-box stone-box-red">
+        <div class="content">
+          
+          <div class="hp-compact">
+            <div class="label">Hit Points</div>
+            <div class="value">
+              <input class="bindable" data-bind="data.hp.current" type="number" value="{{data.hp.current}}" />
+            </div>
+            <div class="checkbox-group" >
+              {% for i in 1...20 %}
+              <input type="checkbox" class="group-bindable" data-bind="data.hp.current" data-value="{{data.hp.current}}" data-index="{{i}}" {% if data.hp.current >= i %}checked{% endif %} {% if i > data.hp.maximum %} disabled{% endif %}>
+              {% endfor %}
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="death-rolls">
+        <div class="label-xl">Death Rolls</div>
+
+        <div>
+          <div class="label">Successes</div> 
+          <div class="checkbox-group">
+            {% for i in 1...3 %}
+            <input type="checkbox" class="diamond group-bindable" data-bind="data.deathRolls.successes" data-value="{{data.deathRolls.successes}}" data-index="{{i}}" {% if data.deathRolls.successes >= i %}checked{% endif %}>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="divider">|</div>
+
+        <div>
+          <div class="label">Failures</div> 
+          <div class="checkbox-group">
+            {% for i in 1...3 %}
+            <input type="checkbox" class="diamond group-bindable" data-bind="data.deathRolls.failures" data-value="{{data.deathRolls.failures}}" data-index="{{i}}" {% if data.deathRolls.failures >= i %}checked{% endif %}>
+            {% endfor %}
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+
+  </div>
+
+  <!-- <div class="row">
+    <div class="hp">
+      <div class="label">Hit Points</div>
+      <div class="value">
+        <input class="bindable" data-bind="data.hp.current" type="number" value="{{data.hp.current}}" />
+      </div>
+      <div class="checkbox-group" >
+        {% for i in 1...data.hp.maximum|default: 20 %}
+        <input type="checkbox" class="group-bindable" data-bind="data.hp.current" data-value="{{data.hp.current}}" data-index="{{i}}" {% if data.hp.current >= i %}checked{% endif %}>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="hp" style="background-image: url('./images/wp.webp');">
+      <div class="label">Willpower Points</div>
+      <div class="value">
+        <input class="bindable" data-bind="data.wp.current" type="number" value="{{data.wp.current}}" />
+      </div>
+      <div class="checkbox-group" >
+        {% for i in 1...data.wp.maximum|default: 20 %}
+        <input type="checkbox" class="group-bindable" data-bind="data.wp.current" data-value="{{data.wp.current}}" data-index="{{i}}" {% if data.wp.current >= i %}checked{% endif %}>
+        {% endfor %}
+      </div>
+    </div>
+  </div> -->
+
+  <!-- <div class="row">
+    <div class="hp-dual">
+      <div class="label">Hit Points</div>
+      <div class="value">
+        <input class="bindable" data-bind="data.hp.current" type="number" value="{{data.hp.current}}" />
+        <input class="bindable" data-bind="data.hp.maximum" type="number" value="{{data.hp.maximum}}" />
+      </div>
+    </div>
+    <div class="wp-field">
+      <div class="label">WP</div>
+      <div class="value">
+        <input style="font-weight: bold;" class="bindable" data-bind="data.wp.current" value="{{data.wp.current}}/{{data.wp.maximum}}" />
+      </div>
+    </div>
+  </div>
+
+  <div>
+    HP: <a href="/health/data.hp">{{data.hp.current}}/{{data.hp.maximum}}</a>
+    <input class="bindable" data-bind="data.hp.current" type="number" value="{{data.hp.current}}" />
+  </div>
+
+  <div>
+    WP: <a href="/health/data.wp">{{data.wp.current}}/{{data.wp.maximum}}</a>
+  </div> -->
+
+  <hr>
+
+  <div class="menu">
+    <button class="menu-item" data-target="main">Main</button>
+    <button class="menu-item" data-target="skills">Skills</button>
+    <button class="menu-item" data-target="items">Items</button>
+    <button class="menu-item" data-target="spells">Spells</button>
+    <button class="menu-item" data-target="other">Other</button>
+  </div>
+  <hr>
+
+  <section id="main" class="collapse visible">
+    <div>
+      <div class="field">
+        <div class="label">Movement</div>
+        <div class="value">{{data.kin.movement}}</div>
+      </div>
+
+      <div class="field">
+        <div class="label">Damage Bonus STR</div>
+        <div class="value">{{data.damageBonusStr}}</div>
+      </div>
+
+      <div class="field">
+        <div class="label">Damage Bonus AGL</div>
+        <div class="value">{{data.damageBonusAgl}}</div>
+      </div>
+    </div>
+
+    <div class="box">
+      <table class="fancy">
+        <thead>
+          <tr>
+            <th class="text-center">Weapons</th>
+            <th class="text-center">Skill</th>
+            <th class="text-center">Dmg</th>
+            <th class="text-center">Bkn</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in data.weapons %}
+          <tr>
+            <td>
+              <strong><a href="{{item.reference}}">{{item.name}}</a></strong>
+              <p>{{item.grip}} {{item.range|prefix: ' • Range '}}{{item.durability|prefix: ' • Durability '}}</p>
+            </td>
+            <td class="text-center">{{data.weaponSkills[item.skill].level}}</td>
+            <td class="text-center">{{item.damage}}</td>
+            <td class="text-center">
+              <input class="bindable" data-bind="data.weapons.{{forloop.counter0}}.broken" type="checkbox" {% if item.broken %}checked{% endif %}>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+
+    <div>
+      <div class="armor body">
+        <div class="icon">{{data.armor.armor}}</div>
+        <div class="content">
+          <div class="label">{{data.armor.name}}</div>
+          <p>Banes: <strong>{{data.armor.banes|join: ', '}}</strong></p>
+        </div>
+      </div>
+
+      <div class="armor helmet">
+        <div class="icon">{{data.helmet.armor}}</div>
+        <div class="content">
+          <div class="label">{{data.helmet.name}}</div>
+          <p>Banes: <strong>{{data.helmet.banes|join: ', '}}</strong></p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="skills" class="collapse">
+    
+    <div class="box">
+
+      <div class="header">
+        <h2 class="title">Skills</h2>
+      </div>
+      
+      <div class="content">
+
+        <table class="striped clean">
+          <tbody>
+            {% for key, value in data.coreSkills %}
+            <tr>
+              <td>
+                <strong>{{key|map: 'CoreSkill'}}</strong> {{value.attribute|uppercase|brackets}}
+              </td>
+              <td class="text-center" style="width: 10%;">
+                {{value.level|default: 0}} 
+              </td>
+              <td class="text-center" style="width: 10%;">
+                <input class="bindable" data-bind="data.coreSkills.{{key}}.advancement" type="checkbox" {% if value.advancement %}checked{% endif %}>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+
+        <h4>Weapon Skills</h4>
+
+        <table class="striped clean">
+          <tbody>
+            {% for key, value in data.weaponSkills %}
+            <tr>
+              <td>
+                <strong>{{key|map: 'WeaponSkill'}}</strong> {{value.attribute|uppercase|brackets}}
+              </td>
+              <td class="text-center" style="width: 10%;">
+                {{value.level|default: 0}} 
+              </td>
+              <td class="text-center" style="width: 10%;">
+                <input class="bindable" data-bind="data.weaponSkills.{{key}}.advancement" type="checkbox" {% if value.advancement %}checked{% endif %}>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer"></div>
+    </div>
+    
+  </section>
+
+  <section id="spells" class="collapse">
+    <h4>Spells</h4>
+
+    <div class="box">
+      <table class="fancy">
+        <thead>
+          <tr>
+            <th class="text-center">Grimoire</th>
+            <th class="text-center">Prep</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for spell in data.spells %}
+          <tr>
+            <td>
+              <strong>{{spell.name}}</strong>
+              <p>{{spell.school|map: 'SpellSchool'}}{% if spell.magicTrick == true %} • Magic Trick{% endif %}{{spell.castingTime|map: 'SpellCastingTime'|prefix: ' • '}}{{spell.duration|map: 'SpellDuration'|prefix: ' • '}}{{spell.range|format|units: 'm'|prefix: ' • '}} {{spell.rangeType|brackets}}</p>
+            </td>
+            <td class="text-center">
+              <input class="bindable" data-bind="data.spells.{{forloop.counter0}}.prepared" type="checkbox" {% if spell.prepared %}checked{% endif %}>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+
+  </section>
+
+  <section id="items" class="collapse">
+
+    <div class="box">
+      <table class="fancy">
+        <thead>
+          <tr>
+            <th class="text-center">Inventory</th>
+            <th>Wgt</th>
+            <th>Act</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in data.items.standard %}
+          <tr>
+            <td>
+              <strong>{{item.name}}</strong>
+              {{item.descr|md}}
+            </td>
+            <td class="text-center">{{item.weight}}</td>
+            <td class="text-center">
+              <input class="bindable" data-bind="{{item.keyPath}}.active" type="checkbox" {% if item.active %}checked{% endif %}>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section id="other" class="collapse">
+    <p>other</p>
+  </section>
+
+  <hr>
+
+  <div>
+    <input class="bindable" data-bind="data.memento" type="text" value="{{data.memento}}" />
+  </div>
+
+  {% if descr %}
+  {{descr|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script>
+
+  document.body.addEventListener("change", function (e) {
+    if (e.target.matches("input[type=checkbox].bindable")) {
+      let keyPath = e.target.dataset.bind
+      let value = (e.target.checked) == true
+      updateValue(keyPath, value)
+    }
+
+    if (e.target.matches("input[type=text].bindable")) {
+      let keyPath = e.target.dataset.bind
+      let value = (event.target.value)
+      updateValue(keyPath, value)
+    }
+
+    if (e.target.matches("input[type=number].bindable")) {
+      let keyPath = e.target.dataset.bind
+      let value = Number(event.target.value)
+      updateValue(keyPath, value)
+    }
+
+    if (e.target.matches("input[type=checkbox].group-bindable")) {
+      let keyPath = e.target.dataset.bind
+      let index = Number(e.target.dataset.index)
+      let currentValue = Number(e.target.dataset.value)
+
+      var newValue = 0
+      if (index > currentValue || index < currentValue) {
+        newValue = index;
+      } else {
+        newValue = index - 1;
+      }
+
+      updateValue(keyPath, newValue)
+    }
+    
+  });
+
+  // Show a section by ID
+  function showSection(id) {
+    localStorage.setItem("activeSection", id); // save selection
+
+    document.querySelectorAll(".collapse").forEach(section => {
+      section.classList.toggle("visible", section.id === id);
+    });
+  }
+
+  function showSavedSection() {
+    const saved = localStorage.getItem("activeSection") || "main";
+    showSection(saved);
+  }
+
+  // On page load, restore last opened section
+  window.addEventListener("load", () => {
+    initialize()
+  });
+
+  function initialize() {
+    showSavedSection();
+
+    // Handle menu clicks
+    const buttons = document.querySelectorAll(".menu-item");
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        const target = button.getAttribute("data-target");
+        showSection(target)
+      });
+    });
+  }
+
+</script>
+{% endblock %}

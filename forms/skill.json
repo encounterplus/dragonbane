@@ -1,0 +1,22 @@
+{
+  "title": "Ability",
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "attribute": "data.type",
+          "attributeType": "SkillType",
+          "title": "Common.Type",
+          "type": "picker"
+        },
+        {
+          "attribute": "data.attribute",
+          "title": "Common.Attribute",
+          "type": "picker",
+          "attributeType": "Attribute"
+        }
+      ],
+    },
+  ]
+}

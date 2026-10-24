@@ -1,0 +1,127 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "fields": [
+        {
+          "placeholder": "Name",
+          "attribute": "name"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "visibleIf": "magicTrick == nil or magicTrick == false",
+      "fields": [
+        {
+          "title": "Prepared",
+          "type": "toggle",
+          "attribute": "prepared"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Spell.School",
+          "type": "picker",
+          "attribute": "school",
+          "attributeType": "SpellSchool"
+        },
+        {
+          "type": "toggle",
+          "title": "Spell.MagicTrick",
+          "attribute": "magicTrick",
+        },
+      ]
+    },
+    {
+      "title": "Spell.SpellProperties",
+      "type": "group",
+      "fields": [
+        {
+          "title": "Spell.Rank",
+          "type": "number",
+          "attribute": "rank",
+          "visibleIf": "magicTrick == nil or magicTrick == false"
+        }, 
+        {
+          "title": "Spell.Requirement",
+          "type": "multiPicker",
+          "attribute": "requirement",
+          "attributeType": "SpellRequirement"
+        },
+        {
+          "title": "Spell.CastingTime",
+          "type": "picker",
+          "attribute": "castingTime",
+          "attributeType": "SpellCastingTime"
+        },
+        {
+          "title": "Common.Range",
+          "type": "form",
+          "text": "{% include 'spell-range.md' data %}",
+          "form": {
+            "title":  "Common.Range",
+            "sections": [
+              {
+                "title": "Common.Type",
+                "type": "picker",
+                "attribute": "rangeType",
+                "attributeType": "SpellRange",
+              },
+              {
+                "type": "group",
+                "visibleIf": "rangeType == nil or rangeType == 'range'",
+                "title": "Common.Value",
+                "fields": [
+                  {
+                    "title": "Common.Range",
+                    "units": "m",
+                    "type": "number",
+                    "attribute": "range",
+                  }
+                ]
+              },
+            ]
+          }
+        },
+        {
+          "title": "Spell.AreaOfEffect",
+          "type": "picker",
+          "attribute": "areaEffect",
+          "attributeType": "AreaOfEffect"
+        },
+        {
+          "title": "Spell.Duration",
+          "type": "picker",
+          "attribute": "duration",
+          "attributeType": "SpellDuration"
+        }
+      ]
+    },
+    {
+      "title": "Description",
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "descr"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "title": "Reference",
+      "fields": [
+        {
+          "title": "Reference",
+          "type": "reference",
+          "attribute": "reference",
+          "attributeType": "Class"
+        },
+      ]
+    },
+  ]
+}

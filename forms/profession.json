@@ -1,0 +1,38 @@
+{
+  "title": "Profession",
+  "sections": [
+    {
+      "title": "Common.ShortDescription",
+      "type": "group",
+      "fields": [
+        {
+          "type": "textArea",
+          "attribute": "data.descr"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "fields": [
+        {
+          "title": "Profession.KeyAttribute",
+          "type": "picker",
+          "attribute": "data.attribute",
+          "attributeType": "Attribute"
+        },
+        {
+          "title": "Common.Skills",
+          "type": "multiPicker",
+          "attribute": "data.skills",
+          "attributeType": "Skill"
+        },
+        {
+          "title": "Common.Abilities",
+          "type": "multiPicker",
+          "attribute": "data.abilities",
+          "attributeType": "Ability"
+        }
+      ]
+    }
+  ]
+}

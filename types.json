@@ -1,0 +1,203 @@
+{
+  "Attribute": {
+    "str": "Attribute.Strength",
+    "agl": "Attribute.Agility",
+    "con": "Attribute.Constitution",
+    "int": "Attribute.Intelligence",
+    "wil": "Attribute.Willpower",
+    "cha": "Attribute.Charisma"
+  },
+   "AbilityType": {
+    "kin": "AbilityType.Kin",
+    "heroic": "AbilityType.Heroic"
+  },
+  "Age": {
+    "young": "Age.Young",
+    "adult": "Age.Adult",
+    "old": "Age.Old"
+  },
+  "Size": {
+    "small": "Size.Small",
+    "normal": "Size.Normal",
+    "large": "Size.Large",
+    "huge": "Size.Huge",
+    "swarm": "Size.Swarm"
+  },
+  "SkillType": {
+    "core": "SkillType.Core",
+    "weapon": "SkillType.Weapon",
+    "magic": "SkillType.Magic"
+  },
+  "CoreSkill": {
+    "acrobatics": "CoreSkill.Acrobatics",
+    "awareness": "CoreSkill.Awareness",
+    "bartering": "CoreSkill.Bartering",
+    "beastLore": "CoreSkill.BeastLore",
+    "bluffing": "CoreSkill.Bluffing",
+    "bushcraft": "CoreSkill.Bushcraft",
+    "crafting": "CoreSkill.Crafting",
+    "evade": "CoreSkill.Evade",
+    "healing": "CoreSkill.Healing",
+    "huntingFishing": "CoreSkill.HuntingAndFishing",
+    "languages": "CoreSkill.Languages",
+    "mythsLegends": "CoreSkill.MythsAndLegends",
+    "performance": "CoreSkill.Performance",
+    "persuasion": "CoreSkill.Persuasion",
+    "riding": "CoreSkill.Riding",
+    "seamanship": "CoreSkill.Seamanship",
+    "sleightOfHand": "CoreSkill.SleightOfHand",
+    "sneaking": "CoreSkill.Sneaking",
+    "spotHidden": "CoreSkill.SpotHidden",
+    "swimming": "CoreSkill.Swimming"
+  },
+  "WeaponSkill": {
+    "axes": "WeaponSkill.Axes",
+    "bows": "WeaponSkill.Bows",
+    "brawling": "WeaponSkill.Brawling",
+    "crossbows": "WeaponSkill.Crossbows",
+    "hammers": "WeaponSkill.Hammers",
+    "knives": "WeaponSkill.Knives",
+    "slings": "WeaponSkill.Slings",
+    "spears": "WeaponSkill.Spears",
+    "staves": "WeaponSkill.Staves",
+    "swords": "WeaponSkill.Swords"
+  },
+  "MagicSkill": {
+    "general": "MagicSkill.General",
+    "animism": "MagicSkill.Animism",
+    "mentalism": "MagicSkill.Mentalism",
+    "elementalism": "MagicSkill.Elementalism"
+  },  
+  "ItemType": {
+    "armor": "ItemType.Armor",
+    "helmet": "ItemType.Helmet",
+    "meleeWeapon": "ItemType.MeleeWeapon",
+    "rangedWeapon": "ItemType.RangedWeapon",
+    "clothes": "ItemType.Clothes",
+    "musicalInstrument": "ItemType.MusicalInstrument",
+    "tradeGood": "ItemType.TradeGood",
+    "studies": "ItemType.Studies",
+    "lightSource": "ItemType.LightSource",
+    "tool": "ItemType.Tool",
+    "container": "ItemType.Container",
+    "medicine": "ItemType.Medicine",
+    "service": "ItemType.Service",
+    "huntingFishing": "ItemType.HuntingFishing",
+    "travel": "ItemType.Travel",
+    "animal": "ItemType.Animal"
+  },  
+  "MonsterType": {
+    "nightkin": "MonsterType.Nightkin",
+    "rarekin": "MonsterType.RareKin",
+    "insectoid": "MonsterType.Insectoid",
+    "troll": "MonsterType.Troll",
+    "giant": "MonsterType.Giant",
+    "beast": "MonsterType.Beast",
+    "undead": "MonsterType.Undead",
+    "dragon": "MonsterType.Dragon",
+    "demon": "MonsterType.Demon"
+  },
+  "Supply": {
+    "common": "Supply.Common",
+    "uncommon": "Supply.Uncommon",
+    "rare": "Supply.Rare",
+    "unique": "Supply.Unique"
+  },
+  "ArmorEffect": {
+    "sneakBane": "ArmorEffect.SneakBane",
+    "evadeBane": "ArmorEffect.EvadeBane",
+    "acrobaticsBane": "ArmorEffect.AcrobaticsBane",
+    "awarenessBane": "ArmorEffect.AwarenessBane",
+    "rangedBane": "ArmorEffect.RangedBane"
+  },
+  "WeaponFeature": {
+    "subtle": "WeaponFeature.Subtle",
+    "long": "WeaponFeature.Long",
+    "toppling": "WeaponFeature.Toppling",
+    "piercing": "WeaponFeature.Piercing",
+    "slashing": "WeaponFeature.Slashing",
+    "bludgeoning": "WeaponFeature.Bludgeoning"
+  },
+  "ItemGrip": {
+    "oneHand": "ItemGrip.1H",
+    "twoHands": "ItemGrip.2H",
+  },
+  "SpellSchool": {
+    "general": "SpellSchool.General",
+    "animism": "SpellSchool.Animism",
+    "elementalism": "SpellSchool.Elementalism",
+    "mentalism": "SpellSchool.Mentalism"
+  },
+  "SpellCastingTime": {
+    "action": "SpellCastingTime.Action",
+    "reaction": "SpellCastingTime.Reaction",
+    "shift": "SpellCastingTime.Shift",
+    "stretch": "SpellCastingTime.Stretch"
+  },
+  "SpellRequirement": {
+    "word": "SpellRequirement.Word",
+    "gesture": "SpellRequirement.Gesture",
+    "focus": "SpellRequirement.Focus",
+    "ingredient": "SpellRequirement.Ingredient"
+  },
+  "SpellRange": {
+    "touch": "SpellRange.Touch",
+    "personal": "SpellRange.Personal"
+  },
+  "AreaOfEffect": {
+    "sphere": "AreaOfEffect.Sphere",
+    "cone": "AreaOfEffect.Cone"
+  },
+  "SpellDuration": {
+    "instant": "SpellDuration.Instant",
+    "round": "SpellDuration.Round",
+    "stretch": "SpellDuration.Stretch",
+    "shift": "SpellDuration.Shift",
+    "concentration": "SpellDuration.Concentration"
+  },
+  "CharacterSection": {
+    "abilities": "Abilities",
+    "items": "Items",
+    "spells": "Spells",
+    "other": "Other"
+  },
+  "CharacterSectionIcon": {
+    "abilities": "flag.fill",
+    "skills": "person.fill",
+    "actions": "figure.archery",
+    "spells": "bolt.fill",
+    "items": "archivebox.fill",
+    "features": "list.bullet",
+    "other": "note.text"
+  },
+   "RuleType": {
+    "condition": "RuleType.Condition",
+    "combat": "RuleType.Combat",
+    "disease": "RuleType.Disease",
+    "sense": "RuleType.Sense",
+    "source": "Common.Source",
+    "other": "RuleType.Other"
+  },
+  "SkillToAttribute": {
+    "acrobatics": "agl",
+    "awareness": "int",
+    "bartering": "cha",
+    "beastLore": "int",
+    "bluffing": "cha",
+    "bushcraft": "int",
+    "crafting": "str",
+    "evade": "agl",
+    "healing": "int",
+    "huntingFishing": "agl",
+    "languages": "int",
+    "mythsLegends": "int",
+    "performance": "cha",
+    "persuasion": "cha",
+    "riding": "agl",
+    "seamanship": "int",
+    "sleightOfHand": "agl",
+    "sneaking": "agl",
+    "spotHidden": "int",
+    "swimming": "agl"
+  },
+}

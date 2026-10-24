@@ -1,0 +1,85 @@
+[
+  {
+    "name": "Hero",
+    "label": "hero",
+    "collection": {
+      "label": "heroes"
+    },
+    "loadable": true,
+    "standalone": true,
+  },
+  {
+    "name": "Monster",
+    "label": "monster",
+    "collection": {
+      "label": "monsters"
+    },
+    "loadable": true,
+  },
+  {
+    "name": "NPC",
+    "label": "npc",
+    "collection": {
+      "label": "npcs"
+    },
+    "loadable": true,
+  },
+  {
+    "name": "Spell",
+    "label": "spell",
+    "collection": {
+      "label": "spells"
+    }
+  },
+  {
+    "name": "Item",
+    "label": "item",
+    "collection": {
+      "label": "items"
+    },
+  },
+  {
+    "name": "Kin",
+    "label": "kin",
+    "collection": {
+      "label": "kin"
+    }
+  },
+  {
+    "name": "Profession",
+    "label": "profession",
+    "collection": {
+      "label": "professions"
+    }
+  },
+  {
+    "name": "Ability",
+    "label": "ability",
+    "collection": {
+      "label": "abilities"
+    },
+  },
+  {
+    "name": "Skill",
+    "label": "skill",
+    "collection": {
+      "label": "skills"
+    }
+  },
+  {
+    "name": "Rule",
+    "label": "rule",
+    "collection": {
+      "label": "rules"
+    },
+    "dynamic": true 
+  },
+  {
+    "name": "Table",
+    "label": "table",
+    "collection": {
+      "label": "tables"
+    },
+    "native": true
+  }
+]

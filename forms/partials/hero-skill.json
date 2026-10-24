@@ -1,0 +1,25 @@
+{
+  "sections": [
+    {
+      "type": "group",
+      "title": "Entity.Skill",
+      "fields": [
+        // {
+        //   "title": "Common.Name",
+        //   "type": "text",
+        //   "attribute": "name"
+        // },
+        {
+          "title": "Common.Level",
+          "type": "number",
+          "attribute": "level"
+        },
+        {
+          "title": "Common.Advancement",
+          "type": "toggle",
+          "attribute": "advancement"
+        }
+      ]
+    }
+  ]
+}

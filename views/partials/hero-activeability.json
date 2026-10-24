@@ -1,0 +1,37 @@
+{
+  "views": [ {
+      "type": "hStack",
+      "alignment": "center",
+      "spacing": 6,
+      "views": [ {
+          "type": "vStack",
+          "spacing": 1,
+          "link": "{{reference}}",
+          "views": [
+            {
+              "value": "**{{name}}**",
+              "style": "cards",
+            },
+            {
+              "value": "{{descr}}",
+              "type": "text",
+              "style": "body"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "title": "{{wp}} WP",
+          "alignment": "center",
+          "width": 45,
+          "height": 24,
+          "padding": [ 8 ],
+          "action": {
+            "set": {
+              "data.wp.current": "#{{data.wp.current|default:0}} - {{self.wp|default: 0}}"
+            }
+          }
+        } ]
+    } 
+  ]
+}

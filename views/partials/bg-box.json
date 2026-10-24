@@ -1,0 +1,116 @@
+{
+  "views": [
+    {
+      "type": "image",
+      "imageResizeMode": "tile",
+      "value": "/images/paper5.jpg",
+      "padding": [10, 10, 10, 10]
+    },
+    {
+      "type": "vStack",
+      "spacing": 0,
+      "views": [
+        {
+          "type": "hStack",
+          "spacing": 0,
+          "views": [
+            {
+              "type": "image",
+              "imageResizeMode": "tile",
+              "value": "/images/top-left.png",
+              "width": 76,
+              "height": 78,
+            },
+            {
+              "type": "image",
+              "imageResizeMode": "tile",
+              "value": "/images/top-center.png",
+              "height": 78,
+            },
+            {
+              "type": "image",
+              "imageResizeMode": "tile",
+              "value": "/images/top-right.png",
+              "width": 78,
+              "height": 78,
+            },
+          ]
+        },
+        {
+          "type": "hStack",
+          "spacing": 0,
+          "padding": [0, 0, 10, 0],
+          "views": [
+            {
+              "type": "image",
+              "imageResizeMode": "tile",
+              "value": "/images/left.png",
+              "width": 78,
+            },
+            {
+              "type": "spacer",
+            },
+            {
+              "type": "image",
+              "imageResizeMode": "tile",
+              "value": "/images/right.png",
+              "width": 78,
+            },
+          ]
+        },
+      ]
+    },
+    {
+      "type": "vStack",
+      "spacing": 0,
+      "views": [
+        {
+          "type": "spacer",
+        },
+        {
+          "type": "zStack",
+          "spacing": 0,
+          "views": [
+            {
+              "type": "image",
+              "imageResizeMode": "tile",
+              "value": "/images/line.png",
+              "height": 16,
+              "padding": [0, 20],
+            },
+            {
+              "type": "hStack",
+              "alignment": "center",
+              "spacing": 0,
+              "views": [
+                {
+                  "type": "image",
+                  "value": "/images/line-left.png",
+                  "height": 16,
+                },
+                {
+                  "type": "spacer",
+                },
+
+                {
+                  "type": "image",
+                  "value": "/images/goat.png",
+                  "height": 21,
+                },
+                {
+                  "type": "spacer",
+                },
+                {
+                  "type": "image",
+                  "value": "/images/line-right.png",
+                  "height": 16
+                },
+              ]
+            },
+           
+          ]
+        },
+      ]
+    },
+  ]
+}

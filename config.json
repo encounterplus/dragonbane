@@ -1,0 +1,136 @@
+{
+  "measurement": {
+    "metric": {
+      "default": true,
+      "title": "MeasurementSystem.Metric",
+      "units": [
+        "m",
+        "km",
+        "kg"
+      ],
+      "format": "@value @unit",
+      "conversion": {
+        "imperial": {
+          "m": {
+            "ft": "@value / 0.3"
+          },
+          "km": {
+            "mi": "@value / 1.5"
+          },
+          "kg": {
+            "lb": "@value * 2"
+          }
+        }
+      }
+    },
+    "imperial": {
+      "title": "MeasurementSystem.Imperial",
+      "units": [
+        "ft",
+        "mi",
+        "lb"
+      ],
+      "format": "@value @unit.",
+      "conversion": {
+        "metric": {
+          "ft": {
+            "m": "@value * 0.3"
+          },
+          "mi": {
+            "km": "@value * 1.5"
+          },
+          "lb": {
+            "kg": "@value * 0.5"
+          }
+        },
+      }
+    },
+  },
+  "combat": {
+    "initiative": {
+      "mode": "draw",
+      "drawPool": 10,
+      "rollTimes": "@entity.data.ferocity",
+      "sortOrder": "asc"
+    },
+  },
+  "entities": {
+    "Default": {
+      "view": {
+        "renderer": "html"
+      },
+      "combatant": {
+        "image": "none",
+        "bars": [
+          {
+            "attribute": "data.hp",
+            "title": "Common.HitPoints",
+            "label": "Common.HP",
+          }
+        ]
+      }
+    },
+    "Monster": {
+      "collection": {
+        "image": "token"
+      },
+      "combatant": {
+        "bars": [
+          {
+            "attribute": "data.hp",
+            "title": "Common.HitPoints",
+            "label": "Common.HP",
+          },
+          {
+            "attribute": "data.wp",
+            "title": "Common.Willpower",
+            "label": "Common.WP",
+          }
+        ]
+      }
+    },
+    "NPC": {
+      "collection": {
+        "image": "token"
+      },
+      "combatant": {
+        "bars": [
+          {
+            "attribute": "data.hp",
+            "title": "Common.HitPoints",
+            "label": "Common.HP",
+          },
+          {
+            "attribute": "data.wp",
+            "title": "Common.Willpower",
+            "label": "Common.WP",
+          }
+        ]
+      }
+    },
+    "Hero": {
+      "role": "friendly",
+      "view": {
+        "renderer": "html",
+        "updateMode": "event"
+      },
+      "collection": {
+        "image": "token"
+      },
+      "combatant": {
+        "bars": [
+          {
+            "attribute": "data.hp",
+            "title": "Common.HitPoints",
+            "label": "Common.HP",
+          },
+          {
+            "attribute": "data.wp",
+            "title": "Common.Willpower",
+            "label": "Common.WP",
+          }
+        ]
+      }
+    }
+  }
+}

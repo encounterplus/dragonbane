@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="spell" class="container-fluid">
+
+  <h1 class="title2">{{name}}</h1>
+
+  <div class="section-stats">
+    {% markdown -%}
+    {% include "spell-primary.md" %}
+    {% endmarkdown %}
+  </div>
+
+  {% if descr %}
+  {{descr|md}}
+  {% endif %}
+
+  {% if notes %}
+  <h3>{{'Common.Notes'|l}}</h3>
+  {{notes|md}}
+  {% endif %}
+
+  {% if image %}
+  <div style="display: flex; justify-content: center; margin-bottom: 1rem;">
+    <a href="{{image|resolvePath}}" target="_blank"><img style="height: 100%; max-height: 512px;" src="{{image|resolvePath}}" /></a>
+  </div>
+  {% endif %}
+
+  {% include "footer.html" %}
+</main>
+{% endblock %}

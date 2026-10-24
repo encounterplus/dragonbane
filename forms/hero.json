@@ -1,0 +1,413 @@
+{
+  "title": "Character",
+  // tabbed form
+  "tabs": [
+    // MAIN
+    {
+      "title": "Main",
+      "icon": "person",
+      "sections": [
+        {
+          "title": "Entity.Kin",
+          "type": "group",
+          "fields": [
+            {
+              "type": "form",
+              "title": "{{data.kin.name}}",
+              "attribute": "data.kin",
+              "attributeType": "Kin",
+              "custom": {
+                "map": {
+                  "movement": "data.movement",
+                  "abilities": "data.abilities",
+                  "descr": "descr"
+                }
+              },
+              "form": {
+                "title": "Entity.Kin",
+                "partial": "hero-kin"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Entity.Profession",
+          "type": "group",
+          "fields": [
+            {
+              "type": "form",
+              "title": "{{data.profession.name}}",
+              "attribute": "data.profession",
+              "attributeType": "Profession",
+              "custom": {
+                "map": {
+                  "attribute": "data.attribute",
+                  "skills": "data.skills",
+                  "abilities": "data.abilities",
+                  "descr": "descr"
+                }
+              },
+              "form": {
+                "title": "Entity.Profession",
+                "partial": "hero-profession"
+              }
+            },
+          ]
+        },
+        {
+          "title": "Common.Attributes",
+          "type": "group",
+          "fields": [
+            {
+              "type": "hStack",
+              "fields": [
+                {
+                  "title": "Attribute.STR",
+                  "type": "number",
+                  "alignment": "top",
+                  "attribute": "data.attributes.str"
+                },
+                {
+                  "title": "Attribute.CON",
+                  "type": "number",
+                  "alignment": "top",
+                  "attribute": "data.attributes.con"
+                },
+                {
+                  "title": "Attribute.AGL",
+                  "type": "number",
+                  "alignment": "top",
+                  "attribute": "data.attributes.agl"
+                },
+                {
+                  "title": "Attribute.INT",
+                  "type": "number",
+                  "alignment": "top",
+                  "attribute": "data.attributes.int"
+                },
+                {
+                  "title": "Attribute.WIL",
+                  "type": "number",
+                  "alignment": "top",
+                  "attribute": "data.attributes.wil"
+                },
+                {
+                  "title": "Attribute.CHA",
+                  "type": "number",
+                  "alignment": "top",
+                  "attribute": "data.attributes.cha"
+                }
+              ]
+            },
+          ]
+        },
+        {
+          "title": "Common.Abilities",
+          "type": "list",
+          "attribute": "data.abilities",
+          "attributeType": "Ability",
+          "custom": {
+            "map": {
+              "wp": "data.wp",
+              "descr": "descr"
+            }
+          },
+          "form": {
+            "title": "Common.Abilities",
+            "partial": "hero-ability"
+          }
+        },
+        {
+          "title": "Age",
+          "type": "group",
+          "fields": [ {
+              "title": "Age",
+              "type": "picker",
+              "attribute": "data.age",
+              "attributeType": "Age",
+            },
+          ]
+        },
+        {
+          "title": "Hero.Weakness",
+          "type": "group",
+          "fields": [
+            {
+              "type": "text",
+              "attribute": "data.weakness",
+            }
+          ]
+        },
+        {
+          "title": "Appearance",
+          "type": "group",
+          "fields": [
+            {
+              "type": "text",
+              "attribute": "data.appearance"
+            },
+          ]
+        },
+        {
+          "title": "Common.HitPoints",
+          "type": "group",
+          "fields": [ {
+              "title": "Common.Current",
+              "type": "number",
+              "attribute": "data.hp.current"
+            },
+            {
+              "title": "Common.Maximum",
+              "type": "number",
+              "attribute": "data.hp.maximum"
+            } ]
+        },
+        {
+          "title": "Common.WillpowerPoints",
+          "type": "group",
+          "fields": [ {
+              "title": "Common.Current",
+              "type": "number",
+              "attribute": "data.wp.current"
+            },
+            {
+              "title": "Common.Maximum",
+              "type": "number",
+              "attribute": "data.wp.maximum"
+            } ]
+        },
+      ]
+    },
+    // SKILLS
+    {
+      "title": "Skills",
+      "icon": "flag",
+      "sections": [
+        {
+          "title": "Hero.CoreSkills",
+          "type": "group",
+          "attribute": "data.coreSkills",
+          "attributeType": "CoreSkill",
+          "custom": {
+            "itemTitle": "{{key|map: 'CoreSkill'}}",
+          },
+          "fields": [
+            {
+              "placeholder": "Common.Level",
+              "type": "number",
+              "attribute": "level"
+            },
+            {
+              "type": "checkbox",
+              "attribute": "advancement",
+            },
+          ]
+        },
+        {
+          "title": "Hero.WeaponSkills",
+          "type": "group",
+          "attribute": "data.weaponSkills",
+          "attributeType": "WeaponSkill",
+          "custom": {
+            "itemTitle": "{{key|map: 'WeaponSkill'}}",
+          },
+          "fields": [
+            {
+              "placeholder": "Common.Level",
+              "type": "number",
+              "attribute": "level"
+            },
+            {
+              "type": "checkbox",
+              "attribute": "advancement"
+            }
+          ],
+          // "form": {
+          //   "title": "{{key|map: 'WeaponSkill'}}",
+          //   "partial": "hero-skill"
+          // }
+        },
+        {
+          "title": "Hero.MagicSkills",
+          "type": "group",
+          "attribute": "data.magicSkills",
+          "attributeType": "MagicSkill",
+          "custom": {
+            "itemTitle": "{{key|map: 'MagicSkill'}}",
+          },
+          "fields": [
+            {
+              "placeholder": "Common.Level",
+              "type": "number",
+              "attribute": "level"
+            },
+            {
+              "type": "checkbox",
+              "attribute": "advancement"
+            }
+          ]
+        }
+      ]
+    },
+    // INVENTORY
+    {
+      "title": "Inventory",
+      "icon": "archivebox",
+      "sections": [ {
+          "type": "group",
+          "title": "{{'Common.Currency'|l}}: {% eval %} ({{data.currency.cp|default: 0}} / 100) + ({{data.currency.sp|default: 0}} / 10) + {{data.currency.gp|default: 0}} {% endeval %} gold",
+          "fields": [ {
+              "type": "hStack",
+              "fields": [ {
+                  "title": "Currency.Copper",
+                  "placeholder": "—",
+                  "type": "number",
+                  "alignment": "top",
+                  "attribute": "data.currency.cp",
+                },
+                {
+                  "title": "Currency.Silver",
+                  "placeholder": "—",
+                  "type": "number",
+                  "alignment": "top",
+                  "attribute": "data.currency.sp",
+                },
+                {
+                  "title": "Currency.Gold",
+                  "placeholder": "—",
+                  "type": "number",
+                  "alignment": "top",
+                  "attribute": "data.currency.gp",
+                },
+              ]
+            },
+          ]
+        },
+        {
+          "title": "Hero.Armor",
+          "type": "group",
+          "fields": [
+            {
+              "type": "form",
+              "attribute": "data.armor",
+              "attributeType": "Item",
+              "title": "{{data.armor.name}}",
+              "custom": {
+                "map": {
+                  "armor": "data.armor",
+                  "boons": "data.boons",
+                  "banes": "data.banes",
+                }
+              },
+              "form": {
+                "title": "Hero.Armor",
+                "partial": "hero-armor"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Hero.Helmet",
+          "type": "group",
+          "fields": [
+            {
+              "type": "form",
+              "attribute": "data.helmet",
+              "attributeType": "Item",
+              "title": "{{data.helmet.name}}",
+              "custom": {
+                "map": {
+                  "armor": "data.armor",
+                  "boons": "data.boons",
+                  "banes": "data.banes",
+                }
+              },
+              "form": {
+                "title": "Hero.Helmet",
+                "partial": "hero-armor"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Hero.Weapons",
+          "type": "list",
+          "attribute": "data.weapons",
+          "attributeType": "Item",
+          "custom": {
+            "map": {
+              "skill": "data.skill",
+              "grip": "data.grip",
+              "range": "data.range",
+              "damage": "data.damage",
+              "durability": "data.durability",
+              "features": "data.features"
+            }
+          },
+          "form": {
+            "title": "Hero.Weapon",
+            "partial": "hero-weapon"
+          }
+        },
+        {
+          "title": "Hero.Items",
+          "type": "list",
+          "attribute": "data.items",
+          "attributeType": "Item",
+          "custom": {
+            "map": {
+              "weight": "data.weight",
+              "descr": "descr"
+            }
+          },
+          "form": {
+            "title": "Item",
+            "partial": "hero-item"
+          }
+        },
+        {
+          "title": "Hero.Memento",
+          "type": "group",
+          "fields": [
+            {
+              "type": "textArea",
+              "attribute": "data.memento",
+            }
+          ]
+        },
+      ]
+    },
+    // SPELLS
+    {
+      "title": "Spells",
+      "icon": "bolt",
+      "sections": [
+        {
+          "title": "Spells",
+          "type": "list",
+          "attribute": "data.spells",
+          "attributeType": "Spell",
+          "custom": {
+            "map": {
+              "school": "data.school",
+              "magicTrick": "data.magicTrick",
+              "rank": "data.rank",
+              "requirement": "data.requirement",
+              "castingTime": "data.castingTime",
+              "rangeType": "data.rangeType",
+              "range": "data.range",
+              "areaEffect": "data.areaEffect",
+              "duration": "data.duration",
+              "descr": "descr"
+            },
+            "itemDetail": "{{definition.detail}}"
+          },
+          "form": {
+            "title": "Spell",
+            "partial": "hero-spell"
+          }
+        }
+      ]
+    }
+  ]
+}

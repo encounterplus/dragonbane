@@ -1,0 +1,102 @@
+{
+  "views": [
+    {
+      "style": "title",
+      "value": "Primary Skills",
+      "alignment": "center"
+    },
+    {
+      "type": "hStack",
+      "alignment": "leading",
+      "spacing": 6,
+      "views": [
+        {
+          "value": "SKILL",
+          "style": "textitalic",
+        },
+        {
+          "value": "VALUE",
+          "style": "textitalic",
+          "alignment": "center",
+          "width": 50,
+        },
+        {
+          "value": "ADVANCE",
+          "style": "textitalic",
+          "alignment": "trailing",
+          "width": 70,
+        },
+      ]
+    },
+    {
+      "type": "divider",
+      "padding": [ 0 ]
+    },
+    {
+      "type": "list",
+      "attribute": "data.coreSkills",
+      "attributeType": "CoreSkill",
+      "custom": {
+        "divider": true
+      },
+      "views": [
+        {
+          "type": "hStack",
+          "padding": [ 4 ],
+          "views": [
+            {
+              "value": "**{{key|map: 'CoreSkill'}}** {{value.attribute|uppercase|brackets}}",
+              "width": 0
+            },
+            {
+              "value": "{{value.level|default: '-'}}",
+              "link": "/roll/1d20/{{key|map: 'CoreSkill'}}",
+              "style": "body-bold",
+              "alignment": "center",
+              "width": 50,
+            },
+            {
+              "attribute": "value.advancement",
+              "action": {
+                "set": {
+                  "advancement": {
+                    "transform": "toggle"
+                  }
+                }
+              },
+              "type": "checkbox",
+              "alignment": "center",
+              "width": 62,
+              "height": 15,
+            },
+          ]
+        },
+      ]
+    },
+    {
+      "type": "hStack",
+      "alignment": "leading",
+      "spacing": 6,
+      "views": [
+        {
+          "value": "{% if data.angry == true %}~~**Awareness (INT)**~~{% else %}Awareness (INT) {% endif %}",
+          "style": "body",
+        },
+        {
+          "value": "{{data.skill.awareness|default: '-'}}",
+          "link": "{% if data.angry == true %}/roll/2d20kh/Awareness (BANE){% else %}/roll/1d20/Awareness{% endif %}",
+          "style": "body-bold",
+          "alignment": "center",
+          "width": 44,
+        },
+        {
+          "attribute": "data.awareness.advancement",
+          "type": "checkbox",
+          "alignment": "center",
+          "width": 60,
+          "height": 17,
+        },
+      ]
+    }
+  ]
+}

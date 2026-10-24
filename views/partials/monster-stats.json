@@ -1,0 +1,75 @@
+{
+  "views": [
+    {
+      "type": "vStack",
+      "spacing": 0,
+      "views": [
+        {
+          "type": "hStack",
+          "bgColor": "#5B3A2322",
+          "borderWidth": 1,
+          "borderColor": "#5B3A23",
+          "borderEdges": [
+            "top",
+            "bottom"
+          ],
+          "padding": [
+            8
+          ],
+          "views": [
+            {
+              "type": "text",
+              "style": "stats-body",
+              "value": "**{{'Monster.Ferocity'|l}}**: {{data.ferocity|default: '-'}}",
+            },
+            {
+              "type": "text",
+              "style": "stats-body",
+              "value": "**{{'Monster.Size'|l}}**: {{data.size|map: 'Size'|default: '-'}}",
+            },
+          ]
+        },
+        {
+          "type": "hStack",
+          "borderWidth": 1,
+          "borderColor": "#5B3A23",
+          "borderEdges": [
+            "bottom"
+          ],
+          "padding": [
+            8
+          ],
+          "views": [
+            {
+              "type": "text",
+              "style": "stats-body",
+              "value": "**{{'Monster.Movement'|l}}**: {{data.movement|default: '-'}}",
+            },
+            {
+              "type": "text",
+              "style": "stats-body",
+              "value": "**{{'Common.Armor'|l}}**: {{data.armor|default: '-'}}",
+            },
+            {
+              "type": "text",
+              "style": "stats-body",
+              "value": "**{{'Common.HP'|l}}**: {{data.hp|default: '-'}}",
+            },
+          ]
+        },
+      ]
+    },
+    {
+      "type": "list",
+      "attribute": "data.features",
+      "style": "section",
+      "views": [
+        {
+          "value": "**{{name}}:** {{text}}",
+          "type": "text",
+          "style": "stats-body",
+        }
+      ]
+    },
+  ]
+}

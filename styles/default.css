@@ -819,6 +819,24 @@ table.clean {
   display: none;
 }
 
+/* all but a phone's width, with no portrait: a helmet emblem in its place, in the panel's teal, over
+   the name banner */
+@media (min-width: 576px) {
+  #hero .sheet-header > .title-special.no-portrait::before {
+    content: "";
+    display: block;
+    width: 5.5rem;
+    height: 5.5rem;
+    margin: 0 auto -1.3rem;
+    border: 3px solid #0f3b33;
+    border-radius: 50%;
+    background:
+      url("../icons/heroes.png") center 45% / 62% no-repeat,
+      radial-gradient(circle at 50% 35%, #2f7a6a, #1b594d 60%, #123f37);
+    box-shadow: 0 0 0 2px #8fb5a6, inset 0 0 0.75rem rgb(0 0 0 / 0.5);
+  }
+}
+
 /* a wide hero sheet: the portrait and name beside the attribute panel; kin and profession side by
    side */
 @media (min-width: 768px) {
@@ -836,12 +854,6 @@ table.clean {
         font-size: 1.1rem;
       }
     }
-
-    /* no portrait: the name banner alone, larger, level with the panel */
-    > .title-special.no-portrait h2 {
-      padding: 1.6rem 0.75rem 0.5rem;
-      font-size: 1.3rem;
-    }
   }
 
   #hero .origins.fields {
@@ -852,9 +864,35 @@ table.clean {
       flex: 1 1 0;
     }
   }
+}
 
-  /* all six attributes over the panel's rings, sized by the panel's width (cqw): the rings are
-     11.43% apart from 22.1%, their holes 6.4% wide and centred at half the panel's height */
+/* a medium sheet: the panel under the name, the sheet's width but no narrower than 600px (its labels
+   no smaller than on a wide sheet at 768px), centred, the dragon heads cut off by the header; the
+   name banner over the panel's top ornament */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  #hero .sheet-header {
+    overflow-x: clip;
+
+    > .title-special {
+      z-index: 3;
+      margin-bottom: -1.1rem;
+
+      h2 {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  #hero .attribute-panel {
+    width: max(100%, 600px);
+    margin-inline: min(0px, (100% - 600px) / 2);
+  }
+}
+
+/* all but a phone's width: all six attributes over the panel's rings, sized by the panel's width
+   (cqw): the rings are 11.43% apart from 22.1%, their holes 6.4% wide and centred at half the
+   panel's height */
+@media (min-width: 576px) {
   #hero .attribute-panel {
     container-type: inline-size;
 

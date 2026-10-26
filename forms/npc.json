@@ -97,19 +97,19 @@
           "title": "NPC.MagicTricks",
           "attribute": "data.magicTricks",
           "attributeType": "Spell",
-          "type": "list"
+          "type": "multiPicker"
         },
         {
           "title": "Common.Spells",
           "attribute": "data.spells",
           "attributeType": "Spell",
-          "type": "list"
+          "type": "multiPicker"
         },
         {
           "title": "Common.Abilities",
           "attribute": "data.abilities",
           "attributeType": "Ability",
-          "type": "list"
+          "type": "multiPicker"
         },
       ]
     },

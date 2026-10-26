@@ -1,0 +1,15 @@
+{
+  "data": {
+    "school": "SpellSchool",
+    "magicTrick": "boolean",
+    "rank": { "type": "integer", "min": 0 },
+    "prerequisite": "string",
+    // free text, such as "Gesture, ingredient (pebbles)"
+    "requirement": "string",
+    "castingTime": "SpellCastingTime",
+    "rangeType": "SpellRange",
+    "range": "integer",
+    "areaEffect": "AreaOfEffect",
+    "duration": "SpellDuration"
+  }
+}

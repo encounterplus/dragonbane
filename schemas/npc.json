@@ -1,0 +1,18 @@
+{
+  "data": {
+    "descr": "text",
+    "movement": "integer",
+    "hp": { "type": "integer", "min": 0 },
+    "wp": { "type": "integer", "min": 0 },
+    "damageBonus": { "properties": { "str": "dice", "agl": "dice" } },
+    "armor": { "properties": { "text": "string", "rating": "integer" } },
+    "skills": [{ "ref": "Skill", "properties": { "level": "integer" } }],
+    // spell and ability names, as the pickers store them and views/npc.html links them
+    "magicTricks": ["string"],
+    "spells": ["string"],
+    "abilities": ["string"],
+    "weapons": [{ "properties": { "name": "string", "skill": "string", "level": "integer", "damage": "dice", "other": "text" } }],
+    "inventory": "text",
+    "features": ["Feature"]
+  }
+}

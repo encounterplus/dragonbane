@@ -116,11 +116,18 @@
     "toppling": "WeaponFeature.Toppling",
     "piercing": "WeaponFeature.Piercing",
     "slashing": "WeaponFeature.Slashing",
-    "bludgeoning": "WeaponFeature.Bludgeoning"
+    "bludgeoning": "WeaponFeature.Bludgeoning",
+    "thrown": "WeaponFeature.Thrown",
+    "quiver": "WeaponFeature.Quiver",
+    "shield": "WeaponFeature.Shield",
+    "mounted": "WeaponFeature.Mounted",
+    "unarmed": "WeaponFeature.Unarmed",
+    "noDamageBonus": "WeaponFeature.NoDamageBonus",
+    "noparry": "WeaponFeature.NoParry"
   },
   "ItemGrip": {
-    "oneHand": "ItemGrip.1H",
-    "twoHands": "ItemGrip.2H",
+    "1h": "ItemGrip.1H",
+    "2h": "ItemGrip.2H",
   },
   "SpellSchool": {
     "general": "SpellSchool.General",
@@ -133,12 +140,6 @@
     "reaction": "SpellCastingTime.Reaction",
     "shift": "SpellCastingTime.Shift",
     "stretch": "SpellCastingTime.Stretch"
-  },
-  "SpellRequirement": {
-    "word": "SpellRequirement.Word",
-    "gesture": "SpellRequirement.Gesture",
-    "focus": "SpellRequirement.Focus",
-    "ingredient": "SpellRequirement.Ingredient"
   },
   "SpellRange": {
     "touch": "SpellRange.Touch",
@@ -153,7 +154,8 @@
     "round": "SpellDuration.Round",
     "stretch": "SpellDuration.Stretch",
     "shift": "SpellDuration.Shift",
-    "concentration": "SpellDuration.Concentration"
+    "concentration": "SpellDuration.Concentration",
+    "permanent": "SpellDuration.Permanent"
   },
   "CharacterSection": {
     "abilities": "Abilities",

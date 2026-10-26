@@ -35,13 +35,24 @@
       "data.currency.total": "#({{data.currency.cp|default: 0}} / 100) + ({{data.currency.sp|default: 0}} / 10) + {{data.currency.gp|default: 0}}",
     },
     {
-      // items transform to sections
+      // items transform to sections; descrHTML for the sheet, see DISPLAY
       "data.items": {
         "attribute": "data.items",
+        "map": { "descrHTML": "{{self.descr|md}}" },
         "transform": "items"
       },
       // final ar
       "data.armorRating": "#{{data.armor.armor.|default: 0}} + {{data.helmet.armor|default: 0}}"
+    },
+    // DISPLAY: what a static sheet (sheets/hero) can't render itself — Markdown, with its dice
+    // links, and values in the user's measurement system. Templates use the filters directly.
+    {
+      "descrHTML": "{{descr|md}}",
+      "notesHTML": "{{notes|md}}",
+      "data.spells": {
+        "attribute": "data.spells",
+        "map": { "rangeText": "{{self.range|format|units: 'm'}}" }
+      }
     },
     // CLEANUP
     {

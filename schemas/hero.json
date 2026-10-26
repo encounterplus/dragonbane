@@ -1,0 +1,111 @@
+// The hero: what forms/hero.json edits and views/hero.html writes back.
+// Values the sheet derives (damage bonuses, movement, carrying capacity, armor rating, skill
+// names and attributes, the currency total) come from views/transforms/hero.json.
+{
+  "data": {
+    // copies of the chosen kin and profession, see custom.map in forms/hero.json
+    "kin": {
+      "ref": "Kin",
+      "properties": { "movement": "integer", "abilities": ["string"], "descr": "text" }
+    },
+    "profession": {
+      "ref": "Profession",
+      "properties": { "attribute": "Attribute", "skills": ["string"], "abilities": ["string"], "descr": "text" }
+    },
+
+    "age": "Age",
+    "weakness": "string",
+    "appearance": "string",
+    "memento": "text",
+
+    "attributes": { "map": { "type": "integer", "min": 3, "max": 18 }, "keys": "Attribute" },
+    "hp": "Pool",
+    "wp": "Pool",
+
+    "coreSkills": { "map": "SkillLevel", "keys": "CoreSkill" },
+    "weaponSkills": { "map": "SkillLevel", "keys": "WeaponSkill" },
+    "magicSkills": { "map": "SkillLevel", "keys": "MagicSkill" },
+
+    "conditions": {
+      "play": true,
+      "properties": {
+        "exhausted": "boolean",
+        "sickly": "boolean",
+        "dazed": "boolean",
+        "angry": "boolean",
+        "scared": "boolean",
+        "disheartened": "boolean"
+      }
+    },
+    "rest": {
+      "play": true,
+      "properties": { "round": "boolean", "stretch": "boolean" }
+    },
+    "deathRolls": {
+      "play": true,
+      "properties": {
+        "successes": { "type": "integer", "min": 0, "max": 3 },
+        "failures": { "type": "integer", "min": 0, "max": 3 }
+      }
+    },
+
+    "currency": {
+      "play": true,
+      "properties": {
+        "cp": { "type": "integer", "min": 0 },
+        "sp": { "type": "integer", "min": 0 },
+        "gp": { "type": "integer", "min": 0 }
+      }
+    },
+
+    "abilities": [{ "ref": "Ability", "properties": { "wp": "integer", "descr": "text" } }],
+
+    "armor": {
+      "ref": "Item",
+      "properties": { "armor": "integer", "boons": ["string"], "banes": ["string"], "descr": "text" }
+    },
+    "helmet": {
+      "ref": "Item",
+      "properties": { "armor": "integer", "boons": ["string"], "banes": ["string"], "descr": "text" }
+    },
+
+    // lists addressed by position: views/hero.html binds data.weapons.0.broken and the like
+    "weapons": [{
+      "ref": "Item",
+      "properties": {
+        "skill": "WeaponSkill",
+        "grip": "ItemGrip",
+        "range": "string",
+        "damage": "dice",
+        "durability": "integer",
+        "broken": { "type": "boolean", "play": true },
+        "features": ["WeaponFeature"],
+        "descr": "text"
+      }
+    }],
+    "items": [{
+      "ref": "Item",
+      "properties": {
+        "active": { "type": "boolean", "play": true },
+        "weight": "number",
+        "descr": "text"
+      }
+    }],
+    "spells": [{
+      "ref": "Spell",
+      "properties": {
+        "prepared": { "type": "boolean", "play": true },
+        "school": "SpellSchool",
+        "magicTrick": "boolean",
+        "rank": "integer",
+        "requirement": "string",
+        "castingTime": "SpellCastingTime",
+        "rangeType": "SpellRange",
+        "range": "integer",
+        "areaEffect": "AreaOfEffect",
+        "duration": "SpellDuration",
+        "descr": "text"
+      }
+    }]
+  }
+}

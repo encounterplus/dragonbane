@@ -1,0 +1,21 @@
+// Definitions shared by every Dragonbane schema.
+{
+  // A named feature or attack, as forms/partials/generic-feature.json writes it.
+  "Feature": {
+    "name": "string",
+    "text": "text"
+  },
+
+  // A hero's skill: its level and whether it is marked for advancement.
+  "SkillLevel": {
+    "level": { "type": "integer", "min": 0, "max": 18 },
+    "advancement": { "type": "boolean", "play": true }
+  },
+
+  // Hit points and willpower points; the combatant bars also write temporary.
+  "Pool": {
+    "current": { "type": "integer", "min": 0, "play": true },
+    "maximum": { "type": "integer", "min": 0 },
+    "temporary": { "type": "integer", "min": 0, "play": true }
+  }
+}

@@ -21,7 +21,7 @@
         {
           "title": "Item.Boons",
           "type": "multiPicker",
-          "attribute": "boones",
+          "attribute": "boons",
           "attributeType": "Skill"
         },
         {

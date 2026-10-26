@@ -1,0 +1,7 @@
+{
+  "data": {
+    "type": "AbilityType",
+    "requirement": "string",
+    "wp": { "type": "integer", "min": 0 }
+  }
+}

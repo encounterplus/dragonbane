@@ -22,7 +22,7 @@
         },
         {
           "style": "body-bold",
-          "value": "{{self.skill|map: 'WeaponSkill'}} {{data.weaponSkills[self.skill].level}}",
+          "value": "{{self.skill|map: 'WeaponSkill'}} {% if self.skill %}{{data.weaponSkills[self.skill].level}}{% endif %}",
           "context": "mixed",
           "alignment": "center",
           "link": "/roll/1d20/{{self.name}}/attack",

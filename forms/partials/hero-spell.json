@@ -48,9 +48,8 @@
         }, 
         {
           "title": "Spell.Requirement",
-          "type": "multiPicker",
-          "attribute": "requirement",
-          "attributeType": "SpellRequirement"
+          "type": "text",
+          "attribute": "requirement"
         },
         {
           "title": "Spell.CastingTime",

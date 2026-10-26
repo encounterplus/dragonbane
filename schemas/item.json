@@ -1,0 +1,20 @@
+{
+  "data": {
+    "type": "ItemType",
+    "cost": "string",
+    "supply": "Supply",
+    "weight": { "type": "number", "min": 0 },
+    "armor": "integer",
+    // skill names, as the skill picker stores them
+    "boons": ["string"],
+    "banes": ["string"],
+    "skill": "WeaponSkill",
+    "grip": "ItemGrip",
+    "str": "integer",
+    "range": "string",
+    "damage": "dice",
+    "durability": "integer",
+    "features": ["WeaponFeature"],
+    "capacity": "integer"
+  }
+}

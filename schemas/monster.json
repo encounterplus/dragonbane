@@ -1,0 +1,14 @@
+{
+  "data": {
+    "type": "MonsterType",
+    "ferocity": { "type": "integer", "min": 0 },
+    "size": "Size",
+    "movement": "integer",
+    "armor": { "type": "integer", "min": 0 },
+    "hp": { "type": "integer", "min": 0 },
+    "features": ["Feature"],
+    "attacks": ["Feature"],
+    "randomEncounter": "text",
+    "adventureSeed": "text"
+  }
+}

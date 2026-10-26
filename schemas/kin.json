@@ -1,0 +1,7 @@
+{
+  "data": {
+    "movement": "integer",
+    // ability names, as the ability picker stores them
+    "abilities": ["string"]
+  }
+}

@@ -637,7 +637,47 @@ table.clean {
 
 /* HERO */
 
-#attributes {
+/* the hero sheet's section tabs; the open one on the green banner the field labels use */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+
+  .menu-item {
+    margin: 0;
+    padding: 0.4rem 1rem;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--dark-brown-color);
+    font-size: 0.85rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+  }
+
+  .menu-item:hover {
+    text-decoration: underline;
+  }
+
+  .menu-item[aria-selected="true"] {
+    background-image: url("../images/green-bar.webp");
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+    color: white;
+    text-decoration: none;
+  }
+}
+
+/* kin and profession, under the name */
+.origins {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* a row of attributes; the hero card and sheet have two */
+#attributes, .attributes {
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
   /* background-image: url('../images/attributes-panel-small.webp'); */
@@ -717,9 +757,8 @@ svg.diamond {
 .box {
   position: relative;
   overflow: visible;
-  /* padding: 1rem; */
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
   padding-bottom: 1rem;
   margin: 0rem;
   margin-bottom: 1rem;
@@ -739,8 +778,8 @@ svg.diamond {
   &::after {
     display: block;
     content: "";
-    left: -5px;
-    right: -5px;
+    left: 0px;
+    right: 0px;
     top: 20px;
     bottom: 0px;
     position: absolute;
@@ -753,7 +792,7 @@ svg.diamond {
   .header {
     text-align: center;
     position: absolute;
-    top: -8px;
+    top: -2px;
     left: 0;
     right: 0;
     z-index: 20;
@@ -762,13 +801,13 @@ svg.diamond {
       content: "";
       display: block;
 
-      left: -15px;
-      right: -15px;
+      left: -5px;
+      right: -5px;
 
       padding-left: 20px;
       padding-right: 20px;
-      top: 15px;
-      height: 20px;
+      top: 1rem;
+      height: 1rem;
       position: absolute;
       z-index: 0;
       background-image: url("../images/goat.png"), url("../images/line-left.png"), url("../images/line-right.png"), url("../images/line.png");
@@ -784,7 +823,7 @@ svg.diamond {
       background-repeat: no-repeat;
       background-position: center;
       background-size: auto 100%;
-      min-width: 300px;
+      min-width: 120px;
       display: inline-block;
       position: relative;
       color: white;
@@ -801,13 +840,14 @@ svg.diamond {
 
       &::before {
         content: "";
-        left: -60px;
-        right: -60px;
-        top: -5px;
-        height: 60px;
+        left: -6rem;
+        right: -6rem;
+        top: 0.2rem;
+        height: 2.5rem;
         position: absolute;
         background-image: url("../images/arrow-long-left.png"), url("../images/arrow-long-right.png");
         background-repeat: no-repeat, no-repeat repeat-y;
+        background-size: auto 2.5rem, auto 2.5rem;
         background-position: left, right;
       }
     }
@@ -819,14 +859,27 @@ svg.diamond {
     padding-top: 3rem;
   }
 
-  .footer {
-    left: -15px;
-    right: -15px;
+  /* buttons under the content: raised above the paper like .content */
+  .actions {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0.75rem 0 1rem;
+
+    /* compact, like the Shift Rest button */
+    button {
+      padding: 0.1rem 1rem;
+    }
+  }
+
+  footer, .footer {
+    left: -0.3rem;
+    right: -0.3rem;
 
     padding-left: 20px;
     padding-right: 20px;
-    bottom: -10px;
-    height: 20px;
+    bottom: -1rem;
+    height: 2rem;
     position: absolute;
     z-index: 30;
     background-image: url("../images/goat.png"), url("../images/line-left.png"), url("../images/line-right.png"), url("../images/line.png");
@@ -1003,10 +1056,22 @@ svg.diamond {
   } */
 }
 
+/* striped with the shading on even rows instead of Pico's odd ones */
+table.striped.inverse tbody tr {
+  &:nth-child(odd) :is(td, th) {
+    background-color: var(--pico-background-color);
+  }
+
+  &:nth-child(even) :is(td, th) {
+    background-color: var(--pico-table-row-stripped-background-color);
+  }
+}
+
 table.fancy {
   position: relative;
   z-index: 10;
   table-layout: auto;
+  margin: 0;
 
   thead {
     position: relative;
@@ -1028,29 +1093,29 @@ table.fancy {
 
     &::before {
       content: "";
-      left: 0px;
-      right: 0px;
-      top: -3px;
+      left: -0.5rem;
+      right: -0.5rem;
+      top: -6px;
       /* bottom: 0px; */
-      height: 40px;
+      height: 2.5rem;
       position: absolute;
       background-image: url("../images/green-bar.webp");
       background-repeat: repeat-x;
       background-position: center;
-      background-size: auto 100%;
+      background-size: auto 2.5rem;
       z-index: -1;
     }
 
     &::after {
       content: "";
-      left: -32px;
-      right: -32px;
-      top: -3px;
-      height: 40px;
+      left: -2.5rem;
+      right: -2.5rem;
+      top: -6px;
+      height: 2.5rem;
       position: absolute;
       background-image: url("../images/arrow-left.webp"), url("../images/arrow-right.webp");
       background-repeat: no-repeat, no-repeat repeat-y;
-      background-size: auto 100%, auto 100%;
+      background-size: auto 2.5rem, auto 2.5rem;
       background-position: left, right;
     }
   }
@@ -1060,6 +1125,16 @@ table.fancy {
       --pico-color: var(--dark-brown-color);
       --pico-underline: var(--dark-brown-color);
     }
+
+    /* row groups ignore margins: space below the header comes from the first row's cells */
+    tr:first-child td {
+      border: none;
+      padding-top: calc(var(--pico-spacing) / 2 + 1rem);
+    }
+
+    tr td {
+      border: none;
+    }
   }
 
   tfoot {
@@ -1068,7 +1143,7 @@ table.fancy {
 
     padding-left: 20px;
     padding-right: 20px;
-    bottom: -2rem;
+    bottom: -2.5rem;
     height: 20px;
     position: absolute;
     z-index: 30;
@@ -1084,8 +1159,8 @@ table.fancy {
     padding: 0;
     margin: 0;
     transform: rotate(45deg);
-    width: 18px;
-    height: 18px;
+    width: 1rem;
+    height: 1rem;
     border-color: var(--dark-brown-color);
     background-image: none;
   }
@@ -1103,7 +1178,8 @@ table.fancy {
   display: flex;
   align-items: center;
   position: relative;
-  padding: 0rem 2rem;
+  padding: 0rem 1.5rem;
+  margin-bottom: 0.5rem;
 
   .label {
     flex: 2 1 100px;
@@ -1125,7 +1201,7 @@ table.fancy {
       position: absolute;
       background-image: url("../images/arrow-left.webp");
       background-repeat: no-repeat;
-      background-size: auto 100%;
+      background-size: auto 2.5rem;
       background-position: left;
       pointer-events: none;
     }
@@ -1140,7 +1216,7 @@ table.fancy {
       position: absolute;
       background-image: url("../images/arrow-narrow-left.webp");
       background-repeat: no-repeat;
-      background-size: auto 100%;
+      background-size: auto 2.5rem;
       background-position: right;
       pointer-events: none;
     }
@@ -1158,14 +1234,14 @@ table.fancy {
 
     &::after {
       content: "";
-      left: 0px;
-      right: 0px;
+      left: 0;
+      right: -0.5rem;
       top: -2px;
       bottom: -2px;
       position: absolute;
       background-image: url("../images/arrow-right.webp");
       background-repeat: no-repeat;
-      background-size: auto 100%;
+      background-size: auto 2.5rem;
       background-position: right;
       pointer-events: none;
     }
@@ -1496,5 +1572,94 @@ table.fancy {
     background-size: 100% 100%;
     text-align: center;
     padding: 1.2rem 0.5rem 0.3rem 0.5rem;
+  }
+}
+
+/* the GM card's skill levels: core and weapon skills side by side when there is room */
+.skills-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  column-gap: 1rem;
+  align-items: start;
+}
+
+/* the hero card and sheet: as wide as they read well, centred in a wide browser window */
+#hero {
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+/* HP and WP, with the death rolls, apart from what follows */
+.pools {
+  margin-bottom: 1rem;
+}
+
+/* the mark between the death rolls' successes and failures */
+.death-rolls > .divider {
+  flex: 0 0 auto;
+  opacity: 0.4;
+}
+
+/* adding to a list: a last row of its table, clear of the ornament the table's tfoot draws; its
+   top border closes the list */
+table.fancy .add-row td {
+  border-bottom: none;
+  text-align: center;
+  padding-top: 0.6rem;
+}
+
+table.fancy .add-row button {
+  margin: 0;
+  padding: 0.2rem 1rem;
+  font-size: 0.8rem;
+}
+
+/* skill tables: the name, then the level and the advancement mark in narrow centred columns */
+table.skills {
+  th:not(:first-child),
+  td:not(:first-child) {
+    width: 10%;
+    text-align: center;
+  }
+
+  thead th {
+    font-size: 0.7rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: var(--dark-brown-color);
+  }
+
+  abbr {
+    text-decoration: none;
+    cursor: help;
+  }
+}
+
+/* the memento: its label above the field */
+.memento {
+  font-size: 0.8rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  color: var(--dark-brown-color);
+
+  input {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+}
+
+/* a view's footer: the token beside its source and location */
+footer .source {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.4rem;
+
+  img {
+    height: 100%;
+    max-height: 50px;
   }
 }

@@ -1,0 +1,9 @@
+{
+  "data": {
+    "descr": "text",
+    "attribute": "Attribute",
+    // skill and ability names, as the pickers store them
+    "skills": ["string"],
+    "abilities": ["string"]
+  }
+}

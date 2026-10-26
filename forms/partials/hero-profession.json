@@ -23,14 +23,25 @@
           "type": "multiPicker",
           "attribute": "skills",
           "attributeType": "Skill"
-        },
-        {
-          "title": "Common.Abilities",
-          "type": "multiPicker",
-          "attribute": "abilities",
-          "attributeType": "Ability"
         }
       ]
+    },
+    {
+      // copied whole from the library when the profession is picked, see custom.map in forms/hero.json
+      "title": "Common.Abilities",
+      "type": "list",
+      "attribute": "abilities",
+      "attributeType": "Ability",
+      "custom": {
+        "map": {
+          "wp": "data.wp",
+          "descr": "descr"
+        }
+      },
+      "form": {
+        "title": "Common.Abilities",
+        "partial": "hero-ability"
+      }
     },
     {
       "title": "Common.Description",

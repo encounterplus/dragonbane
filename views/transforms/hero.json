@@ -15,7 +15,8 @@
       "data.movement": "#{{data.kin.movement|default: 0}} + {{data.movementBase}}"
     },
     {
-      "data.carryweight": "#(1/2 * {{data.attributes.str}} + {% if data.backpack %}2{% else %}0{% endif %})",
+      // half STR, rounded up
+      "data.carryweight": "#floor(({{data.attributes.str|default: 0}} + 1) / 2) + {% if data.backpack %}2{% else %}0{% endif %}",
     },
     // SKILLS
     {
@@ -52,6 +53,18 @@
       "data.spells": {
         "attribute": "data.spells",
         "map": { "rangeText": "{{self.range|format|units: 'm'}}" }
+      },
+      "data.abilities": {
+        "attribute": "data.abilities",
+        "map": { "descrHTML": "{{self.descr|md}}" }
+      },
+      "data.kin.abilities": {
+        "attribute": "data.kin.abilities",
+        "map": { "descrHTML": "{{self.descr|md}}" }
+      },
+      "data.profession.abilities": {
+        "attribute": "data.profession.abilities",
+        "map": { "descrHTML": "{{self.descr|md}}" }
       }
     },
     // CLEANUP

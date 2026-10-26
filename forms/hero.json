@@ -19,7 +19,11 @@
               "custom": {
                 "map": {
                   "movement": "data.movement",
-                  "abilities": "data.abilities",
+                  "abilities": {
+                    "attribute": "data.abilities",
+                    "lookup": "Ability",
+                    "map": { "wp": "data.wp", "descr": "descr" }
+                  },
                   "descr": "descr"
                 }
               },
@@ -43,7 +47,11 @@
                 "map": {
                   "attribute": "data.attribute",
                   "skills": "data.skills",
-                  "abilities": "data.abilities",
+                  "abilities": {
+                    "attribute": "data.abilities",
+                    "lookup": "Ability",
+                    "map": { "wp": "data.wp", "descr": "descr" }
+                  },
                   "descr": "descr"
                 }
               },

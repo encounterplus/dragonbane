@@ -3,14 +3,24 @@
 // names and attributes, the currency total) come from views/transforms/hero.json.
 {
   "data": {
-    // copies of the chosen kin and profession, see custom.map in forms/hero.json
+    // copies of the chosen kin and profession, see custom.map in forms/hero.json; their ability
+    // names are looked up in the library when picked and copied whole, like data.abilities
     "kin": {
       "ref": "Kin",
-      "properties": { "movement": "integer", "abilities": ["string"], "descr": "text" }
+      "properties": {
+        "movement": "integer",
+        "abilities": [{ "ref": "Ability", "properties": { "wp": "integer", "descr": "text" } }],
+        "descr": "text"
+      }
     },
     "profession": {
       "ref": "Profession",
-      "properties": { "attribute": "Attribute", "skills": ["string"], "abilities": ["string"], "descr": "text" }
+      "properties": {
+        "attribute": "Attribute",
+        "skills": ["string"],
+        "abilities": [{ "ref": "Ability", "properties": { "wp": "integer", "descr": "text" } }],
+        "descr": "text"
+      }
     },
 
     "age": "Age",

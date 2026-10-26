@@ -637,16 +637,58 @@ table.clean {
 
 /* HERO */
 
-/* the hero sheet's section tabs; the open one on the green banner the field labels use */
+/* the hero sheet's section tabs on the parchment strip, closed at both ends by the swirls the
+   fields use, over the open tab (the strip stops under them); the tabs scroll sideways when they
+   don't fit */
 .menu {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem;
+  position: relative;
+  margin-block: 0.75rem;
+  padding-inline: 0.6rem;
+  background-image: url("../images/table-row-banner.webp");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-clip: content-box;
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1.2rem;
+    z-index: 1;
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+  }
+
+  &::before {
+    left: 0;
+    background-image: url("../images/arrow-narrow-left.webp");
+    background-position: left center;
+  }
+
+  &::after {
+    right: 0;
+    background-image: url("../images/arrow-narrow-right.webp");
+    background-position: right center;
+  }
+
+  /* no scroll bar: `scrollbar-width` for most browsers, the pseudo-element for WebKit */
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
 
   .menu-item {
+    flex: 1 0 auto;
     margin: 0;
-    padding: 0.4rem 1rem;
+    padding: 0.7rem 1rem;
+    white-space: nowrap;
     border: none;
     border-radius: 0;
     background: none;
@@ -667,6 +709,27 @@ table.clean {
     background-size: auto 100%;
     color: white;
     text-decoration: none;
+  }
+}
+
+/* a narrow hero sheet: the tabs stay at the window's top, over the boxes' ornaments (up to 30) and
+   under the confirmation dialog (999); HP and WP each the sheet's width */
+@media (max-width: 767.98px) {
+  #hero .menu {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  #hero .vitals .pools > div {
+    flex: 1 1 100%;
+  }
+}
+
+/* a phone's width: the HP and WP numbers narrow, as on a wide sheet, to keep the pips beside them */
+@media (max-width: 374.98px) {
+  #hero .vitals .pools .hp-compact .value input {
+    max-width: 3.5rem;
   }
 }
 
@@ -750,8 +813,148 @@ table.clean {
   }
 }
 
+/* the hero sheet's attributes: the rows above in a narrow window; the short condition labels only
+   on the panel below */
+#hero .attribute-panel .condition .short {
+  display: none;
+}
+
+/* a wide hero sheet: the portrait and name beside the attribute panel; kin and profession side by
+   side */
+@media (min-width: 768px) {
+  .sheet-header {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    align-items: center;
+    column-gap: 1rem;
+
+    > .title-special {
+      width: 100%;
+
+      h2 {
+        margin-bottom: 0;
+        font-size: 1.1rem;
+      }
+    }
+
+    /* no portrait: the name banner alone, larger, level with the panel */
+    > .title-special.no-portrait h2 {
+      padding: 1.6rem 0.75rem 0.5rem;
+      font-size: 1.3rem;
+    }
+  }
+
+  #hero .origins.fields {
+    display: flex;
+    gap: 1rem;
+
+    .field {
+      flex: 1 1 0;
+    }
+  }
+
+  /* all six attributes over the panel's rings, sized by the panel's width (cqw): the rings are
+     11.43% apart from 22.1%, their holes 6.4% wide and centred at half the panel's height */
+  #hero .attribute-panel {
+    container-type: inline-size;
+
+    .rings {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      aspect-ratio: 1060 / 256;
+      padding-inline: 16.4% 15%;
+      background-image: url("../images/attributes-panel.webp");
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+
+    .attributes {
+      display: contents;
+    }
+
+    .attribute {
+      position: relative;
+
+      .name, .score, .condition {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* on the ring's top */
+      .name {
+        top: 4.75cqw;
+        min-width: 5.6cqw;
+        padding: 0.15cqw 0.6cqw;
+        border-radius: 1cqw;
+        font-size: 1.9cqw;
+        line-height: 1.3;
+      }
+
+      /* in the ring's hole */
+      .score {
+        top: 8.88cqw;
+        width: 6.4cqw;
+        height: 6.4cqw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+        background-color: #F7F3EF;
+        color: var(--dark-brown-color);
+        font-family: 'Caveat';
+        font-weight: bold;
+        font-size: 4.2cqw;
+        line-height: 1;
+      }
+
+      /* the badge under the ring, its diamond the checkbox */
+      .condition {
+        top: 16.6cqw;
+        width: 11cqw;
+        height: 5.84cqw;
+        background-image: url("../images/condition-panel.webp");
+        background-position: center;
+        background-size: 100% 100%;
+
+        input {
+          position: absolute;
+          top: 1.39cqw;
+          left: 50%;
+          width: 1.5cqw;
+          height: 1.5cqw;
+          margin-left: -0.75cqw;
+          background-color: white;
+        }
+
+        label {
+          position: absolute;
+          top: 3.4cqw;
+          left: 0;
+          right: 0;
+          width: auto;
+          padding: 0;
+          font-size: 1.35cqw;
+          line-height: 1;
+          white-space: nowrap;
+          cursor: pointer;
+        }
+
+        .full {
+          display: none;
+        }
+
+        .short {
+          display: inline;
+        }
+      }
+    }
+  }
+}
+
 svg.diamond {
-  fill: #1b594d;        
+  fill: #1b594d;
 }
 
 .box {
@@ -1594,10 +1797,195 @@ table.fancy {
   margin-bottom: 1rem;
 }
 
+/* the hero sheet's Main: the figures' short labels and the weapons' own columns only on a wide
+   sheet (below) */
+#hero .figures .short,
+#hero table.weapons .wide {
+  display: none;
+}
+
+/* the trained skills and abilities: a box's ornaments without a title */
+#hero .box.summary {
+  .content {
+    padding-top: 2.2rem;
+  }
+
+  /* the abilities' links, brown like the tables' */
+  a {
+    --pico-color: var(--dark-brown-color);
+    --pico-underline: var(--dark-brown-color);
+  }
+
+  /* each heading above its list */
+  h5 {
+    margin-bottom: 0.2rem;
+    color: var(--dark-brown-color);
+    font-size: 0.8rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin-bottom: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  /* HP with the death rolls beside WP with the rests, the figures below them as on a narrow
+     sheet */
+  #hero .vitals {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+    margin-bottom: 1rem;
+
+    > .pools {
+      display: contents;
+    }
+
+    .hp-compact .value input {
+      max-width: 3.5rem;
+    }
+
+    .figures {
+      grid-column: 1 / -1;
+      margin-top: 1rem;
+    }
+  }
+
+  #hero table.weapons {
+    .wide {
+      display: table-cell;
+    }
+
+    .narrow {
+      display: none;
+    }
+  }
+
+  /* armor and helmet side by side */
+  #hero .armors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* the figures in a narrow third column, with their short labels */
+  #hero .vitals {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 17rem;
+
+    .field {
+      margin-bottom: 0.1rem;
+    }
+
+    .figures {
+      grid-column: auto;
+      margin-top: 0;
+
+      .label {
+        padding: 0.5rem 0.4rem;
+      }
+
+      .value {
+        flex: 0 0 3.5rem;
+        padding: 0.5rem 0.25rem;
+      }
+
+      .full {
+        display: none;
+      }
+
+      .short {
+        display: inline;
+      }
+    }
+  }
+}
+
 /* the mark between the death rolls' successes and failures */
 .death-rolls > .divider {
   flex: 0 0 auto;
   opacity: 0.4;
+}
+
+/* removing from a list: a quiet trash icon in the row's last column, which asks first
+   (dialog.confirm) */
+#hero button.remove {
+  display: inline-flex;
+  width: auto;
+  margin: 0;
+  padding: 0.2rem;
+  border: none;
+  background: none;
+  box-shadow: none;
+  color: var(--light-brown-color);
+  line-height: 1;
+
+  svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  &:hover {
+    color: var(--tag-default-color);
+  }
+}
+
+/* the hero sheet's confirmation: a small card on the page's paper over a dimmed, unblurred sheet,
+   its action in red (the theme's dark background would otherwise colour Pico's card) */
+dialog.confirm {
+  --pico-modal-overlay-background-color: rgb(35 31 32 / 0.45);
+  --pico-modal-overlay-backdrop-filter: none;
+
+  article {
+    width: auto;
+    min-width: 16rem;
+    max-width: 22rem;
+    padding: 1.25rem 1.5rem 1rem;
+    border: 1px solid var(--dark-brown-color);
+    border-radius: 4px;
+    background-color: var(--light-color);
+    background-image: url("../images/paper3.jpg");
+    background-repeat: repeat;
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+    color: var(--dark-brown-color);
+  }
+
+  p {
+    margin-bottom: 1.25rem;
+    color: var(--dark-brown-color);
+    text-align: center;
+  }
+
+  footer {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+
+    button {
+      margin: 0;
+      padding: 0.3rem 1rem;
+    }
+  }
+
+  .outline {
+    --pico-background-color: transparent;
+    --pico-border-color: var(--dark-brown-color);
+    --pico-color: var(--dark-brown-color);
+  }
+
+  .danger {
+    --pico-background-color: var(--tag-default-color);
+    --pico-border-color: var(--tag-default-color);
+    --pico-color: white;
+  }
 }
 
 /* adding to a list: a last row of its table, clear of the ornament the table's tfoot draws; its
@@ -1635,19 +2023,97 @@ table.skills {
   }
 }
 
-/* the memento: its label above the field */
+/* the memento, and the hero sheet's background fields: the label above the field */
 .memento {
   font-size: 0.8rem;
   letter-spacing: 0.1rem;
   text-transform: uppercase;
   color: var(--dark-brown-color);
 
-  input {
+  input, select {
     margin-top: 0.25rem;
     font-size: 1rem;
     letter-spacing: normal;
     text-transform: none;
   }
+}
+
+/* age beside weakness, appearance and the memento below them; written on a line, as on the
+   paper sheet */
+#hero .background {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) 1fr;
+  column-gap: 1.5rem;
+  margin-bottom: 1rem;
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  input, select {
+    height: auto;
+    margin-bottom: 0.75rem;
+    padding: 0.2rem 0.1rem;
+    border: none;
+    border-bottom: 1px solid var(--dark-brown-color);
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    color: var(--pico-color);
+  }
+
+  input:focus, select:focus {
+    border-bottom-color: var(--green-color);
+    box-shadow: 0 1px 0 var(--green-color);
+  }
+}
+
+/* the inventory's coins on the field banners, in one row */
+#hero .purse {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 0.5rem;
+  margin-bottom: 1rem;
+
+  .label {
+    padding-inline: 0.5rem;
+  }
+
+  .value input {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    text-align: center;
+  }
+
+}
+
+/* the items' weight against the limit, above the inventory; red when over it */
+#hero .encumbrance {
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  color: var(--dark-brown-color);
+
+  .over {
+    color: var(--tag-default-color);
+    font-weight: bold;
+  }
+}
+
+/* an ability's kin or profession, beside its name */
+#hero .origin {
+  margin-left: 0.4rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  color: var(--light-brown-color);
 }
 
 /* a view's footer: the token beside its source and location */

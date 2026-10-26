@@ -14,10 +14,11 @@
     const range = joined([spell.rangeText, bracketed(spell.rangeType)], ' ')
     return joined([
       label('SpellSchool', spell.school),
-      spell.magicTrick === true && 'Magic Trick',
+      spell.magicTrick === true ? 'Magic Trick' : spell.rank != null && `Rank ${spell.rank}`,
       label('SpellCastingTime', spell.castingTime),
       label('SpellDuration', spell.duration),
-      range
+      range,
+      spell.requirement && `Requires ${spell.requirement}`
     ])
   }
 </script>

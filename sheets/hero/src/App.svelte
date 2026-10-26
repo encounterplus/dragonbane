@@ -4,14 +4,14 @@
   import { section, openSection } from './lib/section.svelte'
   import Header from './components/Header.svelte'
   import Attributes from './components/Attributes.svelte'
-  import Pools from './components/Pools.svelte'
-  import Combat from './components/Combat.svelte'
+  import Main from './components/Main.svelte'
   import Skills from './components/Skills.svelte'
   import Items from './components/Items.svelte'
-  import Spells from './components/Spells.svelte'
-  import Notes from './components/Notes.svelte'
+  import Abilities from './components/Abilities.svelte'
+  import Background from './components/Background.svelte'
   import Footer from './components/Footer.svelte'
   import Status from './components/Status.svelte'
+  import ConfirmDialog from './lib/ConfirmDialog.svelte'
 
   // the sheet renders from the store's snapshots; inputs write through `field` and the store
   if (hero) {
@@ -19,11 +19,15 @@
   }
 
   const sections = [
-    { id: 'main', title: 'Main', component: Combat },
+    { id: 'main', title: 'Main', component: Main },
     { id: 'skills', title: 'Skills', component: Skills },
-    { id: 'items', title: 'Items', component: Items },
-    { id: 'spells', title: 'Spells', component: Spells }
+    { id: 'abilities', title: 'Abilities & Spells', component: Abilities },
+    { id: 'inventory', title: 'Inventory', component: Items },
+    { id: 'background', title: 'Background', component: Background }
   ]
+
+  /** The open section; one remembered from an earlier sheet that no longer exists opens Main. */
+  const open = $derived(sections.some(({ id }) => id === section.open) ? section.open : 'main')
 
   $effect(() => {
     document.title = $hero?.model.name || 'Hero'
@@ -32,36 +36,37 @@
 
 {#if hero && $hero}
   <main id="hero" class="container-fluid">
-    <Header {hero} snapshot={$hero} />
-    <Attributes {hero} snapshot={$hero} />
-    <Pools {hero} snapshot={$hero} />
-
-    <hr>
-    <div class="menu" role="tablist">
-      {#each sections as { id, title }}
-        <button
-          class="menu-item"
-          role="tab"
-          id="tab-{id}"
-          aria-controls={id}
-          aria-selected={section.open === id}
-          onclick={() => openSection(id)}
-        >{title}</button>
-      {/each}
+    <div class="sheet-header">
+      <Header {hero} snapshot={$hero} />
+      <Attributes {hero} snapshot={$hero} />
     </div>
-    <hr>
+
+    <nav class="menu">
+      <div class="tabs" role="tablist">
+        {#each sections as { id, title }}
+          <button
+            class="menu-item"
+            role="tab"
+            id="tab-{id}"
+            aria-controls={id}
+            aria-selected={open === id}
+            onclick={() => openSection(id)}
+          >{title}</button>
+        {/each}
+      </div>
+    </nav>
 
     {#each sections as { id, component: Section }}
-      <section {id} class="collapse" class:visible={section.open === id}>
+      <section {id} class="collapse" class:visible={open === id}>
         <Section {hero} snapshot={$hero} />
       </section>
     {/each}
 
     <hr>
-    <Notes {hero} snapshot={$hero} />
     <Footer {hero} snapshot={$hero} />
   </main>
   <Status {hero} snapshot={$hero} />
+  <ConfirmDialog />
 {:else}
   <main class="container">
     <p>No hero: the sheet's address needs <code>?id=&lt;hero-id&gt;</code>.</p>

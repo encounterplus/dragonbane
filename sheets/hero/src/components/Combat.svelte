@@ -4,17 +4,11 @@
   import { label } from '../lib/labels.svelte'
   import { joined } from '../lib/format'
   import { addFromLibrary } from '../lib/library'
+  import RemoveButton from '../lib/RemoveButton.svelte'
 
   let { hero, snapshot }: { hero: Hero, snapshot: HeroSnapshot } = $props()
 
   const view = $derived(snapshot.view.data)
-
-  /** The figures the transforms compute. */
-  const figures = $derived([
-    { label: 'Movement', value: view.movement ?? view.kin?.movement },
-    { label: 'Damage Bonus STR', value: view.damageBonusStr },
-    { label: 'Damage Bonus AGL', value: view.damageBonusAgl }
-  ])
 
   const armor = $derived([
     { kind: 'body', piece: view.armor },
@@ -23,25 +17,27 @@
 
   /** What a weapon copied from the library keeps. */
   const weaponKeys = ['skill', 'grip', 'range', 'damage', 'durability', 'features', 'descr']
+
+  function features(weapon: any) {
+    return joined((weapon.features ?? []).map((feature: string) => label('WeaponFeature', feature)), ', ')
+  }
 </script>
 
-<div>
-  {#each figures as figure}
-    <div class="field">
-      <div class="label">{figure.label}</div>
-      <div class="value">{figure.value ?? ''}</div>
-    </div>
-  {/each}
-</div>
-
+<!-- a narrow sheet folds grip, range and durability under the name; a wide one gives each its
+     column, with the features (`.wide`, `.narrow`: default.css) -->
 <div class="box">
-  <table class="fancy striped inverse">
+  <table class="fancy striped inverse weapons">
     <thead>
       <tr>
         <th class="text-center">Weapons</th>
         <th class="text-center">Skill</th>
+        <th class="text-center wide">Grip</th>
+        <th class="text-center wide">Range</th>
         <th class="text-center">Dmg</th>
-        <th class="text-center">Bkn</th>
+        <th class="text-center wide"><abbr title="Durability">Dur</abbr></th>
+        <th class="text-center wide">Features</th>
+        <th class="text-center"><abbr title="Broken">Bkn</abbr></th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
@@ -49,12 +45,19 @@
         <tr>
           <td>
             <strong>{#if weapon.reference}<a href={weapon.reference}>{weapon.name}</a>{:else}{weapon.name}{/if}</strong>
-            <p>{joined([label('ItemGrip', weapon.grip), weapon.range && `Range ${weapon.range}`, weapon.durability != null && `Durability ${weapon.durability}`])}</p>
+            <p class="narrow">{joined([label('ItemGrip', weapon.grip), weapon.range && `Range ${weapon.range}`, weapon.durability != null && `Durability ${weapon.durability}`])}</p>
           </td>
           <td class="text-center">{view.weaponSkills?.[weapon.skill]?.level ?? ''}</td>
+          <td class="text-center wide">{label('ItemGrip', weapon.grip)}</td>
+          <td class="text-center wide">{weapon.range ?? ''}</td>
           <td class="text-center">{weapon.damage ?? ''}</td>
+          <td class="text-center wide">{weapon.durability ?? ''}</td>
+          <td class="wide">{features(weapon)}</td>
           <td class="text-center">
             <input type="checkbox" use:field={{ store: hero, path: `data.weapons[${index}].broken` }}>
+          </td>
+          <td class="text-center">
+            <RemoveButton name={weapon.name} onremove={() => hero.remove(`data.weapons[${index}]`).catch(() => {})} />
           </td>
         </tr>
       {/each}
@@ -66,7 +69,7 @@
   <footer></footer>
 </div>
 
-<div>
+<div class="armors">
   {#each armor as { kind, piece }}
     <div class="armor {kind}">
       <div class="icon">{piece?.armor ?? ''}</div>

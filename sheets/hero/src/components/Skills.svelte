@@ -24,10 +24,12 @@
       }))
   }
 
+  // magic skills, the sheet's secondary skills, only for the schools the hero has learned
   const tables = $derived([
     { title: null, rows: rows(view.coreSkills, 'CoreSkill', 'data.coreSkills') },
-    { title: 'Weapon Skills', rows: rows(view.weaponSkills, 'WeaponSkill', 'data.weaponSkills') }
-  ])
+    { title: 'Weapon Skills', rows: rows(view.weaponSkills, 'WeaponSkill', 'data.weaponSkills') },
+    { title: t('Hero.MagicSkills'), rows: rows(view.magicSkills, 'MagicSkill', 'data.magicSkills').filter(({ level }) => level > 0) }
+  ].filter(({ title, rows }) => !title || rows.length))
 </script>
 
 <div class="box">

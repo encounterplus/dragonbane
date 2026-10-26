@@ -25,32 +25,6 @@
 
 <div class="row pools">
   <div>
-    <div class="stone-box">
-      <div class="content">
-        <div class="hp-compact">
-          <div class="label">{t('Common.WillpowerPoints')}</div>
-          <div class="value">
-            <input type="number" min="0" use:field={{ store: hero, path: 'data.wp.current' }}>
-          </div>
-          <Pips value={data.wp?.current} max={view.wp?.maximum} {boxes} onchange={(count) => set('data.wp.current', count)} />
-        </div>
-      </div>
-    </div>
-
-    <div class="rest">
-      <label>
-        <input type="checkbox" use:field={{ store: hero, path: 'data.rest.round' }}>
-        Round Rest
-      </label>
-      <label>
-        <input type="checkbox" use:field={{ store: hero, path: 'data.rest.stretch' }}>
-        Stretch Rest
-      </label>
-      <button class="primary outline" onclick={rest}>Shift Rest</button>
-    </div>
-  </div>
-
-  <div>
     <div class="stone-box stone-box-red">
       <div class="content">
         <div class="hp-compact">
@@ -74,6 +48,32 @@
         <div class="label">Failures</div>
         <Pips value={data.deathRolls?.failures} boxes={3} diamond onchange={(count) => set('data.deathRolls.failures', count)} />
       </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="stone-box">
+      <div class="content">
+        <div class="hp-compact">
+          <div class="label">{t('Common.WillpowerPoints')}</div>
+          <div class="value">
+            <input type="number" min="0" use:field={{ store: hero, path: 'data.wp.current' }}>
+          </div>
+          <Pips value={data.wp?.current} max={view.wp?.maximum} {boxes} onchange={(count) => set('data.wp.current', count)} />
+        </div>
+      </div>
+    </div>
+
+    <div class="rest">
+      <label>
+        <input type="checkbox" use:field={{ store: hero, path: 'data.rest.round' }}>
+        Round Rest
+      </label>
+      <label>
+        <input type="checkbox" use:field={{ store: hero, path: 'data.rest.stretch' }}>
+        Stretch Rest
+      </label>
+      <button class="primary outline" onclick={rest}>Shift Rest</button>
     </div>
   </div>
 </div>

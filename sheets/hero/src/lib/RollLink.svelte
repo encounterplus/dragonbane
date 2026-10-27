@@ -9,7 +9,8 @@
 
   function onclick(event: MouseEvent) {
     event.preventDefault()
-    EP.roll(formula, label ? { label } : {})
+    // the result shows in the app's roller, or ep-ui.js's banner in a browser
+    EP.roll(formula, label ? { label } : {}).catch((error) => console.warn('roll:', error.message))
   }
 </script>
 

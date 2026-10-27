@@ -155,6 +155,14 @@ interface EPBinding {
 /** Lets the user pick library entries in a browser; an empty list when cancelled. */
 type EPPicker = (options: { entity: string, multiple: boolean }) => Promise<EPEntry[]>
 
+/** A roll as the app rolled it: `detail` is the dice, `[14]`. */
+interface EPRoll {
+  name?: string
+  formula: string
+  result?: number
+  detail?: string
+}
+
 interface EPSDK {
   /** The protocol version. */
   readonly version: number
@@ -162,9 +170,10 @@ interface EPSDK {
 
   /**
    * `server`: the app's web server, for a view served from elsewhere (a dev server). `picker`:
-   * what `pick` does in a browser (ep-ui.js sets a search dialog).
+   * what `pick` does in a browser (ep-ui.js sets a search dialog). `onRoll`: called with each
+   * roll's result in a browser (ep-ui.js shows a banner).
    */
-  configure(options: { server?: string | null, picker?: EPPicker | null }): void
+  configure(options: { server?: string | null, picker?: EPPicker | null, onRoll?: ((roll: EPRoll) => void) | null }): void
 
   /** The entity the view shows — `<html data-entity-id>` or `?id=` — or `null`. */
   readonly entity: EPEntityStore | null
@@ -175,8 +184,11 @@ interface EPSDK {
   /** Renders regions of a server-rendered page again. */
   refresh(selector?: string): Promise<void>
 
-  /** Rolls dice: the app's roller in the app, the shared log in a browser. */
-  roll(formula: string, options?: { label?: string }): Promise<void>
+  /**
+   * Rolls dice: the app's roller in the app (resolves `null`), the shared log in a browser
+   * (resolves with the result, after `onRoll`; rejects when the app could not roll it).
+   */
+  roll(formula: string, options?: { label?: string }): Promise<EPRoll | null>
   /** Library entries of a kind (and the kinds extending it), by name. */
   query(options: { entity: string, search?: string, limit?: number }): Promise<EPEntry[]>
   /**

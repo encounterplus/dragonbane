@@ -43,7 +43,8 @@
  *
  * The protocol: `subscribeEntity { id, api }`, `updateEntity { id, batch, ops }` and
  * `unsubscribeEntity { id }` out; `entityUpdated { id, model, derived, ack }`, `entityDeleted`
- * and `requestFailed { message, errors }` in. In the app's web views they go out through the
+ * and `requestFailed { message, errors }` in. A roll in a browser is `createMessage { type:
+ * 'command', content: '/roll …', creature }`, answered with `messageCreated` and the logged roll. In the app's web views they go out through the
  * app's message handler (`webkit.messageHandlers.API`) and come in as `encounterplus:message`
  * events on the window, the app's event as their `detail`; in a browser, both ways through a web
  * socket to the app's web server. That is the whole contract: a sheet can speak it without this
@@ -339,7 +340,9 @@
     /** The app's web server, for a view served from elsewhere; else the page's own server. */
     server: null,
     /** Lets the user pick library entries in a browser, which has no library list; see `EP.pick`. */
-    picker: null
+    picker: null,
+    /** Shown each roll's result in a browser, where no dice roller shows it; see `EP.roll`. */
+    onRoll: null
   }
 
   let counter = 0
@@ -1963,7 +1966,9 @@
     /**
      * Settings: `server` is the app's web server, for a sheet served from elsewhere; `picker`
      * lets the user pick library entries in a browser — `({ entity, multiple }) => entries`, an
-     * empty list when cancelled — as `ep-ui.js`'s dialog does.
+     * empty list when cancelled — as `ep-ui.js`'s dialog does; `onRoll` is called with each
+     * roll's result in a browser — `({ name, formula, result, detail }) => void` — as
+     * `ep-ui.js`'s banner shows it.
      */
     configure(options = {}) {
       if (options.server !== undefined) {
@@ -1971,6 +1976,9 @@
       }
       if (options.picker !== undefined) {
         settings.picker = options.picker
+      }
+      if (options.onRoll !== undefined) {
+        settings.onRoll = options.onRoll
       }
     },
 
@@ -2000,18 +2008,35 @@
     /**
      * Rolls dice: the app's dice roller and log in the app, the shared log in a browser.
      * `label` names the roll.
+     *
+     * In a browser the roll is a `createMessage` request: the app rolls the `/roll` command, logs
+     * it, and answers with the logged message. Resolves with the result,
+     * `{ name, formula, result, detail }`, after passing it to the configured `onRoll`; rejects
+     * with an `EP.Error` when the app could not roll it (`Invalid expression`). In the app the
+     * dice roller shows the result, and it resolves with `null`.
      */
     async roll(formula, { label } = {}) {
       if (messageHandler()) {
         const name = label ? `/${encodeURIComponent(label)}` : ''
         location.assign(`/roll/${encodeURIComponent(formula)}${name}`)
-        return
+        return null
       }
       const creature = EP.entity?.model?.name
-      await send({
-        name: 'createMessage',
-        data: { type: 'command', content: `/roll ${formula}${label ? ` [${label}]` : ''}`, ...(creature ? { creature } : {}) }
+      const { answer } = request('createMessage', {
+        type: 'command', content: `/roll ${formula}${label ? ` [${label}]` : ''}`, ...(creature ? { creature } : {})
       })
+      const message = (await answer).data
+      if (message?.type !== 'roll' || !message.content) {
+        throw new EPError([{ message: typeof message?.content === 'string' ? message.content : 'the app could not roll it' }])
+      }
+      const { name, formula: rolled, result, detail } = message.content
+      const outcome = { name: name ?? label, formula: rolled ?? formula, result, detail }
+      try {
+        settings.onRoll?.(outcome)
+      } catch (error) {
+        console.warn('ep.js: onRoll failed', error)
+      }
+      return outcome
     },
 
     /**

@@ -17,10 +17,11 @@ const library = [
 
 /**
  * Loads ep.js into a fresh context with a fake page and a fake app behind the message handler —
- * or, without `inApp`, a browser page with no connection; `ui` loads ep-ui.js after it. `seed` is
- * the entity's first state, as the app sets it on the window.
+ * or, without `inApp`, a browser page with no connection, and with `socket` too, one the app's web
+ * server serves, talking to the fake app through a web socket; `ui` loads ep-ui.js after it.
+ * `seed` is the entity's first state, as the app sets it on the window.
  */
-function load({ entity, refuse = () => null, derive = () => ({}), picks = [], schema = null, env = null, labels = null, inApp = true, ui = false, seed = null } = {}) {
+function load({ entity, refuse = () => null, derive = () => ({}), picks = [], schema = null, env = null, labels = null, inApp = true, socket = false, ui = false, seed = null } = {}) {
   const sent = []
   const app = { entity: structuredClone(entity), hold: false, held: [] }
   const context = {
@@ -65,6 +66,15 @@ function load({ entity, refuse = () => null, derive = () => ({}), picks = [], sc
       deliver({ name: 'entitiesQueried', responseId: requestId, data: { entities: entities.map(({ data, ...entry }) => entry) } })
     } else if (name === 'pickEntity') {
       deliver({ name: 'entityPicked', responseId: requestId, data: { entities: picks.map(({ data, ...entry }) => entry) } })
+    } else if (name === 'createMessage') {
+      // a /roll command becomes the roll, or a chat message saying it could not be read; the app
+      // broadcasts it to every client and answers the request with it
+      const [, formula, label] = data.content.match(/^\/roll (\S+)(?: \[(.*)\])?$/) ?? []
+      const message = !formula || formula === 'banana'
+        ? { id: 'm1', type: 'chat', creature: data.creature, content: 'Invalid expression' }
+        : { id: 'm1', type: 'roll', creature: data.creature, content: { name: label, formula, result: 14, detail: '[14]' } }
+      deliver({ name: 'messageCreated', data: message })
+      deliver({ name: 'messageCreated', responseId: requestId, data: message })
     }
   }
   if (inApp) context.webkit = { messageHandlers: { API: { postMessage: async (text) => {
@@ -73,6 +83,21 @@ function load({ entity, refuse = () => null, derive = () => ({}), picks = [], sc
     if (app.hold && event.name === 'updateEntity') app.held.push(event)
     else answer(event)
   } } } }
+  if (socket) {
+    context.location = { ...context.location, href: 'http://localhost/sheets/hero/', protocol: 'http:' }
+    context.WebSocket = class extends EventTarget {
+      constructor() {
+        super()
+        queueMicrotask(() => this.dispatchEvent(new Event('open')))
+      }
+      // the fake app answers on the window, which ep.js listens to as well as the socket
+      send(text) {
+        const event = JSON.parse(text)
+        sent.push(event)
+        answer(event)
+      }
+    }
+  }
   app.release = () => { const held = app.held; app.held = []; held.forEach(answer) }
   app.push = (change) => { change(app.entity); deliver({ name: 'entityUpdated', data: { id: app.entity.id, model: app.entity, derived: derive(app.entity) } }) }
   vm.createContext(context)
@@ -216,6 +241,24 @@ test('roll and open go through links in the app', async () => {
   assert.equal(context.assigned, '/roll/1d20%2B2/Awareness')
   EP.open('/kin/elf')
   assert.equal(context.assigned, '/kin/elf')
+})
+
+test('roll in a browser is a request: the answer resolves it after onRoll, a chat answer rejects it', async () => {
+  const { EP, sent } = load({ entity: hero(), inApp: false, socket: true })
+  await EP.entity.connect()
+  const shown = []
+  EP.configure({ onRoll: (roll) => shown.push(roll) })
+
+  const roll = await EP.roll('1d20', { label: 'Awareness' })
+  same(roll, { name: 'Awareness', formula: '1d20', result: 14, detail: '[14]' })
+  assert.equal(shown.length, 1)
+  assert.equal(shown[0], roll)
+  const request = sent.find((event) => event.name === 'createMessage')
+  assert.ok(request.requestId)
+  same(request.data, { type: 'command', content: '/roll 1d20 [Awareness]', creature: 'Brin' })
+
+  await assert.rejects(EP.roll('banana'), (error) => error.name === 'EP.Error' && error.message === 'Invalid expression')
+  assert.equal(shown.length, 1)
 })
 
 test('resolvePath reaches content paths the way the templates do, once the environment is known', async () => {

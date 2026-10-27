@@ -11,7 +11,7 @@
     }
     event.preventDefault()
     const [dice, label] = (link.getAttribute('href') ?? '').slice('/roll/'.length).split('/').map(decodeURIComponent)
-    EP.roll(dice, label ? { label } : {})
+    EP.roll(dice, label ? { label } : {}).catch((error) => console.warn('roll:', error.message))
   }
 </script>
 

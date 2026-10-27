@@ -14,8 +14,8 @@
    * a third of a medium one.
    */
   const figures = $derived([
-    { label: 'Damage Bonus STR', short: 'Dmg Bonus STR', shortest: 'STR Bonus', value: bonus(view.damageBonusStr) },
-    { label: 'Damage Bonus AGL', short: 'Dmg Bonus AGL', shortest: 'AGL Bonus', value: bonus(view.damageBonusAgl) },
+    { label: 'Damage Bonus STR', short: 'Dmg Bonus STR', shortest: 'Dmg STR', value: bonus(view.damageBonusStr) },
+    { label: 'Damage Bonus AGL', short: 'Dmg Bonus AGL', shortest: 'Dmg AGL', value: bonus(view.damageBonusAgl) },
     { label: 'Movement', short: 'Movement', shortest: 'Move', value: view.movement ?? view.kin?.movement }
   ])
 

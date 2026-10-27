@@ -4,5 +4,7 @@
   "id" : "dragonbane",
   "image" : "icon.png",
   "name" : "Dragonbane",
-  "version" : "0.8.0"
+  "package" : "https://github.com/encounterplus/dragonbane/releases/latest/download/manifest.json",
+  "repository" : "https://github.com/encounterplus/dragonbane",
+  "version" : "0.9.0"
 }

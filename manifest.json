@@ -2,6 +2,7 @@
   "id": "dragonbane",
   "name": "Dragonbane",
   "type": "system",
-  "version": "0.8.0",
-  "description": "Mirth & Mayhem"
+  "version": "0.9.0",
+  "description": "Mirth & Mayhem",
+  "download": "https://github.com/encounterplus/dragonbane/releases/download/0.9.0/dragonbane.system"
 }

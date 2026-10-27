@@ -25,6 +25,7 @@
       </tr>
     </thead>
     <tbody>
+      <tr><td colspan="2"></td></tr>
       {#each abilities as ability}
         <tr>
           <td>

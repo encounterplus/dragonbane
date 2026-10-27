@@ -137,6 +137,16 @@
           ]
         },
         {
+          "title": "Hero.Player",
+          "type": "group",
+          "fields": [
+            {
+              "type": "text",
+              "attribute": "data.player"
+            }
+          ]
+        },
+        {
           "title": "Hero.Weakness",
           "type": "group",
           "fields": [

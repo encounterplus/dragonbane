@@ -3,13 +3,14 @@
   import { label } from '../lib/labels.svelte'
   import { baseChance, weaponSkillAttributes } from '../lib/rules'
   import { heroAbilities } from '../lib/abilities'
+  import RollLink from '../lib/RollLink.svelte'
 
   let { snapshot }: { hero: Hero, snapshot: HeroSnapshot } = $props()
 
   const view = $derived(snapshot.view.data)
 
   /** The skills above their base chance, by name: core skills know their attribute, weapon skills
-   *  take theirs from the rules. */
+   *  take theirs from the rules. Each level rolls the skill, as in an NPC's stat block. */
   const trained = $derived.by(() => {
     const scores: Record<string, number | undefined> = view.attributes ?? {}
     const core = Object.entries(view.coreSkills ?? {}).map(([key, skill]: [string, any]) => ({
@@ -25,8 +26,6 @@
     return [...core, ...weapon]
       .filter(({ attribute, level }) => level > baseChance(scores[attribute]))
       .sort((a, b) => a.name.localeCompare(b.name))
-      .map(({ name, level }) => `${name} ${level}`)
-      .join(', ')
   })
 
   // the hero's own, then those kin and profession give, as in the Abilities tab
@@ -39,7 +38,11 @@
   </div>
   <div class="content">
     <h5>Trained Skills</h5>
-    <p>{trained}</p>
+    <p>
+      {#each trained as skill, index}
+        {#if index}{', '}{/if}{skill.name} <RollLink formula="1d20" label={skill.name}>{skill.level}</RollLink>
+      {/each}
+    </p>
 
     <h5>Abilities</h5>
     <p>

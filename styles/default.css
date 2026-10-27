@@ -643,40 +643,46 @@ table.clean {
 .menu {
   position: relative;
   margin-block: 0.75rem;
-  padding-inline: 0.6rem;
+  padding-inline: 2rem;
   background-image: url("../images/table-row-banner.webp");
   background-repeat: repeat-x;
   background-size: auto 100%;
   background-clip: content-box;
+  margin-inline: -0.5rem;
 
+  /* the field labels' end pieces, a little taller than the strip as on the fields */
   &::before, &::after {
     content: "";
     position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 1.2rem;
+    top: -4px;
+    bottom: -4px;
+    width: 2.5rem;
     z-index: 1;
     background-repeat: no-repeat;
-    background-size: contain;
+    background-size: auto 2.5rem;
     pointer-events: none;
   }
 
   &::before {
     left: 0;
-    background-image: url("../images/arrow-narrow-left.webp");
+    background-image: url("../images/arrow-left.webp");
     background-position: left center;
   }
 
   &::after {
     right: 0;
-    background-image: url("../images/arrow-narrow-right.webp");
+    background-image: url("../images/arrow-right.webp");
     background-position: right center;
   }
 
-  /* no scroll bar: `scrollbar-width` for most browsers, the pseudo-element for WebKit */
+  /* no scroll bar: `scrollbar-width` for most browsers, the pseudo-element for WebKit; the tabs
+     start past the end pieces, with room for the open tab's swirls, which the scrolling would cut
+     off */
   .tabs {
     display: flex;
     overflow-x: auto;
+    width: 100%;
+    /* padding-inline: 2rem; */
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
@@ -685,9 +691,10 @@ table.clean {
   }
 
   .menu-item {
+    position: relative;
     flex: 1 0 auto;
     margin: 0;
-    padding: 0.7rem 1rem;
+    padding: 0.75rem 1rem;
     white-space: nowrap;
     border: none;
     border-radius: 0;
@@ -706,9 +713,39 @@ table.clean {
   .menu-item[aria-selected="true"] {
     background-image: url("../images/green-bar.webp");
     background-repeat: repeat-x;
-    background-size: auto 100%;
+    background-size: auto 105%;
     color: white;
     text-decoration: none;
+
+    /* the swirls the fields use, on its ends */
+    &::before, &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1.2rem;
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+    }
+
+    &::before {
+      left: -0.6rem;
+      background-image: url("../images/arrow-narrow-left.webp");
+      background-position: center;
+    }
+
+    &::after {
+      right: -0.6rem;
+      background-image: url("../images/arrow-narrow-right.webp");
+      background-position: center;
+    }
+
+    /* none beside the strip's end pieces */
+    &:first-child::before,
+    &:last-child::after {
+      display: none;
+    }
   }
 }
 
@@ -813,10 +850,45 @@ table.clean {
   }
 }
 
-/* the hero sheet's attributes: the rows above in a narrow window; the short condition labels only
-   on the panel below */
-#hero .attribute-panel .condition .short {
+/* the hero sheet's header: who the hero is beside the name, written on ruled lines as on the
+   character sheet, only on a medium sheet (below); a long text ends in an ellipsis */
+#hero .sheet-header > .identity {
+  --line: 1.6rem;
   display: none;
+  margin: 0;
+
+  > div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    line-height: var(--line);
+    background-image: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), #8a7a66 0 var(--line));
+  }
+
+  dt {
+    margin: 0;
+    font-size: 0.65rem;
+    font-weight: normal;
+    letter-spacing: 0.08rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* room on the right for the handwriting's slant, which `overflow` would cut off */
+  dd {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    padding-right: 0.2rem;
+    overflow: hidden;
+    color: var(--dark-brown-color);
+    font-family: 'Caveat';
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 /* all but a phone's width, with no portrait: a helmet emblem in its place, in the panel's teal, over
@@ -871,16 +943,45 @@ table.clean {
    name banner over the panel's top ornament */
 @media (min-width: 576px) and (max-width: 767.98px) {
   #hero .sheet-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12rem minmax(0, 1fr);
+    align-items: end;
+    column-gap: 1rem;
     overflow-x: clip;
 
     > .title-special {
+      grid-area: 1 / 2;
+      width: 100%;
       z-index: 3;
       margin-bottom: -1.1rem;
 
       h2 {
         margin-bottom: 0;
+        font-size: 1.1rem;
       }
     }
+
+    > .identity {
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    > .identity-origins {
+      grid-area: 1 / 1;
+    }
+
+    > .identity-traits {
+      grid-area: 1 / 3;
+    }
+
+    > .attribute-panel {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+  }
+
+  /* in the header instead */
+  #hero #main > .origins {
+    display: none;
   }
 
   #hero .attribute-panel {
@@ -889,9 +990,124 @@ table.clean {
   }
 }
 
-/* all but a phone's width: all six attributes over the panel's rings, sized by the panel's width
-   (cqw): the rings are 11.43% apart from 22.1%, their holes 6.4% wide and centred at half the
-   panel's height */
+/* the hero sheet's attributes over the dragon panel's rings, sized by the panel's width (cqw), with
+   the short condition labels. The measures are the six-ring panel's (images/attributes-panel.webp,
+   1060 by 256): its rings are 11.43% apart from 22.1%, their holes 6.4% wide and centred at half its
+   height. A phone's three-ring panels (below) are the same art narrower, their measures these times
+   `--k`, their rings `--lift` higher. */
+#hero .attribute-panel {
+  --k: 1;
+  --lift: 0cqw;
+
+  .attribute {
+    position: relative;
+
+    .name, .score, .condition {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* on the ring's top */
+    .name {
+      top: calc((4.75cqw - var(--lift)) * var(--k));
+      min-width: calc(5.6cqw * var(--k));
+      padding: calc(0.15cqw * var(--k)) calc(0.6cqw * var(--k));
+      border-radius: calc(1cqw * var(--k));
+      font-size: calc(1.9cqw * var(--k));
+      line-height: 1.3;
+    }
+
+    /* in the ring's hole */
+    .score {
+      top: calc((8.88cqw - var(--lift)) * var(--k));
+      width: calc(6.4cqw * var(--k));
+      height: calc(6.4cqw * var(--k));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border-radius: 50%;
+      background-color: #F7F3EF;
+      color: var(--dark-brown-color);
+      font-family: 'Caveat';
+      font-weight: bold;
+      font-size: calc(4.2cqw * var(--k));
+      line-height: 1;
+
+      /* the score's field: the hole itself, ringed green while it is edited. Caveat's figures
+         carry their width on the right, so the right padding pulls them back to the centre */
+      input {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0 0.2em 0 0;
+        border: none;
+        border-radius: 50%;
+        background-color: transparent;
+        box-shadow: none;
+        color: inherit;
+        font: inherit;
+        text-align: center;
+        -moz-appearance: textfield;
+        appearance: textfield;
+
+        &:focus {
+          box-shadow: 0 0 0 2px var(--green-color);
+        }
+
+        &::-webkit-inner-spin-button,
+        &::-webkit-outer-spin-button {
+          -webkit-appearance: none;
+          margin: 0;
+        }
+      }
+    }
+
+    /* the badge under the ring, its diamond the checkbox */
+    .condition {
+      top: calc((16.6cqw - var(--lift)) * var(--k));
+      width: calc(11cqw * var(--k));
+      height: calc(5.84cqw * var(--k));
+      background-image: url("../images/condition-panel.webp");
+      background-position: center;
+      background-size: 100% 100%;
+
+      input {
+        position: absolute;
+        top: calc(1.39cqw * var(--k));
+        left: 50%;
+        width: calc(1.5cqw * var(--k));
+        height: calc(1.5cqw * var(--k));
+        margin-left: calc(-0.75cqw * var(--k));
+        background-color: white;
+      }
+
+      label {
+        position: absolute;
+        top: calc(3.4cqw * var(--k));
+        left: 0;
+        right: 0;
+        width: auto;
+        padding: 0;
+        font-size: calc(1.35cqw * var(--k));
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .full {
+        display: none;
+      }
+
+      .short {
+        display: inline;
+      }
+    }
+  }
+}
+
+/* all but a phone's width: all six attributes on the six-ring panel */
 @media (min-width: 576px) {
   #hero .attribute-panel {
     container-type: inline-size;
@@ -909,83 +1125,74 @@ table.clean {
     .attributes {
       display: contents;
     }
+  }
+}
+
+/* a phone: two rows of three, each on the three-ring panel (images/attributes-panel-small.webp,
+   691 by 256), whose rings are 17.37% apart from 33.57%, centred 9px above half its height; the
+   names and condition labels no smaller than reads. The row is the container, so no padding (cqw
+   measures its content): an empty first column puts the rings in place. Each row the sheet's width
+   but no narrower than 26rem nor wider than 30rem, centred, the dragon heads cut off by the header
+   as on a medium sheet. */
+@media (max-width: 575.98px) {
+  #hero .sheet-header {
+    overflow-x: clip;
+    margin-inline: -1rem;
+  }
+
+  #hero .attribute-panel {
+    --k: calc(1060 / 691);
+    --lift: calc(9cqw * 100 / 1060);
+
+    .attributes {
+      --row: min(max(100%, 26rem), 30rem);
+      container-type: inline-size;
+      display: grid;
+      grid-template-columns: 24.89% repeat(3, 17.37%);
+      align-items: stretch;
+      justify-content: start;
+      gap: 0;
+      width: var(--row);
+      margin-inline: calc((100% - var(--row)) / 2);
+      padding: 0;
+      aspect-ratio: 691 / 256;
+      background-image: url("../images/attributes-panel-small.webp");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% 100%;
+    }
+
+    /* the second row up into the first's empty bottom, its names still under the badges above (36
+       of the panel's 691px), the panel mirrored: its rings 23.01% from the left */
+    .attributes + .attributes {
+      position: relative;
+      z-index: 0;
+      margin-top: calc(var(--row) * -36 / 691);
+      grid-template-columns: 23.01% repeat(3, 17.37%);
+      background-image: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background-image: url("../images/attributes-panel-small.webp");
+        background-size: 100% 100%;
+        transform: scaleX(-1);
+      }
+    }
 
     .attribute {
-      position: relative;
-
-      .name, .score, .condition {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
+      &:first-child {
+        grid-column: 2;
       }
 
-      /* on the ring's top */
       .name {
-        top: 4.75cqw;
-        min-width: 5.6cqw;
-        padding: 0.15cqw 0.6cqw;
-        border-radius: 1cqw;
-        font-size: 1.9cqw;
-        line-height: 1.3;
+        font-size: max(calc(1.9cqw * var(--k)), 0.7rem);
       }
 
-      /* in the ring's hole */
-      .score {
-        top: 8.88cqw;
-        width: 6.4cqw;
-        height: 6.4cqw;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        border-radius: 50%;
-        background-color: #F7F3EF;
-        color: var(--dark-brown-color);
-        font-family: 'Caveat';
-        font-weight: bold;
-        font-size: 4.2cqw;
-        line-height: 1;
-      }
-
-      /* the badge under the ring, its diamond the checkbox */
-      .condition {
-        top: 16.6cqw;
-        width: 11cqw;
-        height: 5.84cqw;
-        background-image: url("../images/condition-panel.webp");
-        background-position: center;
-        background-size: 100% 100%;
-
-        input {
-          position: absolute;
-          top: 1.39cqw;
-          left: 50%;
-          width: 1.5cqw;
-          height: 1.5cqw;
-          margin-left: -0.75cqw;
-          background-color: white;
-        }
-
-        label {
-          position: absolute;
-          top: 3.4cqw;
-          left: 0;
-          right: 0;
-          width: auto;
-          padding: 0;
-          font-size: 1.35cqw;
-          line-height: 1;
-          white-space: nowrap;
-          cursor: pointer;
-        }
-
-        .full {
-          display: none;
-        }
-
-        .short {
-          display: inline;
-        }
+      .condition label {
+        font-size: max(calc(1.35cqw * var(--k)), 0.55rem);
       }
     }
   }
@@ -1369,12 +1576,12 @@ table.fancy {
 
     /* row groups ignore margins: space below the header comes from the first row's cells */
     tr:first-child td {
-      border: none;
-      padding-top: calc(var(--pico-spacing) / 2 + 1rem);
+      border: none !important;
+      padding-top: calc(var(--pico-spacing) / 2 + 0.5rem);
     }
 
     tr td {
-      border: none;
+      /* border: none; */
     }
   }
 
@@ -1431,6 +1638,7 @@ table.fancy {
     color: white;
     position: relative;
     text-align: center;
+    vertical-align: baseline;
   
     /* left arrow */
     &::before {
@@ -1495,6 +1703,27 @@ table.fancy {
     strong {
       color: var(--pico-color);
     }
+  }
+}
+
+/* a field closed at both ends by the narrow swirl between its label and value, instead of the
+   arrows; less room for them */
+.field.swirls {
+  padding-inline: 0.6rem;
+
+  .label::before {
+    left: -0.6rem;
+    width: 1.2rem;
+    background-image: url("../images/arrow-narrow-left.webp");
+    background-position: center;
+  }
+
+  .value::after {
+    left: auto;
+    right: -0rem;
+    width: 1.2rem;
+    background-image: url("../images/arrow-narrow-right.webp");
+    background-position: center;
   }
 }
 
@@ -1838,6 +2067,7 @@ table.fancy {
 /* the hero sheet's Main: the figures' short labels and the weapons' own columns only on a wide
    sheet (below) */
 #hero .figures .short,
+#hero .figures .shortest,
 #hero table.weapons .wide {
   display: none;
 }
@@ -1868,9 +2098,9 @@ table.fancy {
   }
 }
 
-@media (min-width: 768px) {
-  /* HP with the death rolls beside WP with the rests, the figures below them as on a narrow
-     sheet */
+/* all but a phone's width: HP with the death rolls beside WP with the rests, the figures below them
+   as on a narrow sheet */
+@media (min-width: 576px) {
   #hero .vitals {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1891,7 +2121,74 @@ table.fancy {
       margin-top: 1rem;
     }
   }
+}
 
+/* a medium sheet: HP and WP in half its width, the pips smaller to stay beside their number, the
+   rests' labels smaller to keep them and the button on one line */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  #hero .vitals {
+    .hp-compact {
+      column-gap: 6px;
+    }
+
+    .hp-compact .checkbox-group {
+      flex-basis: 0;
+
+      input[type=checkbox] {
+        width: 16px;
+        height: 16px;
+      }
+    }
+
+    /* the figures side by side above HP and WP, with their shortest labels */
+    .figures {
+      order: -1;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 1rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+
+      .field {
+        margin-bottom: 0;
+      }
+
+      .label {
+        padding: 0.65rem 0.25rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+
+      .value {
+        flex: 0 0 3rem;
+        padding: 0.5rem 0.25rem;
+      }
+
+      .full, .short {
+        display: none;
+      }
+
+      .shortest {
+        display: inline;
+      }
+    }
+
+    .rest {
+      label {
+        font-size: 0.7rem;
+      }
+
+      button {
+        flex: 0 0 auto;
+        padding: 0.3rem 0.6rem;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+@media (min-width: 768px) {
   #hero table.weapons {
     .wide {
       display: table-cell;
@@ -1901,11 +2198,14 @@ table.fancy {
       display: none;
     }
   }
+}
 
-  /* armor and helmet side by side */
+/* all but a phone's width: armor and helmet side by side, each no wider than 22rem, centred */
+@media (min-width: 576px) {
   #hero .armors {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 22rem));
+    justify-content: center;
     column-gap: 1.5rem;
   }
 }
@@ -2061,6 +2361,36 @@ table.skills {
   }
 }
 
+/* the hero sheet's skill tables: the advancement mark and the level first, then the name */
+table.skills.levels-first {
+  th:first-child,
+  td:first-child {
+    width: 10%;
+    text-align: center;
+  }
+
+  th:last-child,
+  td:last-child {
+    width: auto;
+    text-align: left;
+  }
+
+  input[type="number"] {
+    width: 2.5rem;
+    margin: 0;
+    padding: 0.1rem;
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
 /* the memento, and the hero sheet's background fields: the label above the field */
 .memento {
   font-size: 0.8rem;
@@ -2089,18 +2419,24 @@ table.skills {
   }
 
   input, select {
-    height: auto;
     margin-bottom: 0.75rem;
-    padding: 0.2rem 0.1rem;
-    border: none;
-    border-bottom: 1px solid var(--dark-brown-color);
-    border-radius: 0;
-    background-color: transparent;
-    box-shadow: none;
-    color: var(--pico-color);
   }
+}
 
-  input:focus, select:focus {
+/* the hero sheet's fields written on a line, as on the paper sheet: the background and the
+   skill levels */
+#hero .background :is(input, select),
+#hero table.skills input[type="number"] {
+  height: auto;
+  padding: 0.1rem 0.1rem;
+  border: none;
+  border-bottom: 1px solid var(--dark-brown-color);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--pico-color);
+
+  &:focus {
     border-bottom-color: var(--green-color);
     box-shadow: 0 1px 0 var(--green-color);
   }
@@ -2111,9 +2447,13 @@ table.skills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 0.5rem;
-  margin-bottom: 1rem;
+  /* margin-bottom: 1rem; */
 
   .label {
+    padding-inline: 0.5rem;
+  }
+
+  .value {
     padding-inline: 0.5rem;
   }
 
@@ -2129,6 +2469,13 @@ table.skills {
     text-align: center;
   }
 
+}
+
+/* a phone: the coins one below another */
+@media (max-width: 575.98px) {
+  #hero .purse {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* the items' weight against the limit, above the inventory; red when over it */

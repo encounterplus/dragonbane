@@ -3,6 +3,7 @@
   import { field } from '../lib/field'
   import { label, t } from '../lib/labels.svelte'
   import { bracketed } from '../lib/format'
+  import RollLink from '../lib/RollLink.svelte'
 
   let { hero, snapshot }: { hero: Hero, snapshot: HeroSnapshot } = $props()
 
@@ -20,7 +21,7 @@
         name: skill?.name || label(enumName, key),
         attribute: skill?.attribute,
         level: skill?.level ?? 0,
-        path: `${path}.${key}.advancement`
+        path: `${path}.${key}`
       }))
   }
 
@@ -40,22 +41,27 @@
   <div class="content">
     {#each tables as table}
       {#if table.title}<h4>{table.title}</h4>{/if}
-      <table class="striped clean skills">
+      <!-- advancement mark and level before the name, the level written on a line like the
+           background fields (`table.skills.levels-first`: default.css) -->
+      <table class="clean striped skills levels-first">
         <thead>
           <tr>
-            <th></th>
-            <th><abbr title={t('Common.Level')}>Lvl</abbr></th>
             <th><abbr title={t('Common.Advancement')}>Adv</abbr></th>
+            <th><abbr title={t('Common.Level')}>Lvl</abbr></th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
           {#each table.rows as row (row.key)}
             <tr>
-              <td><strong>{row.name}</strong> {bracketed(row.attribute, true)}</td>
-              <td>{row.level}</td>
               <td>
-                <input type="checkbox" use:field={{ store: hero, path: row.path }}>
+                <input type="checkbox" aria-label="{row.name} {t('Common.Advancement')}" use:field={{ store: hero, path: `${row.path}.advancement` }}>
               </td>
+              <td>
+                <input type="number" inputmode="numeric" min="0" max="18" placeholder="0" aria-label="{row.name} {t('Common.Level')}" use:field={{ store: hero, path: `${row.path}.level` }}>
+              </td>
+              <!-- the name rolls the skill: the level is the field -->
+              <td><RollLink formula="1d20" label={row.name}><strong>{row.name}</strong></RollLink> {bracketed(row.attribute, true)}</td>
             </tr>
           {/each}
         </tbody>

@@ -34,6 +34,7 @@
       </tr>
     </thead>
     <tbody>
+      <tr><td colspan="1"></td></tr>
       {#each spells as spell, index}
         <tr>
           <td>

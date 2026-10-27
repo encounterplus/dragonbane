@@ -28,7 +28,7 @@
 
 <div class="purse">
   {#each coins as coin}
-    <div class="field">
+    <div class="field swirls">
       <div class="label">{t(coin.label)}</div>
       <div class="value">
         <input type="number" min="0" use:field={{ store: hero, path: coin.path }}>
@@ -51,6 +51,7 @@
       </tr>
     </thead>
     <tbody>
+    <tr><td colspan="2"></td></tr>
       {#each items as item (item.path)}
         <tr>
           <td>

@@ -7,8 +7,8 @@
   let { hero, snapshot }: { hero: Hero, snapshot: HeroSnapshot } = $props()
 
   // two rows of three, each attribute with the condition that weakens it; the mental conditions
-  // and Exhausted are drawn as diamonds. A wide sheet lays all six over the panel's rings, with
-  // the short labels (default.css).
+  // and Exhausted are drawn as diamonds. Over the dragon panel's rings, with the short labels: a
+  // three-ring panel per row on a phone, all six on one panel wider (default.css).
   const rows = [conditions.slice(0, 3), conditions.slice(3)]
   const diamonds = new Set(['exhausted', 'angry', 'scared', 'disheartened'])
 </script>
@@ -20,7 +20,17 @@
         {#each row as { attribute, condition, label, short }}
           <div class="attribute">
             <div class="name">{t(`Attribute.${attribute.toUpperCase()}`)}</div>
-            <div class="score">{snapshot.view.data.attributes?.[attribute] ?? '0'}</div>
+            <!-- written in the ring's hole, in the hand the score was drawn in (default.css) -->
+            <div class="score">
+              <input
+                type="number"
+                inputmode="numeric"
+                min="3"
+                max="18"
+                aria-label={t(`Attribute.${attribute.toUpperCase()}`)}
+                use:field={{ store: hero, path: `data.attributes.${attribute}` }}
+              >
+            </div>
             <div class="condition">
               <input
                 id={condition}

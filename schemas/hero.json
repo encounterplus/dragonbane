@@ -24,6 +24,8 @@
     },
 
     "age": "Age",
+    // who plays the hero
+    "player": "string",
     "weakness": "string",
     "appearance": "string",
     "memento": "text",

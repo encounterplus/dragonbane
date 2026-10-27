@@ -5,6 +5,7 @@
   import { joined } from '../lib/format'
   import { addFromLibrary } from '../lib/library'
   import RemoveButton from '../lib/RemoveButton.svelte'
+  import RollLink from '../lib/RollLink.svelte'
 
   let { hero, snapshot }: { hero: Hero, snapshot: HeroSnapshot } = $props()
 
@@ -41,13 +42,19 @@
       </tr>
     </thead>
     <tbody>
+    <tr><td colspan="5"></td></tr>
       {#each view.weapons ?? [] as weapon, index}
         <tr>
           <td>
             <strong>{#if weapon.reference}<a href={weapon.reference}>{weapon.name}</a>{:else}{weapon.name}{/if}</strong>
             <p class="narrow">{joined([label('ItemGrip', weapon.grip), weapon.range && `Range ${weapon.range}`, weapon.durability != null && `Durability ${weapon.durability}`])}</p>
           </td>
-          <td class="text-center">{view.weaponSkills?.[weapon.skill]?.level ?? ''}</td>
+          <!-- the attack, rolled against the weapon's skill level (as the combat card's attack link) -->
+          <td class="text-center">
+            {#if view.weaponSkills?.[weapon.skill]?.level != null}
+              <RollLink formula="1d20" label={weapon.name}>{view.weaponSkills[weapon.skill].level}</RollLink>
+            {/if}
+          </td>
           <td class="text-center wide">{label('ItemGrip', weapon.grip)}</td>
           <td class="text-center wide">{weapon.range ?? ''}</td>
           <td class="text-center">{weapon.damage ?? ''}</td>
@@ -75,6 +82,8 @@
       <div class="icon">{piece?.armor ?? ''}</div>
       <div class="content">
         <div class="label">{piece?.name ?? ''}</div>
+        <!-- banes always, as on the paper sheet; boons only on the rare piece that gives any -->
+        {#if piece?.boons?.length}<p>Boons: <strong>{piece.boons.join(', ')}</strong></p>{/if}
         <p>Banes: <strong>{(piece?.banes ?? []).join(', ')}</strong></p>
       </div>
     </div>

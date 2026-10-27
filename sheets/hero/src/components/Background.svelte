@@ -13,6 +13,11 @@
 </script>
 
 <div class="background">
+  <label class="memento wide">
+    {t('Hero.Player')}
+    <input type="text" use:field={{ store: hero, path: 'data.player' }}>
+  </label>
+
   <label class="memento age">
     Age
     <select use:field={{ store: hero, path: 'data.age' }}>

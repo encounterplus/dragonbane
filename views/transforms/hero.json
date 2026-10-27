@@ -1,18 +1,21 @@
 {
   //computed attributes
   "attributes": [
-    // GENERAL
+    // DERIVED RATINGS (Core Rulebook, p. 25). HP and WP maximums are not derived: they are
+    // written on the hero, since Robust and Focused raise them.
     {
-      "data.damageBonusStr": "{% if data.attributes.str <= 12 %}N/A{% elif data.attributes.str >= 13 and data.attributes.str <= 16 %}d4{% elif data.attributes.str >= 17 %}d6{% endif %}"
+      // STR/AGL damage bonus: ≤12 none (—), 13–16 +D4, 17+ +D6. Dice without the sign, so the
+      // combat card can roll them; unset while the attribute is (a comparison with nothing is
+      // false in Stencil, so no branch matches)
+      "data.damageBonusStr": "{% if data.attributes.str >= 17 %}d6{% elif data.attributes.str >= 13 %}d4{% elif data.attributes.str >= 1 %}—{% endif %}",
+      "data.damageBonusAgl": "{% if data.attributes.agl >= 17 %}d6{% elif data.attributes.agl >= 13 %}d4{% elif data.attributes.agl >= 1 %}—{% endif %}",
+      // movement modifier by AGL: 1–6 −4, 7–9 −2, 10–12 0, 13–15 +2, 16–18 +4; 0 while unset
+      "data.movementBase": "{% if data.attributes.agl >= 16 %}4{% elif data.attributes.agl >= 13 %}2{% elif data.attributes.agl >= 10 %}0{% elif data.attributes.agl >= 7 %}-2{% elif data.attributes.agl >= 1 %}-4{% else %}0{% endif %}"
     },
     {
-      "data.damageBonusAgl": "{% if data.attributes.agl <= 12 %}N/A{% elif data.attributes.agl >= 13 and data.attributes.agl <= 16 %}d4{% elif data.attributes.agl >= 17 %}d6{% endif %}"
-    },
-    {
-      "data.movementBase": "{% if data.attributes.agl <= 6 %}-4{% elif data.attributes.agl >= 7 and data.attributes.agl <= 9 %}-2{% elif data.attributes.agl >= 13 and data.attributes.agl <= 15 %}2{% elif data.attributes.agl >= 16 %}4{% else %}0{% endif %}"
-    },
-    {
-      "data.movement": "#{{data.kin.movement|default: 0}} + {{data.movementBase}}"
+      // movement: the kin's (Human 10, Halfling 8, Dwarf 8, Elf 10, Mallard 8, Wolfkin 12) plus
+      // the AGL modifier; unset without a kin, rather than the modifier alone
+      "data.movement": "{% if data.kin.movement %}#{{data.kin.movement}} + {{data.movementBase}}{% endif %}"
     },
     {
       // half STR, rounded up
@@ -43,7 +46,7 @@
         "transform": "items"
       },
       // final ar
-      "data.armorRating": "#{{data.armor.armor.|default: 0}} + {{data.helmet.armor|default: 0}}"
+      "data.armorRating": "#{{data.armor.armor|default: 0}} + {{data.helmet.armor|default: 0}}"
     },
     // DISPLAY: what a static sheet (sheets/hero) can't render itself — Markdown, with its dice
     // links, and values in the user's measurement system. Templates use the filters directly.

@@ -25,8 +25,10 @@
 </script>
 
 <!-- a narrow sheet folds grip, range and durability under the name; a wide one gives each its
-     column, with the features (`.wide`, `.narrow`: default.css) -->
+     column, with the features (`.wide`, `.narrow`: default.css). A phone leaves out Broken
+     (`.broken`), and `.table-clip` keeps a table still too wide from widening the page -->
 <div class="box">
+  <div class="table-clip">
   <table class="fancy striped inverse weapons">
     <thead>
       <tr>
@@ -37,7 +39,7 @@
         <th class="text-center">Dmg</th>
         <th class="text-center wide"><abbr title="Durability">Dur</abbr></th>
         <th class="text-center wide">Features</th>
-        <th class="text-center"><abbr title="Broken">Bkn</abbr></th>
+        <th class="text-center broken"><abbr title="Broken">Bkn</abbr></th>
         <th></th>
       </tr>
     </thead>
@@ -60,7 +62,7 @@
           <td class="text-center">{weapon.damage ?? ''}</td>
           <td class="text-center wide">{weapon.durability ?? ''}</td>
           <td class="wide">{features(weapon)}</td>
-          <td class="text-center">
+          <td class="text-center broken">
             <input type="checkbox" use:field={{ store: hero, path: `data.weapons[${index}].broken` }}>
           </td>
           <td class="text-center">
@@ -70,6 +72,7 @@
       {/each}
     </tbody>
   </table>
+  </div>
   <div class="actions">
     <button class="outline" onclick={() => addFromLibrary(hero, 'data.weapons', weaponKeys)}>Add weapon</button>
   </div>

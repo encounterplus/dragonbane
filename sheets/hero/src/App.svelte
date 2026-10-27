@@ -35,7 +35,8 @@
 </script>
 
 {#if hero && $hero}
-  <main id="hero" class="container-fluid">
+  <!-- `sheet` tells it from the hero card (views/hero.html), which shares `#hero` (default.css) -->
+  <main id="hero" class="container-fluid sheet">
     <div class="sheet-header">
       <Header {hero} snapshot={$hero} />
       <Attributes {hero} snapshot={$hero} />

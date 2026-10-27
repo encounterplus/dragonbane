@@ -32,24 +32,33 @@
   const abilities = $derived(heroAbilities(view).filter(({ name }) => name))
 </script>
 
+<!-- each list on one row, its heading before it (default.css) -->
 <div class="box summary">
-  <div class="header">
-    <h2 class="title">Summary</h2>
-  </div>
-  <div class="content">
-    <h5>Trained Skills</h5>
-    <p>
-      {#each trained as skill, index}
-        {#if index}{', '}{/if}{skill.name} <RollLink formula="1d20" label={skill.name}>{skill.level}</RollLink>
-      {/each}
-    </p>
-
-    <h5>Abilities</h5>
-    <p>
-      {#each abilities as ability, index}
-        {#if index}{', '}{/if}{#if ability.reference}<a href={ability.reference}>{ability.name}</a>{:else}{ability.name}{/if}
-      {/each}
-    </p>
-  </div>
-  <div class="footer"></div>
+  <table class="fancy striped inverse">
+    <thead>
+      <tr>
+        <th class="text-center">Summary</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td></td></tr>
+      <tr>
+        <td>
+          <strong>Skills:</strong>
+          {#each trained as skill, index}
+            {#if index}{', '}{/if}{skill.name} <RollLink formula="1d20" label={skill.name}>{skill.level}</RollLink>
+          {/each}
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <strong>Abilities:</strong>
+          {#each abilities as ability, index}
+            {#if index}{', '}{/if}{#if ability.reference}<a href={ability.reference}>{ability.name}</a>{:else}{ability.name}{/if}
+          {/each}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <footer></footer>
 </div>

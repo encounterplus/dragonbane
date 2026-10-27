@@ -32,6 +32,19 @@
   <h2>{model.name ?? ''}</h2>
 </div>
 
+<!-- kin and profession under the name, as on the hero card (views/hero.html), only on a phone
+     (default.css) -->
+<p class="origins origins-line text-center">
+  {#each [model.data.kin, model.data.profession].filter((entry) => entry?.name) as entry, index}
+    {#if index > 0}<span aria-hidden="true">{' · '}</span>{/if}
+    {#if entry?.reference}
+      <a href={entry.reference} onclick={(event) => open(event, entry.reference!)}>{entry.name}</a>
+    {:else}
+      {entry?.name}
+    {/if}
+  {/each}
+</p>
+
 <dl class="identity identity-origins">
   {#each origins as { label, entry }}
     <div>

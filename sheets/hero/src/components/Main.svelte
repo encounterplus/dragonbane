@@ -25,7 +25,7 @@
   }
 </script>
 
-<!-- Origins: in the header instead on a medium sheet; HP, WP and the figures: three columns on a
+<!-- Origins: in the header instead on a phone and a medium sheet; HP, WP and the figures: three columns on a
      wide sheet (default.css) -->
 <Origins {hero} {snapshot} />
 

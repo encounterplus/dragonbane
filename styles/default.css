@@ -850,6 +850,33 @@ table.clean {
   }
 }
 
+/* the hero card's attributes spread evenly across its width */
+#hero:not(.sheet) .attributes {
+  justify-content: space-evenly;
+}
+
+/* the hero card's scores in a ring between the name and the condition, in the hand the sheet's are
+   written in, sunk in as the names are. Caveat's figures carry their width on the right, so the
+   right padding pulls them back to the centre */
+#hero:not(.sheet) .attributes .attribute .score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin: 0.3rem auto;
+  padding: 0 0.2em 0 0;
+  border: 1px solid black;
+  border-radius: 50%;
+  background-color: #F7F3EF;
+  box-shadow: inset 0 0 0.3rem #C4B5A2;
+  color: var(--dark-brown-color);
+  font-family: 'Caveat';
+  font-weight: bold;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
 /* the hero sheet's header: who the hero is beside the name, written on ruled lines as on the
    character sheet, only on a medium sheet (below); a long text ends in an ellipsis */
 #hero .sheet-header > .identity {
@@ -889,6 +916,11 @@ table.clean {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+}
+
+/* the hero sheet's kin and profession under the name, only on a phone (below) */
+#hero .sheet-header > .origins-line {
+  display: none;
 }
 
 /* all but a phone's width, with no portrait: a helmet emblem in its place, in the panel's teal, over
@@ -1133,11 +1165,25 @@ table.clean {
    names and condition labels no smaller than reads. The row is the container, so no padding (cqw
    measures its content): an empty first column puts the rings in place. Each row the sheet's width
    but no narrower than 26rem nor wider than 30rem, centred, the dragon heads cut off by the header
-   as on a medium sheet. */
+   as on a medium sheet. The sheet's gutter is half Pico's, rather than a negative margin on the
+   page, which would scroll it sideways; the header still reaches both edges. */
 @media (max-width: 575.98px) {
+  #hero.sheet {
+    padding-inline: 0.5rem;
+  }
+
+  /* kin and profession under the name, as on the hero card, rather than as fields in Main */
+  #hero .sheet-header > .origins-line {
+    display: block;
+  }
+
+  #hero #main > .origins {
+    display: none;
+  }
+
   #hero .sheet-header {
     overflow-x: clip;
-    margin-inline: -1rem;
+    margin-inline: -0rem;
   }
 
   #hero .attribute-panel {
@@ -2061,7 +2107,7 @@ table.fancy {
 
 /* HP and WP, with the death rolls, apart from what follows */
 .pools {
-  margin-bottom: 1rem;
+  /* margin-bottom: 1rem; */
 }
 
 /* the hero sheet's Main: the figures' short labels and the weapons' own columns only on a wide
@@ -2072,29 +2118,61 @@ table.fancy {
   display: none;
 }
 
-/* the trained skills and abilities: a box's ornaments without a title */
-#hero .box.summary {
-  .content {
-    padding-top: 2.2rem;
+/* a table wider than its box is cut off rather than widening the page. The clip reaches 2.5rem
+   past the table, where the header's arrows end (table.fancy thead::after), so they stay whole;
+   on a phone that is the screen's edge. `clip`, not `hidden`: no scroll container, so the sticky
+   tabs still stick */
+#hero .table-clip {
+  overflow-x: clip;
+  margin-inline: -2.5rem;
+  padding-inline: 2.5rem;
+}
+
+/* a phone: HP and WP inset in the sheet's narrower gutter (#hero.sheet); the figures one below
+   another, with their shortest labels, as on a medium sheet, above HP and WP; the weapons without
+   Broken */
+@media (max-width: 575.98px) {
+  #hero.sheet .pools {
+    padding: 0.5rem;
   }
 
-  /* the abilities' links, brown like the tables' */
+  #hero .vitals {
+    display: flex;
+    flex-direction: column;
+
+    .figures {
+      order: -1;
+      /* margin-bottom: 1rem; */
+    }
+  }
+
+  #hero .figures {
+    .full {
+      display: none;
+    }
+
+    .shortest {
+      display: inline;
+    }
+  }
+
+  #hero table.weapons .broken {
+    display: none;
+  }
+}
+
+/* the trained skills and abilities, a row each in the Summary table */
+#hero .box.summary {
+  /* the skills' rolls and the abilities' links, brown like the tables', tinted with the link hover
+     colour under the pointer or focus as in the Skills tab */
   a {
     --pico-color: var(--dark-brown-color);
     --pico-underline: var(--dark-brown-color);
-  }
 
-  /* each heading above its list */
-  h5 {
-    margin-bottom: 0.2rem;
-    color: var(--dark-brown-color);
-    font-size: 0.8rem;
-    letter-spacing: 0.1rem;
-    text-transform: uppercase;
-  }
-
-  p {
-    margin-bottom: 0.75rem;
+    &:hover, &:focus-visible {
+      --pico-color: var(--pico-primary-hover);
+      --pico-underline: var(--pico-primary-hover-underline);
+    }
   }
 }
 
@@ -2375,6 +2453,18 @@ table.skills.levels-first {
     text-align: left;
   }
 
+  /* the name rolls the skill: brown like the abilities' links, tinted with the link hover colour
+     under the pointer or focus */
+  td a {
+    --pico-color: var(--dark-brown-color);
+    --pico-underline: var(--dark-brown-color);
+
+    &:hover, &:focus-visible {
+      --pico-color: var(--pico-primary-hover);
+      --pico-underline: var(--pico-primary-hover-underline);
+    }
+  }
+
   input[type="number"] {
     width: 2.5rem;
     margin: 0;
@@ -2423,8 +2513,8 @@ table.skills.levels-first {
   }
 }
 
-/* the hero sheet's fields written on a line, as on the paper sheet: the background and the
-   skill levels */
+/* the hero sheet's background fields written on a line, as on the paper sheet; the skill levels
+   with no line, which would cross the tables' stripes, but underlined while edited */
 #hero .background :is(input, select),
 #hero table.skills input[type="number"] {
   height: auto;
@@ -2439,6 +2529,21 @@ table.skills.levels-first {
   &:focus {
     border-bottom-color: var(--green-color);
     box-shadow: 0 1px 0 var(--green-color);
+  }
+}
+
+#hero table.skills input[type="number"]:not(:focus) {
+  border-bottom-color: transparent;
+}
+
+/* the hero sheet's skills: core skills beside weapon and magic skills on a wide sheet, one below
+   the other otherwise */
+@media (min-width: 768px) {
+  #hero .skill-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: start;
   }
 }
 

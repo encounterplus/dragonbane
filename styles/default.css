@@ -1564,6 +1564,58 @@ table.striped.inverse tbody tr {
   }
 }
 
+/* the green bar across the full width with an arrow at each end, 2.5rem past it: a fancy table's
+   header row, and .fancy-title, a heading drawn as one (in a .box, as its first child) */
+table.fancy thead, .fancy-title {
+  position: relative;
+  z-index: 10;
+  color: white;
+  font-size: 1rem;
+  letter-spacing: 0.1rem;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+
+  &::before {
+    content: "";
+    left: -0.5rem;
+    right: -0.5rem;
+    top: -6px;
+    height: 2.5rem;
+    position: absolute;
+    background-image: url("../images/green-bar.webp");
+    background-repeat: repeat-x;
+    background-position: center;
+    background-size: auto 2.5rem;
+    z-index: -1;
+  }
+
+  &::after {
+    content: "";
+    left: -2.5rem;
+    right: -2.5rem;
+    top: -6px;
+    height: 2.5rem;
+    position: absolute;
+    background-image: url("../images/arrow-left.webp"), url("../images/arrow-right.webp");
+    background-repeat: no-repeat, no-repeat repeat-y;
+    background-size: auto 2.5rem, auto 2.5rem;
+    background-position: left, right;
+  }
+}
+
+/* as a header cell's: the text centred on the bar */
+.fancy-title {
+  margin: 0;
+  padding: calc(var(--pico-spacing) / 2);
+  font-family: inherit;
+}
+
+.box > .fancy-title + .content {
+  padding-top: 1rem;
+}
+
 table.fancy {
   position: relative;
   z-index: 10;
@@ -1571,49 +1623,9 @@ table.fancy {
   margin: 0;
 
   thead {
-    position: relative;
-    z-index: 10;
-    background-repeat: repeat-x;
-    
-    color: white;
-    font-size: 1rem;
-    letter-spacing: 0.1rem;
-    line-height: 1;
-    text-align: center;
-    text-transform: uppercase;
-    font-weight: bold;
-
     td, th {
       color: white;
       border: none !important;
-    }
-
-    &::before {
-      content: "";
-      left: -0.5rem;
-      right: -0.5rem;
-      top: -6px;
-      /* bottom: 0px; */
-      height: 2.5rem;
-      position: absolute;
-      background-image: url("../images/green-bar.webp");
-      background-repeat: repeat-x;
-      background-position: center;
-      background-size: auto 2.5rem;
-      z-index: -1;
-    }
-
-    &::after {
-      content: "";
-      left: -2.5rem;
-      right: -2.5rem;
-      top: -6px;
-      height: 2.5rem;
-      position: absolute;
-      background-image: url("../images/arrow-left.webp"), url("../images/arrow-right.webp");
-      background-repeat: no-repeat, no-repeat repeat-y;
-      background-size: auto 2.5rem, auto 2.5rem;
-      background-position: left, right;
     }
   }
 
@@ -2102,6 +2114,120 @@ table.fancy {
   align-items: start;
 }
 
+/* the GM card's summary: the attributes across, each active condition in small under the
+   attribute it weakens; the skills, abilities and weapons in lists that read as an NPC's */
+#hero:not(.sheet) {
+  table.stats :is(th, td) {
+    text-align: center;
+    padding-inline: 0.25rem;
+  }
+
+  table.stats small {
+    display: block;
+    font-style: italic;
+    font-size: 0.75rem;
+  }
+
+  .list > span:not(:last-child)::after {
+    content: ",";
+  }
+
+  .box {
+    margin-top: -1rem;
+    
+    .content {
+      padding-top: 2rem;
+    }
+  }
+}
+
+/* the GM card's WP and HP (with the death rolls) under the stat block: one below another on a
+   phone, side by side from a medium width (below) */
+#hero:not(.sheet) > .pools > div {
+  flex: 1 1 100%;
+}
+
+/* the GM card's links brown as in a stat block, tinted with the link hover colour only under the
+   pointer or focus */
+#hero:not(.sheet) .box a {
+  --pico-color: var(--dark-brown-color);
+  --pico-underline: var(--dark-brown-color);
+
+  &:hover, &:focus-visible {
+    --pico-color: var(--pico-primary-hover);
+    --pico-underline: var(--pico-primary-hover-underline);
+  }
+}
+
+/* the GM card's labels: full, and short on a phone (below) */
+#hero:not(.sheet) .box .short {
+  display: none;
+}
+
+/* a phone: the GM card's box reaches into the page's gutter, its content closer to the edges, its
+   labels short */
+@media (max-width: 575.98px) {
+  #hero:not(.sheet) .box {
+    .full {
+      display: none;
+    }
+
+    .short {
+      display: inline;
+    }
+  }
+
+  #hero:not(.sheet) > .box {
+    margin-inline: -0.5rem;
+    padding-inline: 1.3rem;
+    margin-top: -0.8rem;
+
+    /* the title's arrows as far past the box's edge as with its usual 2rem */
+    > .fancy-title::after {
+      left: -1.5rem;
+      right: -1.5rem;
+    }
+  }
+}
+
+#hero:not(.sheet) > .pools {
+  margin-bottom: 1rem;
+}
+
+/* the GM card's way to the sheet: a round button fixed in the top right corner */
+#hero .open-sheet {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background-color: var(--pico-primary);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  text-decoration: none;
+
+  &:hover, &:focus-visible {
+    background-color: var(--pico-primary-hover);
+  }
+}
+
+@media (min-width: 576px) {
+  #hero:not(.sheet) > .pools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+
+    .hp-compact .value input {
+      max-width: 3.5rem;
+    }
+  }
+}
+
 /* the hero card and sheet: as wide as they read well, centred in a wide browser window */
 #hero {
   max-width: 960px;
@@ -2204,10 +2330,10 @@ table.fancy {
   }
 }
 
-/* a medium sheet: HP and WP in half its width, the pips smaller to stay beside their number, the
-   rests' labels smaller to keep them and the button on one line */
+/* a medium sheet (and GM card): HP and WP in half its width, the pips smaller to stay beside their
+   number, the rests' labels smaller to keep them and the button on one line */
 @media (min-width: 576px) and (max-width: 779px) {
-  #hero .vitals {
+  #hero .vitals, #hero:not(.sheet) > .pools {
     .hp-compact {
       column-gap: 6px;
     }

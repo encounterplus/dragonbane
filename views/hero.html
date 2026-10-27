@@ -1,80 +1,36 @@
 {% extends "base.html" %}
 {% block content %}
-{# The GM card: what a GM reads and changes during play — conditions, HP and WP, death rolls,
-   broken weapons — live through the SDK. The rest of the hero (rest, inventory, advancement,
-   prepared spells, memento, notes, adding from the library) is the sheet's, sheets/hero, which
-   "Open sheet" shows. Both draw with the same classes from styles/default.css. #}
+{# The GM card: the hero at a glance, as an NPC's stat block (kin and profession, attributes,
+   figures, trained skills, abilities, weapons), then HP, WP and the death rolls live through the
+   SDK. Everything else (conditions, armor, rest, inventory, advancement, spells, memento, notes,
+   adding from the library) is the sheet's, sheets/hero, which the floating "Open sheet" button
+   shows. Both draw with the same classes from styles/default.css. #}
 <main id="hero" class="container-fluid">
 
   <div class="title-special">
     {% if image %}<img alt="portrait" src="{{image|resolvePath}}">{% endif %}
     <h2 data-text="name">{{name}}</h2>
-    {% if env.sheetURL %}<a href="{{env.sheetURL}}" role="button" class="outline">Open sheet</a>{% endif %}
   </div>
 
   <p class="origins text-center">
     {% if data.kin.reference %}<a href="{{data.kin.reference}}">{{data.kin.name}}</a>{% else %}{{data.kin.name}}{% endif %}
     {% if data.kin.name and data.profession.name %} · {% endif %}
     {% if data.profession.reference %}<a href="{{data.profession.reference}}">{{data.profession.name}}</a>{% else %}{{data.profession.name}}{% endif %}
+    {% if data.age %}{% if data.kin.name or data.profession.name %} · {% endif %}{{data.age|map: 'Age'}}{% endif %}
   </p>
 
-  {# each attribute with the condition that weakens it; the mental conditions and Exhausted are
-     drawn as diamonds, as on the sheet #}
-  <div class="attributes">
-    <div class="attribute">
-      <div class="name">{{'Attribute.STR'|l}}</div>
-      <div class="score" data-text="view.data.attributes.str">{{data.attributes.str}}</div>
-      <div class="condition">
-        <input id="exhausted" class="diamond" data-bind="data.conditions.exhausted" type="checkbox" {% if data.conditions.exhausted %}checked{% endif %}>
-        <label for="exhausted">Exhausted</label>
-      </div>
-    </div>
-    <div class="attribute">
-      <div class="name">{{'Attribute.CON'|l}}</div>
-      <div class="score" data-text="view.data.attributes.con">{{data.attributes.con}}</div>
-      <div class="condition">
-        <input id="sickly" data-bind="data.conditions.sickly" type="checkbox" {% if data.conditions.sickly %}checked{% endif %}>
-        <label for="sickly">Sickly</label>
-      </div>
-    </div>
-    <div class="attribute">
-      <div class="name">{{'Attribute.AGL'|l}}</div>
-      <div class="score" data-text="view.data.attributes.agl">{{data.attributes.agl}}</div>
-      <div class="condition">
-        <input id="dazed" data-bind="data.conditions.dazed" type="checkbox" {% if data.conditions.dazed %}checked{% endif %}>
-        <label for="dazed">Dazed</label>
-      </div>
-    </div>
-  </div>
+  {# always in the top right corner, over whatever is scrolled under it #}
+  {% if env.sheetURL %}
+  <a href="{{env.sheetURL}}" class="open-sheet" title="Open sheet" aria-label="Open sheet">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+      <path d="M14 3v5h5"/>
+      <path d="M9 13h6M9 17h6"/>
+    </svg>
+  </a>
+  {% endif %}
 
-  <div class="attributes">
-    <div class="attribute">
-      <div class="name">{{'Attribute.INT'|l}}</div>
-      <div class="score" data-text="view.data.attributes.int">{{data.attributes.int}}</div>
-      <div class="condition">
-        <input id="angry" class="diamond" data-bind="data.conditions.angry" type="checkbox" {% if data.conditions.angry %}checked{% endif %}>
-        <label for="angry">Angry</label>
-      </div>
-    </div>
-    <div class="attribute">
-      <div class="name">{{'Attribute.WIL'|l}}</div>
-      <div class="score" data-text="view.data.attributes.wil">{{data.attributes.wil}}</div>
-      <div class="condition">
-        <input id="scared" class="diamond" data-bind="data.conditions.scared" type="checkbox" {% if data.conditions.scared %}checked{% endif %}>
-        <label for="scared">Scared</label>
-      </div>
-    </div>
-    <div class="attribute">
-      <div class="name">{{'Attribute.CHA'|l}}</div>
-      <div class="score" data-text="view.data.attributes.cha">{{data.attributes.cha}}</div>
-      <div class="condition">
-        <input id="disheartened" class="diamond" data-bind="data.conditions.disheartened" type="checkbox" {% if data.conditions.disheartened %}checked{% endif %}>
-        <label for="disheartened">Disheartened</label>
-      </div>
-    </div>
-  </div>
-
-  <div class="row pools">
+  <!-- <div class="row pools">
     <div>
       <div class="stone-box">
         <div class="content">
@@ -131,132 +87,126 @@
         </div>
       </div>
     </div>
-  </div>
+  </div> -->
 
-  <hr>
-
-  <section id="combat">
-    <div>
-      <div class="field">
-        <div class="label">Movement</div>
-        <div class="value" data-text="view.data.movement">{{data.movement}}</div>
-      </div>
-      <div class="field">
-        <div class="label">Damage Bonus STR</div>
-        <div class="value" data-text="view.data.damageBonusStr">{{data.damageBonusStr}}</div>
-      </div>
-      <div class="field">
-        <div class="label">Damage Bonus AGL</div>
-        <div class="value" data-text="view.data.damageBonusAgl">{{data.damageBonusAgl}}</div>
-      </div>
+  <section class="box">
+    <!-- <h2 class="fancy-title">Summary</h2> -->
+     <div class="header">
     </div>
+    <div class="content">
 
-    {% if data.weapons %}
-    <div class="box">
-      <table class="fancy">
+      {# the active conditions under the attributes they weaken #}
+      <table class="striped stats">
         <thead>
           <tr>
-            <th class="text-center">Weapons</th>
-            <th class="text-center">Skill</th>
-            <th class="text-center">Dmg</th>
-            <th class="text-center">Bkn</th>
+            <th>{{'Attribute.STR'|l}}</th>
+            <th>{{'Attribute.CON'|l}}</th>
+            <th>{{'Attribute.AGL'|l}}</th>
+            <th>{{'Attribute.INT'|l}}</th>
+            <th>{{'Attribute.WIL'|l}}</th>
+            <th>{{'Attribute.CHA'|l}}</th>
           </tr>
         </thead>
         <tbody>
-          {% for item in data.weapons %}
           <tr>
+            <td><strong data-text="view.data.attributes.str">{{data.attributes.str|default: '-'}}</strong>{% if data.conditions.exhausted %}<small>Exhausted</small>{% endif %}</td>
+            <td><strong data-text="view.data.attributes.con">{{data.attributes.con|default: '-'}}</strong>{% if data.conditions.sickly %}<small>Sickly</small>{% endif %}</td>
+            <td><strong data-text="view.data.attributes.agl">{{data.attributes.agl|default: '-'}}</strong>{% if data.conditions.dazed %}<small>Dazed</small>{% endif %}</td>
+            <td><strong data-text="view.data.attributes.int">{{data.attributes.int|default: '-'}}</strong>{% if data.conditions.angry %}<small>Angry</small>{% endif %}</td>
+            <td><strong data-text="view.data.attributes.wil">{{data.attributes.wil|default: '-'}}</strong>{% if data.conditions.scared %}<small>Scared</small>{% endif %}</td>
+            <td><strong data-text="view.data.attributes.cha">{{data.attributes.cha|default: '-'}}</strong>{% if data.conditions.disheartened %}<small>Disheartened</small>{% endif %}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="striped">
+        <tbody>
+          <tr>
+            <td><strong><span class="full">{{'Common.Movement'|l}}</span><span class="short">Move</span>:</strong> {{data.movement|default: '-'}}</td>
             <td>
-              <strong>{% if item.reference %}<a href="{{item.reference}}">{{item.name}}</a>{% else %}{{item.name}}{% endif %}</strong>
-              <p>{{item.grip|map: 'ItemGrip'}}{{item.range|prefix: ' • Range '}}{{item.durability|prefix: ' • Durability '}}</p>
+              <strong><span class="full">{{'Common.DamageBonus'|l}}</span><span class="short">Dmg Bonus</span>:</strong>
+              {% if data.damageBonusStr and data.damageBonusStr != '—' %}<a href="/roll/{{data.damageBonusStr}}/Damage Bonus (STR)/damage">+{{data.damageBonusStr|uppercase}}</a>{% else %}—{% endif %}/{% if data.damageBonusAgl and data.damageBonusAgl != '—' %}<a href="/roll/{{data.damageBonusAgl}}/Damage Bonus (AGL)/damage">+{{data.damageBonusAgl|uppercase}}</a>{% else %}—{% endif %}
             </td>
-            <td class="text-center">{% if item.skill %}{{data.weaponSkills[item.skill].level}}{% endif %}</td>
-            <td class="text-center">{{item.damage}}</td>
-            <td class="text-center">
-              <input data-bind="data.weapons[{{forloop.counter0}}].broken" type="checkbox" {% if item.broken %}checked{% endif %}>
+            <td><strong>{{'Common.HP'|l}}:</strong> <span data-text="view.data.hp.current">{{data.hp.current|default: '-'}}</span></td>
+          </tr>
+          {# as an NPC's: what the hero wears, the rating of both #}
+          <tr>
+            <td colspan="2"><strong>{{'Common.Armor'|l}}:</strong> {% if data.armor or data.helmet %}{% if data.armor.reference %}<a href="{{data.armor.reference}}">{{data.armor.name}}</a>{% else %}{{data.armor.name}}{% endif %}{% if data.armor.name and data.helmet.name %}, {% endif %}{% if data.helmet.reference %}<a href="{{data.helmet.reference}}">{{data.helmet.name}}</a>{% else %}{{data.helmet.name}}{% endif %} ({{data.armorRating|default: 0}}){% else %}-{% endif %}</td>
+            <td><strong>{{'Common.WP'|l}}:</strong> <span data-text="view.data.wp.current">{{data.wp.current|default: '-'}}</span></td>
+          </tr>
+
+          {# the skills above their base chance (3 at 1–5, 4 at 6–8, 5 at 9–12, 6 at 13–15, 7 at
+             16–18), as the sheet's Summary; each level rolls the skill. `and` binds tighter than
+             `or` #}
+          <tr>
+            <td colspan="3" class="list">
+              <strong>{{'Common.Skills'|l}}:</strong>
+              {% for key, value in data.coreSkills %}
+              {% set attribute %}{{value.attribute}}{% endset %}
+              {% if value.level > 7 or value.level > 6 and data.attributes[attribute] <= 15 or value.level > 5 and data.attributes[attribute] <= 12 or value.level > 4 and data.attributes[attribute] <= 8 or value.level > 3 and data.attributes[attribute] <= 5 %}
+              <span>{{key|map: 'CoreSkill'}} <a href="/roll/1d20/{{key|map: 'CoreSkill'}}">{{value.level}}</a></span>
+              {% endif %}
+              {% endfor %}
+              {% for key, value in data.weaponSkills %}
+              {% set attribute %}{% if key == 'bows' or key == 'crossbows' or key == 'knives' or key == 'slings' or key == 'staves' %}agl{% else %}str{% endif %}{% endset %}
+              {% if value.level > 7 or value.level > 6 and data.attributes[attribute] <= 15 or value.level > 5 and data.attributes[attribute] <= 12 or value.level > 4 and data.attributes[attribute] <= 8 or value.level > 3 and data.attributes[attribute] <= 5 %}
+              <span>{{key|map: 'WeaponSkill'}} <a href="/roll/1d20/{{key|map: 'WeaponSkill'}}">{{value.level}}</a></span>
+              {% endif %}
+              {% endfor %}
+              {% for key, value in data.magicSkills %}
+              {% if value.level > 0 %}
+              <span>{{key|map: 'MagicSkill'}} <a href="/roll/1d20/{{key|map: 'MagicSkill'}}">{{value.level}}</a></span>
+              {% endif %}
+              {% endfor %}
             </td>
           </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    {% endif %}
 
-    <div>
-      {% if data.armor %}
-      <div class="armor body">
-        <div class="icon">{{data.armor.armor}}</div>
-        <div class="content">
-          <div class="label">{{data.armor.name}}</div>
-          <p>Banes: <strong>{{data.armor.banes|join: ', '}}</strong></p>
-        </div>
-      </div>
-      {% endif %}
-      {% if data.helmet %}
-      <div class="armor helmet">
-        <div class="icon">{{data.helmet.armor}}</div>
-        <div class="content">
-          <div class="label">{{data.helmet.name}}</div>
-          <p>Banes: <strong>{{data.helmet.banes|join: ', '}}</strong></p>
-        </div>
-      </div>
-      {% endif %}
-    </div>
-  </section>
+          {# the hero's own, then the kin's #}
+          {% if data.abilities or data.kin.abilities %}
+          <tr>
+            <td colspan="3" class="list">
+              <strong>{{'Common.Abilities'|l}}:</strong>
+              {% for ability in data.abilities %}
+              <span>{% if ability.reference %}<a href="{{ability.reference}}">{{ability.name}}</a>{% else %}{{ability.name}}{% endif %}</span>
+              {% endfor %}
+              {% for ability in data.kin.abilities %}
+              <span>{% if ability.reference %}<a href="{{ability.reference}}">{{ability.name}}</a>{% else %}{{ability.name}}{% endif %}</span>
+              {% endfor %}
+            </td>
+          </tr>
+          {% endif %}
 
-  {# levels only: advancement marks are the sheet's #}
-  <section id="skills" class="box">
-    <div class="header">
-      <h2 class="title">Skills</h2>
-    </div>
-    <div class="content skills-compact">
-      <table class="striped clean skills">
-        <tbody>
-          {% for key, value in data.coreSkills %}
+          {# each weapon's skill level rolls its attack #}
+          {% if data.weapons %}
           <tr>
-            <td><strong>{{key|map: 'CoreSkill'}}</strong> {{value.attribute|uppercase|brackets}}</td>
-            <td class="text-center" data-text="view.data.coreSkills.{{key}}.level">{{value.level|default: 0}}</td>
+            <td colspan="3" class="list">
+              <strong>{{'Common.Weapons'|l}}:</strong>
+              {% for item in data.weapons %}
+              <span>{% if item.reference %}<a href="{{item.reference}}">{{item.name}}</a>{% else %}{{item.name}}{% endif %}
+                ({% if data.weaponSkills[item.skill].level %}skill level <a href="/roll/1d20/{{item.name}}/attack">{{data.weaponSkills[item.skill].level}}</a>, {% endif %}damage {{item.damage|default: '-'}}{{item.range|prefix: ', range '}}){% if item.broken %} <em>broken</em>{% endif %}</span>
+              {% endfor %}
+            </td>
           </tr>
-          {% endfor %}
+          {% endif %}
         </tbody>
       </table>
-      {% if data.weaponSkills %}
-      <table class="striped clean skills">
-        <tbody>
-          {% for key, value in data.weaponSkills %}
-          <tr>
-            <td><strong>{{key|map: 'WeaponSkill'}}</strong> {{value.attribute|uppercase|brackets}}</td>
-            <td class="text-center" data-text="view.data.weaponSkills.{{key}}.level">{{value.level|default: 0}}</td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      {% endif %}
+
     </div>
     <div class="footer"></div>
   </section>
 
-  {# what a caster can do; preparing is the sheet's #}
-  {% if data.spells %}
-  <section id="spells" class="box">
-    <table class="fancy">
-      <thead>
-        <tr>
-          <th class="text-center">Grimoire</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for spell in data.spells %}
-        <tr>
-          <td>
-            <strong>{{spell.name}}</strong>
-            <p>{{spell.school|map: 'SpellSchool'}}{% if spell.magicTrick == true %} • Magic Trick{% endif %}{{spell.castingTime|map: 'SpellCastingTime'|prefix: ' • '}}{{spell.duration|map: 'SpellDuration'|prefix: ' • '}}{{spell.range|format|units: 'm'|prefix: ' • '}} {{spell.rangeType|brackets}}</p>
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+  <section class="other">
+    
+    {% if descr %}
+    {{descr|md}}
+    {% endif %}
+
+    {% if notes %}
+    <h3>{{'Common.Notes'|l}}</h3>
+    {{notes|md}}
+    {% endif %}
+
   </section>
-  {% endif %}
 
   {% include "footer.html" %}
 </main>

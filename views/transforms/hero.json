@@ -48,7 +48,7 @@
       // final ar
       "data.armorRating": "#{{data.armor.armor|default: 0}} + {{data.helmet.armor|default: 0}}"
     },
-    // DISPLAY: what a static sheet (sheets/hero) can't render itself — Markdown, with its dice
+    // DISPLAY: what a static sheet (sheets/default) can't render itself — Markdown, with its dice
     // links, and values in the user's measurement system. Templates use the filters directly.
     {
       "descrHTML": "{{descr|md}}",

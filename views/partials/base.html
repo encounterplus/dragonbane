@@ -14,9 +14,10 @@
 <body>
   {% block content %}{% endblock %}
 
-  {# the sheet SDK, inert until a view binds or connects EP.entity; served from the system while it is
-     developed, from the app as /_app/js/ep.js once embedded #}
-  <script src="{{env.systemURL|default: '/'}}scripts/ep.js"></script>
+  {# the sheet SDK, inert until a view binds or connects EP.entity #}
+  <script src="/_app/js/ep.js"></script>
+  {# the app's runtime: page.js for pages; for every view the SDK and the roll-link menu #}
+  {{ runtime }}
   {% block scripts %}{% endblock %}
   {% for src in env.scripts %}<script src="{{ src }}"></script>{% endfor %}
 </body>

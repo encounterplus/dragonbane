@@ -3,7 +3,6 @@
 .gitignore                  export-ignore
 .github/                    export-ignore
 scripts/*.sh                export-ignore
-tests/                      export-ignore
 README.md                   export-ignore
 
 # Sheet sources: the app serves only each sheet's sheet.json and dist/

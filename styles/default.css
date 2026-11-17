@@ -1032,6 +1032,11 @@ table.clean {
   --k: 1;
   --lift: 0cqw;
 
+  /* the six-ring panel, drawn only at that width (below) */
+  .rings > img {
+    display: none;
+  }
+
   .attribute {
     position: relative;
 
@@ -1146,13 +1151,24 @@ table.clean {
     container-type: inline-size;
 
     .rings {
+      position: relative;
+      isolation: isolate;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       aspect-ratio: 1060 / 256;
       padding-inline: 16.4% 15%;
-      background-image: url("../images/attributes-panel.webp");
-      background-repeat: no-repeat;
-      background-size: 100% 100%;
+
+      /* behind the rings' fields, the panel as a background would be */
+      > img {
+        display: block;
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        pointer-events: none;
+      }
     }
 
     .attributes {

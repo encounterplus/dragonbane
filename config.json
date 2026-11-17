@@ -110,10 +110,10 @@
     },
     "Hero": {
       "role": "friendly",
-      // opens as the GM card (views/hero.html), whose "Open sheet" button opens sheets/hero
+      // opens as the GM card (views/hero.html), whose "Open sheet" button opens sheets/default
       "view": {
         "renderer": "html",
-        "sheet": "hero"
+        "sheet": "default"
       },
       "collection": {
         "image": "token"

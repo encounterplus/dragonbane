@@ -3,7 +3,7 @@
 {# The GM card: the hero at a glance, as an NPC's stat block (kin and profession, attributes,
    figures, trained skills, abilities, weapons), then HP, WP and the death rolls live through the
    SDK. Everything else (conditions, armor, rest, inventory, advancement, spells, memento, notes,
-   adding from the library) is the sheet's, sheets/hero, which the floating "Open sheet" button
+   adding from the library) is the sheet's, sheets/default, which the floating "Open sheet" button
    shows. Both draw with the same classes from styles/default.css. #}
 <main id="hero" class="container-fluid">
 
@@ -29,66 +29,7 @@
     </svg>
   </a>
   {% endif %}
-
-  <!-- <div class="row pools">
-    <div>
-      <div class="stone-box">
-        <div class="content">
-          <div class="hp-compact">
-            <div class="label">{{'Common.WillpowerPoints'|l}}</div>
-            <div class="value">
-              <input data-bind="data.wp.current" type="number" min="0" value="{{data.wp.current}}">
-            </div>
-            <div class="checkbox-group" data-count="data.wp.current" data-max="view.data.wp.maximum">
-              {% for i in 1...20 %}
-              <input type="checkbox" {% if data.wp.current >= i %}checked{% endif %} {% if i > data.wp.maximum %}disabled{% endif %}>
-              {% endfor %}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div class="stone-box stone-box-red">
-        <div class="content">
-          <div class="hp-compact">
-            <div class="label">{{'Common.HitPoints'|l}}</div>
-            <div class="value">
-              <input data-bind="data.hp.current" type="number" min="0" value="{{data.hp.current}}">
-            </div>
-            <div class="checkbox-group" data-count="data.hp.current" data-max="view.data.hp.maximum">
-              {% for i in 1...20 %}
-              <input type="checkbox" {% if data.hp.current >= i %}checked{% endif %} {% if i > data.hp.maximum %}disabled{% endif %}>
-              {% endfor %}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="death-rolls">
-        <div class="label-xl">Death Rolls</div>
-        <div>
-          <div class="label">Successes</div>
-          <div class="checkbox-group" data-count="data.deathRolls.successes">
-            {% for i in 1...3 %}
-            <input type="checkbox" class="diamond" {% if data.deathRolls.successes >= i %}checked{% endif %}>
-            {% endfor %}
-          </div>
-        </div>
-        <div class="divider">|</div>
-        <div>
-          <div class="label">Failures</div>
-          <div class="checkbox-group" data-count="data.deathRolls.failures">
-            {% for i in 1...3 %}
-            <input type="checkbox" class="diamond" {% if data.deathRolls.failures >= i %}checked{% endif %}>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-    </div>
-  </div> -->
-
+  
   <section class="box">
     <!-- <h2 class="fancy-title">Summary</h2> -->
      <div class="header">
@@ -215,36 +156,18 @@
 {% block scripts %}
 <script>
 (() => {
-  // the GM card, live through the SDK: EP.entity is this hero; see scripts/ep.js
+  // the GM card, live through the SDK: EP.entity is this hero. Its texts come
+  // from the template, so it doesn't need the system's labels
+  EP.configure({ labels: false })
   const hero = EP.entity
 
   hero.addEventListener("error", (event) => {
     console.warn("hero changes refused:", event.detail.errors.map((error) => error.message).join("; "))
   })
 
-  const binding = EP.bind(document, hero)
-
-  // the server renders lists: a change made elsewhere that the bound elements don't show (a
-  // weapon added on the sheet) renders <main> again; this card's own changes are already on
-  // screen. In the app the SDK starts from the state the card was rendered from, so the first
-  // state changes nothing; a browser starts without one, so the SDK reports all of the first state
-  // as changed — it is the hero the card was just rendered from, and is skipped rather than
-  // drawing the card twice
-  let skipFirst = !hero.hasState
-  hero.addEventListener("state", (event) => {
-    if (skipFirst) {
-      skipFirst = false
-      return
-    }
-    const { changed, acknowledged, paths } = event.detail
-    if (!changed || acknowledged.length > 0) {
-      return
-    }
-    const rendered = paths.filter((path) => path === "name" || path.startsWith("data."))
-    if (rendered.some((path) => !binding.shows(path))) {
-      EP.refresh("main")
-    }
-  })
+  // the server renders lists: a change made elsewhere that the bound elements don't show (a weapon
+  // added on the sheet) renders <main> again
+  EP.bind(document, hero, { refresh: "main" })
 })()
 </script>
 {% endblock %}

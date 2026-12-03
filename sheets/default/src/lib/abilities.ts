@@ -2,7 +2,8 @@
  * The hero's abilities (the view's list, with `descrHTML` from the transforms), each tagged with
  * the kin or profession that gives it; then those kin and profession give that the hero's list
  * lacks, copied whole when the kin or profession was picked (names only on older heroes). The
- * hero's own keep their model `path`; those kin and profession give have none.
+ * hero's own keep their model `path`; those kin and profession give have none. `origin` is the
+ * entity's name, `Kin` or `Profession`, its text `Entity.<origin>`.
  */
 export function heroAbilities(view: Record<string, any>): any[] {
   // by lower-case name; those left once the hero's list is matched come after it

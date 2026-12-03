@@ -37,14 +37,14 @@
     </div>
 
     <div class="death-rolls">
-      <div class="label-xl">Death Rolls</div>
+      <div class="label-xl">{t('Hero.DeathRolls')}</div>
       <div>
-        <div class="label">Successes</div>
+        <div class="label">{t('Hero.Successes')}</div>
         <Pips value={data.deathRolls?.successes} boxes={3} diamond onchange={(count) => set('data.deathRolls.successes', count)} />
       </div>
       <div class="divider">|</div>
       <div>
-        <div class="label">Failures</div>
+        <div class="label">{t('Hero.Failures')}</div>
         <Pips value={data.deathRolls?.failures} boxes={3} diamond onchange={(count) => set('data.deathRolls.failures', count)} />
       </div>
     </div>
@@ -66,13 +66,13 @@
     <div class="rest">
       <label>
         <input type="checkbox" use:EP.field={{ store: hero, path: 'data.rest.round' }}>
-        Round Rest
+        {t('Hero.RoundRest')}
       </label>
       <label>
         <input type="checkbox" use:EP.field={{ store: hero, path: 'data.rest.stretch' }}>
-        Stretch Rest
+        {t('Hero.StretchRest')}
       </label>
-      <button class="primary outline" onclick={rest}>Shift Rest</button>
+      <button class="primary outline" onclick={rest}>{t('Hero.ShiftRest')}</button>
     </div>
   </div>
 </div>

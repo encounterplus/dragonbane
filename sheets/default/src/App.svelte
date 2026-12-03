@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Hero } from './lib/hero'
+  import { t } from './lib/labels'
   import { section, openSection } from './lib/section.svelte'
   import Header from './components/Header.svelte'
   import Attributes from './components/Attributes.svelte'
@@ -16,18 +17,18 @@
   let { hero }: { hero: Hero } = $props()
 
   const sections = [
-    { id: 'main', title: 'Main', component: Main },
-    { id: 'skills', title: 'Skills', component: Skills },
-    { id: 'abilities', title: 'Abilities & Spells', component: Abilities },
-    { id: 'inventory', title: 'Inventory', component: Items },
-    { id: 'background', title: 'Background', component: Background }
+    { id: 'main', title: t('Hero.Main'), component: Main },
+    { id: 'skills', title: t('Common.Skills'), component: Skills },
+    { id: 'abilities', title: t('Hero.AbilitiesAndSpells'), component: Abilities },
+    { id: 'inventory', title: t('Hero.Inventory'), component: Items },
+    { id: 'background', title: t('Hero.Background'), component: Background }
   ]
 
   /** The open section; one remembered from an earlier sheet that no longer exists opens Main. */
   const open = $derived(sections.some(({ id }) => id === section.open) ? section.open : 'main')
 
   $effect(() => {
-    document.title = $hero.model.name || 'Hero'
+    document.title = $hero.model.name || t('Entity.Hero')
   })
 </script>
 
@@ -39,7 +40,7 @@
   </div>
 
   <!-- the tabs; on a narrow sheet a menu that the round button in the corner opens (default.css) -->
-  <button class="sections-button" popovertarget="sections" aria-label="Sections" title="Sections">
+  <button class="sections-button" popovertarget="sections" aria-label={t('Hero.Sections')} title={t('Hero.Sections')}>
     <!-- the icon: Lucide's layout-grid (ISC) -->
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <rect width="7" height="7" x="3" y="3" rx="1" />

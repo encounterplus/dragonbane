@@ -1,10 +1,10 @@
 {
-  "title": "Character",
+  "title": "Entity.Hero",
   // tabbed form
   "tabs": [
     // MAIN
     {
-      "title": "Main",
+      "title": "Hero.Main",
       "icon": "person",
       "sections": [
         {
@@ -126,10 +126,10 @@
           }
         },
         {
-          "title": "Age",
+          "title": "Hero.Age",
           "type": "group",
           "fields": [ {
-              "title": "Age",
+              "title": "Hero.Age",
               "type": "picker",
               "attribute": "data.age",
               "attributeType": "Age",
@@ -157,7 +157,7 @@
           ]
         },
         {
-          "title": "Appearance",
+          "title": "Hero.Appearance",
           "type": "group",
           "fields": [
             {
@@ -198,7 +198,7 @@
     },
     // SKILLS
     {
-      "title": "Skills",
+      "title": "Common.Skills",
       "icon": "flag",
       "sections": [
         {
@@ -269,11 +269,11 @@
     },
     // INVENTORY
     {
-      "title": "Inventory",
+      "title": "Hero.Inventory",
       "icon": "archivebox",
       "sections": [ {
           "type": "group",
-          "title": "{{'Common.Currency'|l}}: {% eval %} ({{data.currency.cp|default: 0}} / 100) + ({{data.currency.sp|default: 0}} / 10) + {{data.currency.gp|default: 0}} {% endeval %} gold",
+          "title": "{{'Common.Currency'|l}}: {% eval %} ({{data.currency.cp|default: 0}} / 100) + ({{data.currency.sp|default: 0}} / 10) + {{data.currency.gp|default: 0}} {% endeval %} {{'Currency.GoldUnit'|l}}",
           "fields": [ {
               "type": "hStack",
               "fields": [ {
@@ -379,7 +379,7 @@
             }
           },
           "form": {
-            "title": "Item",
+            "title": "Entity.Item",
             "partial": "hero-item"
           }
         },
@@ -397,11 +397,11 @@
     },
     // SPELLS
     {
-      "title": "Spells",
+      "title": "Common.Spells",
       "icon": "bolt",
       "sections": [
         {
-          "title": "Spells",
+          "title": "Common.Spells",
           "type": "list",
           "attribute": "data.spells",
           "attributeType": "Spell",
@@ -421,7 +421,7 @@
             "itemDetail": "{{definition.detail}}"
           },
           "form": {
-            "title": "Spell",
+            "title": "Entity.Spell",
             "partial": "hero-spell"
           }
         }

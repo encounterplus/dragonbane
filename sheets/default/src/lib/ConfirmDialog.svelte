@@ -2,6 +2,7 @@
   // The sheet's one confirmation dialog (lib/confirm): open while a question waits; Escape or a
   // tap beside it answers no.
   import { question, answer } from './confirm.svelte'
+  import { t } from './labels'
 
   let dialog: HTMLDialogElement
 
@@ -25,7 +26,7 @@
   <article>
     <p>{question.message}</p>
     <footer>
-      <button class="secondary outline" onclick={() => answer(false)}>Cancel</button>
+      <button class="secondary outline" onclick={() => answer(false)}>{t('Common.Cancel')}</button>
       <button class="danger" onclick={() => answer(true)}>{question.action}</button>
     </footer>
   </article>

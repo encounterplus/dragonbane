@@ -4,7 +4,7 @@
       "type": "group",
       "fields": [
         {
-          "placeholder": "Name",
+          "placeholder": "Common.Name",
           "attribute": "name"
         }
       ]
@@ -14,7 +14,7 @@
       "visibleIf": "magicTrick == nil or magicTrick == false",
       "fields": [
         {
-          "title": "Prepared",
+          "title": "Hero.Prepared",
           "type": "toggle",
           "attribute": "prepared"
         }
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "title": "Description",
+      "title": "Common.Description",
       "type": "group",
       "fields": [
         {
@@ -112,13 +112,13 @@
     },
     {
       "type": "group",
-      "title": "Reference",
+      "title": "Common.Reference",
       "fields": [
         {
-          "title": "Reference",
+          "title": "Common.Reference",
           "type": "reference",
           "attribute": "reference",
-          "attributeType": "Class"
+          "attributeType": "Spell"
         },
       ]
     },

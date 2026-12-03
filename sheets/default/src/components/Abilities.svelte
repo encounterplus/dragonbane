@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Hero, HeroSnapshot } from '../lib/hero'
+  import { t } from '../lib/labels'
   import Markdown from '../lib/Markdown.svelte'
   import { addFromLibrary } from '../lib/library'
   import { heroAbilities } from '../lib/abilities'
@@ -19,8 +20,8 @@
   <table class="fancy striped inverse">
     <thead>
       <tr>
-        <th class="text-center">Abilities</th>
-        <th class="text-center">WP</th>
+        <th class="text-center">{t('Common.Abilities')}</th>
+        <th class="text-center">{t('Common.WP')}</th>
         <th></th>
       </tr>
     </thead>
@@ -30,7 +31,7 @@
         <tr>
           <td>
             <strong>{#if ability.reference}<a href={ability.reference}>{ability.name}</a>{:else}{ability.name}{/if}</strong>
-            {#if ability.origin}<span class="origin">{ability.origin}</span>{/if}
+            {#if ability.origin}<span class="origin">{t(`Entity.${ability.origin}`)}</span>{/if}
             <Markdown html={ability.descrHTML} />
           </td>
           <td class="text-center">{ability.wp ?? ''}</td>
@@ -42,7 +43,7 @@
     </tbody>
   </table>
   <div class="actions">
-    <button class="outline" onclick={() => addFromLibrary(hero, 'data.abilities', abilityKeys, 'Ability')}>Add ability</button>
+    <button class="outline" onclick={() => addFromLibrary(hero, 'data.abilities', abilityKeys, 'Ability')}>{t('Hero.AddAbility')}</button>
   </div>
   <footer></footer>
 </div>

@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Hero, HeroSnapshot } from '../lib/hero'
+  import { t } from '../lib/labels'
   import Origins from './Origins.svelte'
   import Pools from './Pools.svelte'
   import Summary from './Summary.svelte'
@@ -14,9 +15,9 @@
    * a third of a medium one.
    */
   const figures = $derived([
-    { label: 'Damage Bonus STR', short: 'Dmg Bonus STR', shortest: 'Dmg STR', value: bonus(view.damageBonusStr) },
-    { label: 'Damage Bonus AGL', short: 'Dmg Bonus AGL', shortest: 'Dmg AGL', value: bonus(view.damageBonusAgl) },
-    { label: 'Movement', short: 'Movement', shortest: 'Move', value: view.movement ?? view.kin?.movement }
+    { label: t('Hero.DamageBonusSTR'), short: t('Hero.DamageBonusSTRShort'), shortest: t('Hero.DamageBonusSTRShortest'), value: bonus(view.damageBonusStr) },
+    { label: t('Hero.DamageBonusAGL'), short: t('Hero.DamageBonusAGLShort'), shortest: t('Hero.DamageBonusAGLShortest'), value: bonus(view.damageBonusAgl) },
+    { label: t('Common.Movement'), short: t('Common.Movement'), shortest: t('Hero.MovementShortest'), value: view.movement ?? view.kin?.movement }
   ])
 
   /** A damage bonus as the rulebook writes it: the transform's `d4` as `+D4`, its `—` as is. */

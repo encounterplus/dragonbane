@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Hero, HeroSnapshot } from '../lib/hero'
-  import { label } from '../lib/labels'
+  import { label, t, tf } from '../lib/labels'
   import { joined } from '../lib/format'
   import { addFromLibrary } from '../lib/library'
   import RemoveButton from '../lib/RemoveButton.svelte'
@@ -31,14 +31,14 @@
   <table class="fancy striped inverse weapons">
     <thead>
       <tr>
-        <th class="text-center">Weapons</th>
-        <th class="text-center">Skill</th>
-        <th class="text-center wide">Grip</th>
-        <th class="text-center wide">Range</th>
-        <th class="text-center">Dmg</th>
-        <th class="text-center wide"><abbr title="Durability">Dur</abbr></th>
-        <th class="text-center wide">Features</th>
-        <th class="text-center broken"><abbr title="Broken">Bkn</abbr></th>
+        <th class="text-center">{t('Hero.Weapons')}</th>
+        <th class="text-center">{t('Entity.Skill')}</th>
+        <th class="text-center wide">{t('Item.Grip')}</th>
+        <th class="text-center wide">{t('Common.Range')}</th>
+        <th class="text-center"><abbr title={t('Common.Damage')}>{t('Hero.DamageShort')}</abbr></th>
+        <th class="text-center wide"><abbr title={t('Item.Durability')}>{t('Hero.DurabilityShort')}</abbr></th>
+        <th class="text-center wide">{t('Item.Features')}</th>
+        <th class="text-center broken"><abbr title={t('Item.Broken')}>{t('Hero.BrokenShort')}</abbr></th>
         <th></th>
       </tr>
     </thead>
@@ -48,7 +48,7 @@
         <tr>
           <td>
             <strong>{#if weapon.reference}<a href={weapon.reference}>{weapon.name}</a>{:else}{weapon.name}{/if}</strong>
-            <p class="narrow">{joined([label('ItemGrip', weapon.grip), weapon.range && `Range ${weapon.range}`, weapon.durability != null && `Durability ${weapon.durability}`])}</p>
+            <p class="narrow">{joined([label('ItemGrip', weapon.grip), weapon.range && tf('Hero.RangeValue', { range: weapon.range }), weapon.durability != null && tf('Hero.DurabilityValue', { durability: weapon.durability })])}</p>
           </td>
           <!-- the attack, rolled against the weapon's skill level (as the combat card's attack link) -->
           <td class="text-center">
@@ -73,7 +73,7 @@
   </table>
   </div>
   <div class="actions">
-    <button class="outline" onclick={() => addFromLibrary(hero, 'data.weapons', weaponKeys)}>Add weapon</button>
+    <button class="outline" onclick={() => addFromLibrary(hero, 'data.weapons', weaponKeys)}>{t('Hero.AddWeapon')}</button>
   </div>
   <footer></footer>
 </div>
@@ -85,8 +85,8 @@
       <div class="content">
         <div class="label">{piece?.name ?? ''}</div>
         <!-- banes always, as on the paper sheet; boons only on the rare piece that gives any -->
-        {#if piece?.boons?.length}<p>Boons: <strong>{piece.boons.join(', ')}</strong></p>{/if}
-        <p>Banes: <strong>{(piece?.banes ?? []).join(', ')}</strong></p>
+        {#if piece?.boons?.length}<p>{t('Item.Boons')}: <strong>{piece.boons.join(', ')}</strong></p>{/if}
+        <p>{t('Item.Banes')}: <strong>{(piece?.banes ?? []).join(', ')}</strong></p>
       </div>
     </div>
   {/each}

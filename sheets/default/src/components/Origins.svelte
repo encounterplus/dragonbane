@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Hero, HeroSnapshot } from '../lib/hero'
+  import { t } from '../lib/labels'
 
   let { snapshot }: { hero: Hero, snapshot: HeroSnapshot } = $props()
 
@@ -7,8 +8,8 @@
 
   /** The hero's kin and profession, which open their library entries. */
   const origins = $derived([
-    { label: 'Kin', entry: model.data.kin },
-    { label: 'Profession', entry: model.data.profession }
+    { label: t('Entity.Kin'), entry: model.data.kin },
+    { label: t('Entity.Profession'), entry: model.data.profession }
   ])
 
   function open(event: MouseEvent, reference: string) {

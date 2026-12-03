@@ -18,7 +18,7 @@
   </label>
 
   <label class="memento age">
-    Age
+    {t('Hero.Age')}
     <select use:EP.field={{ store: hero, path: 'data.age' }}>
       <option value=""></option>
       {#each ages as age}
@@ -33,7 +33,7 @@
   </label>
 
   <label class="memento wide">
-    Appearance
+    {t('Hero.Appearance')}
     <input type="text" use:EP.field={{ store: hero, path: 'data.appearance' }}>
   </label>
 

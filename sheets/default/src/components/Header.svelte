@@ -11,14 +11,14 @@
   // the left, player, weakness and appearance on the right (default.css); Main and Background show
   // them on every width
   const origins = $derived([
-    { label: 'Kin', entry: model.data.kin },
-    { label: 'Profession', entry: model.data.profession },
-    { label: 'Age', entry: { name: model.data.age ? label('Age', model.data.age) : '' } }
+    { label: t('Entity.Kin'), entry: model.data.kin },
+    { label: t('Entity.Profession'), entry: model.data.profession },
+    { label: t('Hero.Age'), entry: { name: model.data.age ? label('Age', model.data.age) : '' } }
   ])
   const traits = $derived([
     { label: t('Hero.Player'), text: model.data.player ?? '' },
     { label: t('Hero.Weakness'), text: model.data.weakness ?? '' },
-    { label: 'Appearance', text: model.data.appearance ?? '' }
+    { label: t('Hero.Appearance'), text: model.data.appearance ?? '' }
   ])
 
   function open(event: MouseEvent, reference: string) {
@@ -28,7 +28,7 @@
 </script>
 
 <div class="title-special" class:no-portrait={!portrait}>
-  {#if portrait}<img alt="portrait" src={portrait}>{/if}
+  {#if portrait}<img alt={t('Hero.Portrait')} src={portrait}>{/if}
   <h2>{model.name ?? ''}</h2>
 </div>
 

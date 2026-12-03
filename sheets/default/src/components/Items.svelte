@@ -37,15 +37,15 @@
 </div>
 
 <p class="encumbrance">
-  Encumbrance: <span class:over={limit !== undefined && load > limit}>{load} / {limit ?? ''}</span>
+  {t('Hero.Encumbrance')}: <span class:over={limit !== undefined && load > limit}>{load} / {limit ?? ''}</span>
 </p>
 
 <div class="box">
   <table class="fancy striped inverse">
     <thead>
       <tr>
-        <th class="text-center">Inventory</th>
-        <th class="text-center">Wgt</th>
+        <th class="text-center">{t('Hero.Inventory')}</th>
+        <th class="text-center"><abbr title={t('Item.Weight')}>{t('Hero.WeightShort')}</abbr></th>
         <th></th>
       </tr>
     </thead>
@@ -66,7 +66,7 @@
     </tbody>
   </table>
   <div class="actions">
-    <button class="outline" onclick={() => addFromLibrary(hero, 'data.items', itemKeys)}>Add item</button>
+    <button class="outline" onclick={() => addFromLibrary(hero, 'data.items', itemKeys)}>{t('Hero.AddItem')}</button>
   </div>
   <footer></footer>
 </div>

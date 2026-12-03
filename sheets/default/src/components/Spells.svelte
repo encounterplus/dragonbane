@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Hero, HeroSnapshot } from '../lib/hero'
-  import { label } from '../lib/labels'
+  import { label, t, tf } from '../lib/labels'
   import { bracketed, joined } from '../lib/format'
 
   let { hero, snapshot }: { hero: Hero, snapshot: HeroSnapshot } = $props()
@@ -10,26 +10,26 @@
   const spells = $derived<any[]>(snapshot.view.data.spells ?? [])
 
   function details(spell: any) {
-    const range = joined([spell.rangeText, bracketed(spell.rangeType)], ' ')
+    const range = joined([spell.rangeText, bracketed(spell.rangeType && label('SpellRange', spell.rangeType))], ' ')
     return joined([
       label('SpellSchool', spell.school),
-      spell.magicTrick === true ? 'Magic Trick' : spell.rank != null && `Rank ${spell.rank}`,
+      spell.magicTrick === true ? t('Spell.MagicTrick') : spell.rank != null && tf('Hero.RankValue', { rank: spell.rank }),
       label('SpellCastingTime', spell.castingTime),
       label('SpellDuration', spell.duration),
       range,
-      spell.requirement && `Requires ${spell.requirement}`
+      spell.requirement && tf('Hero.RequiresValue', { requirement: spell.requirement })
     ])
   }
 </script>
 
-<h4>Spells</h4>
+<h4>{t('Common.Spells')}</h4>
 
 <div class="box">
   <table class="fancy striped inverse">
     <thead>
       <tr>
-        <th class="text-center">Grimoire</th>
-        <th class="text-center">Prep</th>
+        <th class="text-center">{t('Hero.Grimoire')}</th>
+        <th class="text-center"><abbr title={t('Hero.Prepared')}>{t('Hero.PreparedShort')}</abbr></th>
       </tr>
     </thead>
     <tbody>

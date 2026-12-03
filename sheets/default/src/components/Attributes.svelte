@@ -40,9 +40,9 @@
                 class:diamond={diamonds.has(condition)}
                 use:EP.field={{ store: hero, path: `data.conditions.${condition}` }}
               >
-              <label for={condition} title={label}>
-                <span class="full">{label}</span>
-                <span class="short" aria-hidden="true">{short}</span>
+              <label for={condition} title={t(label)}>
+                <span class="full">{t(label)}</span>
+                <span class="short" aria-hidden="true">{t(short)}</span>
               </label>
             </div>
           </div>

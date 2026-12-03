@@ -37,7 +37,7 @@
       { title: null, rows: rows(view.coreSkills, 'CoreSkill', 'data.coreSkills') }
     ],
     [
-      { title: 'Weapon Skills', rows: rows(weaponSkills, 'WeaponSkill', 'data.weaponSkills') },
+      { title: t('Hero.WeaponSkills'), rows: rows(weaponSkills, 'WeaponSkill', 'data.weaponSkills') },
       { title: t('Hero.MagicSkills'), rows: rows(view.magicSkills, 'MagicSkill', 'data.magicSkills').filter(({ level }) => level > 0) }
     ].filter(({ rows }) => rows.length)
   ])
@@ -45,7 +45,7 @@
 
 <div class="box">
   <div class="header">
-    <h2 class="title">Skills</h2>
+    <h2 class="title">{t('Common.Skills')}</h2>
   </div>
 
   <!-- the columns side by side on a wide sheet (`.skill-columns`: default.css) -->
@@ -59,8 +59,8 @@
           <table class="clean striped skills levels-first">
             <thead>
               <tr>
-                <th><abbr title={t('Common.Advancement')}>Adv</abbr></th>
-                <th><abbr title={t('Common.Level')}>Lvl</abbr></th>
+                <th><abbr title={t('Common.Advancement')}>{t('Hero.AdvancementShort')}</abbr></th>
+                <th><abbr title={t('Common.Level')}>{t('Hero.LevelShort')}</abbr></th>
                 <th></th>
               </tr>
             </thead>
@@ -74,7 +74,7 @@
                     <input type="number" inputmode="numeric" min="0" max="18" placeholder="0" aria-label="{row.name} {t('Common.Level')}" use:EP.field={{ store: hero, path: `${row.path}.level` }}>
                   </td>
                   <!-- the name rolls the skill: the level is the field -->
-                  <td><RollLink formula="1d20" label={row.name}>{row.name}</RollLink> {bracketed(row.attribute, true)}</td>
+                  <td><RollLink formula="1d20" label={row.name}>{row.name}</RollLink> {bracketed(row.attribute && t(`Attribute.${row.attribute.toUpperCase()}`))}</td>
                 </tr>
               {/each}
             </tbody>

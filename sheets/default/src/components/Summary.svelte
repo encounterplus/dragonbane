@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Hero, HeroSnapshot } from '../lib/hero'
-  import { label } from '../lib/labels'
+  import { label, t } from '../lib/labels'
   import { baseChance, weaponSkillAttributes } from '../lib/rules'
   import { heroAbilities } from '../lib/abilities'
   import RollLink from '../lib/RollLink.svelte'
@@ -37,14 +37,14 @@
   <table class="fancy striped inverse">
     <thead>
       <tr>
-        <th class="text-center">Summary</th>
+        <th class="text-center">{t('Hero.Summary')}</th>
       </tr>
     </thead>
     <tbody>
       <tr><td></td></tr>
       <tr>
         <td>
-          <strong>Skills:</strong>
+          <strong>{t('Common.Skills')}:</strong>
           {#each trained as skill, index}
             {#if index}{', '}{/if}{skill.name} <RollLink formula="1d20" label={skill.name}>{skill.level}</RollLink>
           {/each}
@@ -52,7 +52,7 @@
       </tr>
       <tr>
         <td>
-          <strong>Abilities:</strong>
+          <strong>{t('Common.Abilities')}:</strong>
           {#each abilities as ability, index}
             {#if index}{', '}{/if}{#if ability.reference}<a href={ability.reference}>{ability.name}</a>{:else}{ability.name}{/if}
           {/each}

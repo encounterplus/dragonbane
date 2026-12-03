@@ -55,13 +55,13 @@
     },
     {
       "type": "group",
-      "title": "Reference",
+      "title": "Common.Reference",
       "fields": [
         {
-          "title": "Reference",
+          "title": "Common.Reference",
           "type": "reference",
           "attribute": "reference",
-          "attributeType": "Kin"
+          "attributeType": "Profession"
         },
       ]
     },

@@ -2,16 +2,16 @@
 import type { Attribute, HeroData, WeaponSkill } from '../../../../cache/schemas/hero'
 
 /**
- * The conditions, by the attribute each one weakens, in the order the sheet shows them; `short`
- * fits the badge under the attribute panel's ring.
+ * The conditions, by the attribute each one weakens, in the order the sheet shows them; `label`
+ * and `short` are text keys, `short` the one that fits the badge under the attribute panel's ring.
  */
 export const conditions = [
-  { attribute: 'str', condition: 'exhausted', label: 'Exhausted', short: 'Exhausted' },
-  { attribute: 'con', condition: 'sickly', label: 'Sickly', short: 'Sickly' },
-  { attribute: 'agl', condition: 'dazed', label: 'Dazed', short: 'Dazed' },
-  { attribute: 'int', condition: 'angry', label: 'Angry', short: 'Angry' },
-  { attribute: 'wil', condition: 'scared', label: 'Scared', short: 'Scared' },
-  { attribute: 'cha', condition: 'disheartened', label: 'Disheartened', short: 'Disheart.' }
+  { attribute: 'str', condition: 'exhausted', label: 'Condition.Exhausted', short: 'Condition.Exhausted' },
+  { attribute: 'con', condition: 'sickly', label: 'Condition.Sickly', short: 'Condition.Sickly' },
+  { attribute: 'agl', condition: 'dazed', label: 'Condition.Dazed', short: 'Condition.Dazed' },
+  { attribute: 'int', condition: 'angry', label: 'Condition.Angry', short: 'Condition.Angry' },
+  { attribute: 'wil', condition: 'scared', label: 'Condition.Scared', short: 'Condition.Scared' },
+  { attribute: 'cha', condition: 'disheartened', label: 'Condition.Disheartened', short: 'Condition.DisheartenedShort' }
 ] as const
 
 /** The attribute each weapon skill is rolled against, as on the character sheet. */

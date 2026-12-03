@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Hero, HeroSnapshot } from '../lib/hero'
+  import { t, tf } from '../lib/labels'
 
   let { hero, snapshot }: { hero: Hero, snapshot: HeroSnapshot } = $props()
 
@@ -22,9 +23,9 @@
 </script>
 
 {#if refusal}
-  <p class="status refused" role="alert">Not saved: {refusal}</p>
+  <p class="status refused" role="alert">{tf('Hero.NotSaved', { reason: refusal })}</p>
 {:else if snapshot.status !== 'connected'}
-  <p class="status">{snapshot.status === 'connecting' ? 'Connecting…' : 'Disconnected — trying again'}</p>
+  <p class="status">{t(snapshot.status === 'connecting' ? 'Common.Connecting' : 'Common.Disconnected')}</p>
 {/if}
 
 <style>

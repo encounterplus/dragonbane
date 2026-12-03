@@ -14,7 +14,7 @@
     return match ? { name: match[1], reference: match[2] } : { name: markdown }
   }
   const source = $derived(link(view.sourceFormatted))
-  const location = $derived(link(view.locationFormatted || 'System'))
+  const location = $derived(link(view.locationFormatted || t('Common.System')))
 
   function open(event: MouseEvent, reference: string) {
     event.preventDefault()
@@ -29,7 +29,7 @@
 <footer>
   <div class="source">
     {#if token}
-      <a href={token} target="_blank"><img src={token} alt="token"></a>
+      <a href={token} target="_blank"><img src={token} alt={t('Common.Token')}></a>
     {/if}
     <div>
       <p>

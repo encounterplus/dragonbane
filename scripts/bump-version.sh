@@ -4,12 +4,12 @@
 # release download URL in manifest.json in sync with it.
 #
 # Usage:
-#   ./scripts/bump-version.sh 0.8.1            # edit files only
-#   ./scripts/bump-version.sh 0.8.1 --commit   # + git commit
-#   ./scripts/bump-version.sh 0.8.1 --tag      # + git commit + annotated tag
+#   ./scripts/bump-version.sh 0.9.1            # edit files only
+#   ./scripts/bump-version.sh 0.9.1 --commit   # + git commit
+#   ./scripts/bump-version.sh 0.9.1 --tag      # + git commit + annotated tag
 #
 # Push the tag to trigger the Release workflow:
-#   git push origin master && git push origin 0.8.1
+#   git push origin main && git push origin 0.9.1
 
 set -euo pipefail
 

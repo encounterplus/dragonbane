@@ -1111,14 +1111,51 @@ table.clean {
       background-position: center;
       background-size: 100% 100%;
 
+      /* over the badge's diamond and its black frame, which its border redraws sharp: the frame's
+         points are 25.5 of the badge's 113px apart, its centre 56 across and 22.5 of 60 down, the
+         frame about 2px thick. Checked, a black diamond inset in the white one, drawn in the
+         background so it scales with the box and stays centred (an inset shadow rounds unevenly
+         when rotated). Not Pico's round corners, its focus ring or its transitions, which animate the
+         fill and ring oddly; a keyboard focus is outlined instead. Corners just rounded, like the
+         sheet's other checkboxes */
       input {
+        --px: calc(1cqw * 11 / 113 * var(--k));
+        --side: calc(25.5 * var(--px) / 1.4142);
         position: absolute;
-        top: calc(1.39cqw * var(--k));
-        left: 50%;
-        width: calc(1.5cqw * var(--k));
-        height: calc(1.5cqw * var(--k));
-        margin-left: calc(-0.75cqw * var(--k));
+        top: calc(22.5 * var(--px));
+        left: calc(56 * var(--px));
+        width: var(--side);
+        height: var(--side);
+        margin: 0;
+        padding: 0;
+        border: calc(0.2cqw * var(--k)) solid #000;
+        border-radius: calc(var(--side) * 0.15);
         background-color: white;
+        background-image: none;
+        box-shadow: none;
+        outline: none;
+        transform: translate(-50%, -50%) rotate(45deg);
+        transition: none;
+        cursor: pointer;
+
+        &:checked,
+        &:checked:focus,
+        &:checked:active {
+          background-color: white;
+          background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect x="1.8" y="1.8" width="6.4" height="6.4" rx="0.8"/></svg>');
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: 100% 100%;
+        }
+
+        &:focus {
+          box-shadow: none;
+        }
+
+        &:focus-visible {
+          outline: 2px solid var(--green-color);
+          outline-offset: 1px;
+        }
       }
 
       label {

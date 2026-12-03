@@ -131,7 +131,18 @@
             "label": "Common.WP",
           }
         ]
-      }
+      },
+      // the conditions the sheet toggles, shown as status effects on the hero's combatant and
+      // token, in step both ways. No condition rules ship yet, so the links match by name and take
+      // the icon here; the references are where the rules will be (Rule of type condition).
+      "statusEffects": [
+        { "attribute": "data.conditions.exhausted", "reference": "/condition/exhausted", "name": "Condition.Exhausted", "icon": "gi-tired-eye" },
+        { "attribute": "data.conditions.sickly", "reference": "/condition/sickly", "name": "Condition.Sickly", "icon": "gi-vomiting" },
+        { "attribute": "data.conditions.dazed", "reference": "/condition/dazed", "name": "Condition.Dazed", "icon": "gi-knockout" },
+        { "attribute": "data.conditions.angry", "reference": "/condition/angry", "name": "Condition.Angry", "icon": "gi-enrage" },
+        { "attribute": "data.conditions.scared", "reference": "/condition/scared", "name": "Condition.Scared", "icon": "gi-terror" },
+        { "attribute": "data.conditions.disheartened", "reference": "/condition/disheartened", "name": "Condition.Disheartened", "icon": "gi-broken-heart" }
+      ]
     }
   }
 }

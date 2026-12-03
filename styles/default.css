@@ -639,11 +639,21 @@ table.clean {
 
 /* the hero sheet's section tabs on the parchment strip, closed at both ends by the swirls the
    fields use, over the open tab (the strip stops under them); the tabs scroll sideways when they
-   don't fit */
+   don't fit. On a narrow sheet a menu instead, which the round button in the corner opens (the strip
+   is a popover: these undo the browser's popover style) */
 .menu {
   position: relative;
+  inset: auto;
+  display: block;
+  width: auto;
+  height: auto;
+  overflow: visible;
   margin-block: 0.75rem;
+  padding-block: 0;
   padding-inline: 2rem;
+  border: none;
+  background-color: transparent;
+  color: inherit;
   background-image: url("../images/table-row-banner.webp");
   background-repeat: repeat-x;
   background-size: auto 100%;
@@ -749,13 +759,81 @@ table.clean {
   }
 }
 
-/* a narrow hero sheet: the tabs stay at the window's top, over the boxes' ornaments (up to 30) and
-   under the confirmation dialog (999); HP and WP each the sheet's width */
+#hero .sections-button {
+  display: none;
+}
+
+/* a narrow hero sheet: the tabs become a menu on the page's paper over the round button in the
+   bottom right corner, above the boxes' ornaments (up to 30) and under the confirmation dialog
+   (999); the sheet leaves room under its last box for the button. HP and WP each the sheet's
+   width */
 @media (max-width: 767.98px) {
+  #hero.sheet {
+    padding-bottom: 5.5rem;
+  }
+
+  #hero .sections-button {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 101;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--yellow-color);
+    border-radius: 50%;
+    background-color: var(--green-color);
+    box-shadow: 0 0.2rem 0.75rem rgb(0 0 0 / 0.5);
+    color: white;
+
+    svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
   #hero .menu {
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    position: fixed;
+    inset: auto 1rem 5.25rem auto;
+    width: min(16rem, calc(100vw - 2rem));
+    margin: 0;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--dark-brown-color);
+    border-radius: 4px;
+    background-color: var(--light-color);
+    background-image: url("../images/paper3.jpg");
+    background-repeat: repeat;
+    background-size: auto;
+    background-clip: border-box;
+    box-shadow: 0 0.3rem 1.5rem rgb(0 0 0 / 0.5);
+
+    &:not(:popover-open) {
+      display: none;
+    }
+
+    &::before, &::after {
+      display: none;
+    }
+
+    .tabs {
+      flex-direction: column;
+      gap: 0.25rem;
+      overflow: visible;
+    }
+
+    .menu-item {
+      width: 100%;
+      padding-block: 0.6rem;
+    }
+
+    /* the open tab's swirls on both ends: no strip end pieces beside them here */
+    .menu-item[aria-selected="true"]:first-child::before,
+    .menu-item[aria-selected="true"]:last-child::after {
+      display: block;
+    }
   }
 
   #hero .vitals .pools > div {

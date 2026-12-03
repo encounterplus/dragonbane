@@ -3,6 +3,6 @@
   "name": "Dragonbane",
   "type": "system",
   "version": "0.9.2",
-  "description": "Mirth & Mayhem",
+  "description": "Unofficial Dragonbane system with an interactive hero sheet. Contains no game content: enter your own or import modules you own.",
   "download": "https://github.com/encounterplus/dragonbane/releases/download/0.9.2/dragonbane.system"
 }

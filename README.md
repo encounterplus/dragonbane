@@ -2,7 +2,11 @@
 
 # Dragonbane game system for Encounter+
 
-Heroes, NPCs, monsters, kin, professions, abilities, skills, spells and items for Dragonbane, with an interactive hero sheet.
+An unofficial Dragonbane system: entity types for heroes, NPCs, monsters, kin, professions, abilities, skills, spells, items and tables, with an interactive hero sheet.
+
+**This system contains no game content.** Dragonbane has no free rules reference (SRD), and the [Dragonbane Third-Party License](https://freeleaguepublishing.com/wp-content/uploads/2026/03/Dragonbane-License-Agreement-version-1.1.pdf) doesn't allow copying the rules, so no monsters, spells, abilities, kin, professions or gear from the books are included. Enter your own content from the books you own, or import modules.
+
+This is an unofficial, fan-made system. It isn't affiliated with, sponsored or endorsed by Fria Ligan AB (Free League Publishing). Dragonbane is a trademark of Fria Ligan AB.
 
 ## Installation
 
